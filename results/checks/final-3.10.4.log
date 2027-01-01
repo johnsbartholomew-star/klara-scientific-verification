@@ -31,7 +31,7 @@ test_unavailable_and_duplicate (test_suite.MapTests) ... ok
 test_unresolved_and_empty (test_suite.MapTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 1.168s
+Ran 30 tests in 1.254s
 
 OK
 Replay matched. Canonical result SHA-256 3002f5d23ec279b9590803d26fa55d491a4d0321c05b146574c42135c5233964

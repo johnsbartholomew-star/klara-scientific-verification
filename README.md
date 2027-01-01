@@ -1,5 +1,9 @@
 # Klara Foundry · Scientific Verification Suite
 
+Check a mathematical certificate, deliberately change it, and trace which conclusions depend on the evidence. The tools run offline with Python 3.10+ and the standard library.
+
+[Download the full suite](https://github.com/johnsbartholomew-star/klara-scientific-verification/releases/download/v0.1.1/Klara-Scientific-Verification-Suite-0.1.1.zip) · [Download the standalone lab](https://github.com/johnsbartholomew-star/klara-scientific-verification/releases/download/v0.1.1/index.html) · [Checksums](release/SHA256SUMS) · [MIT license](LICENSE)
+
 **Can a randomized plan beat every fixed plan?** Pick an order for three sensors. Someone else determines how many you get to turn on, without seeing the sampled order. In this example the best fixed order guarantees **7/8** of the coverage possible at each stop. The right mixture guarantees **10/11 in expectation**. You can check both numbers by hand, try to break the certificate, and trace which conclusions depend on it.
 
 [Walk through the math](docs/methods.md) · [Read the test report](docs/report.md) · [Challenge a result](CHALLENGE.md) · [Input formats](docs/formats.md)
@@ -53,4 +57,4 @@ python3 tools/build_lab.py --check
 python3 tools/reproduce.py --benchmark --repeat 5
 ```
 
-Version 0.1.0 · Private review candidate · Producer checks only. Public distribution and licensing are pending.
+Version 0.1.1 · [MIT license](LICENSE) · Tested by the authors. Independent review is welcome.

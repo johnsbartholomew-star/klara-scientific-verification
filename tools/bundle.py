@@ -6,7 +6,7 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Klara-Scientific-Verification-Suite-0.1.0"
+NAME = "Klara-Scientific-Verification-Suite-0.1.1"
 
 
 def members():
@@ -24,7 +24,7 @@ def members():
         if hashlib.sha256(src.read_bytes()).hexdigest() != expected:
             raise SystemExit("Mismatch: " + name)
         names.add(name)
-    if not {"README.md", "index.html", "tools/bundle.py"} <= names or "SHA256SUMS" in names:
+    if not {"LICENSE", "README.md", "index.html", "tools/bundle.py"} <= names or "SHA256SUMS" in names:
         raise SystemExit("Incomplete manifest")
     return sorted(names | {"SHA256SUMS"})
 

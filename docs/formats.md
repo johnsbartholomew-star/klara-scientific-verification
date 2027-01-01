@@ -8,11 +8,11 @@ Use `python3 -m klara_verify` directly from the source root. Python 3.10 or newe
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps release/klara_verify-0.1.0-py3-none-any.whl
+.venv/bin/python -m pip install --no-index --no-deps release/klara_verify-0.1.1-py3-none-any.whl
 .venv/bin/klara-verify demo
 ```
 
-On Windows use the Python and executable paths under `.venv\Scripts`. The wheel contains the checker and its example JSON. The lab, tests and replay tools ship with the full folder. Building a new wheel locally requires an existing build environment with pip, setuptools 68+ and wheel. No network access is needed.
+On Windows use the Python and executable paths under `.venv\Scripts`. The wheel contains the checker, its example JSON and the MIT license. The lab, tests and replay tools ship with the full folder. Building a new wheel locally requires an existing build environment with pip, setuptools 77.0.3+ and wheel. No network access is needed.
 
 ```sh
 python3 -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir dist .

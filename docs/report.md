@@ -1,6 +1,8 @@
-# Verification report · 0.1.0
+# Verification report · 0.1.1
 
 **Scope** — producer tests on invented data, on one arm64 Mac. The observations below are reproducible engineering checks. Independent review is pending.
+
+Version 0.1.1 is the first public release. It adds the MIT license to the 0.1.0 review build, refreshes the downloads and repeats the checks. The mathematical algorithms, example data and expected results are unchanged. The timing sample below comes from the original review build.
 
 ## Results
 
