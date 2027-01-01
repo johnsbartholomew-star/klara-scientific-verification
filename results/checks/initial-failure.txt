@@ -1,0 +1,45 @@
+Local working directory redacted. Original development check before the shared-list correction.
+test_demo (test_suite.CliTests.test_demo) ... ok
+test_files (test_suite.CliTests.test_files) ... ok
+test_independent_bitset_enumeration (test_suite.ExactTests.test_independent_bitset_enumeration) ... ok
+test_invalid_denominators_and_mass (test_suite.ExactTests.test_invalid_denominators_and_mass) ... ok
+test_json_boundary (test_suite.ExactTests.test_json_boundary) ... ok
+test_pinned_optimum (test_suite.ExactTests.test_pinned_optimum) ... ok
+test_problem_substitution_and_external_pin (test_suite.ExactTests.test_problem_substitution_and_external_pin) ... ok
+test_seven_choices_boundary (test_suite.ExactTests.test_seven_choices_boundary) ... FAIL
+test_strict_contradiction (test_suite.ExactTests.test_strict_contradiction) ... ok
+test_uncancelled_variable (test_suite.ExactTests.test_uncancelled_variable) ... ok
+test_unsupported_scope_and_invalid_labels (test_suite.ExactTests.test_unsupported_scope_and_invalid_labels) ... ok
+test_upper_checks_orders_outside_mixture (test_suite.ExactTests.test_upper_checks_orders_outside_mixture) ... ok
+test_weak_at_equality_has_solution (test_suite.ExactTests.test_weak_at_equality_has_solution) ... ok
+test_weak_negative_rhs (test_suite.ExactTests.test_weak_negative_rhs) ... ok
+test_wrong_claim_on_both_sides (test_suite.ExactTests.test_wrong_claim_on_both_sides) ... ok
+test_zero_multiplier_does_not_create_strictness (test_suite.ExactTests.test_zero_multiplier_does_not_create_strictness) ... ok
+test_broken_checker_cannot_pass (test_suite.FaultTests.test_broken_checker_cannot_pass) ... ok
+test_controls_require_real_change (test_suite.FaultTests.test_controls_require_real_change) ... ok
+test_crashes_propagate (test_suite.FaultTests.test_crashes_propagate) ... ok
+test_replay_and_preservation (test_suite.FaultTests.test_replay_and_preservation) ... ok
+test_seed_selects_location (test_suite.FaultTests.test_seed_selects_location) ... ok
+test_all_128_withdrawal_sets (test_suite.MapTests.test_all_128_withdrawal_sets) ... ok
+test_alternative (test_suite.MapTests.test_alternative) ... ok
+test_cycle_with_and_without_grounding (test_suite.MapTests.test_cycle_with_and_without_grounding) ... ok
+test_long_chain (test_suite.MapTests.test_long_chain) ... ok
+test_unavailable_and_duplicate (test_suite.MapTests.test_unavailable_and_duplicate) ... ok
+test_unresolved_and_empty (test_suite.MapTests.test_unresolved_and_empty) ... ok
+
+======================================================================
+FAIL: test_seven_choices_boundary (test_suite.ExactTests.test_seven_choices_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<source>/tests/test_suite.py", line 113, in test_seven_choices_boundary
+    self.assertEqual(campaign(self.s)["status"], "passed")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'failed' != 'passed'
+- failed
++ passed
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.765s
+
+FAILED (failures=1)

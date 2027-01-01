@@ -1,0 +1,12 @@
+{
+  "kind": "map-v1",
+  "nodes": [
+    {"id": "sites", "label": "Site counts", "given": true},
+    {"id": "mix", "label": "Mixture calculation", "given": true},
+    {"id": "table", "label": "Enumeration table", "given": true},
+    {"id": "dual", "label": "Upper bound witness", "given": true},
+    {"id": "lower", "label": "Achievable", "routes": [["sites", "mix"], ["sites", "table"]]},
+    {"id": "upper", "label": "Unbeatable", "routes": [["sites", "dual"]]},
+    {"id": "optimum", "label": "Exact optimum", "routes": [["lower", "upper"]]}
+  ]
+}

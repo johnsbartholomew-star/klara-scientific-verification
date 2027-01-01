@@ -1,0 +1,21 @@
+{
+  "kind": "coverage-v1",
+  "problem": {
+    "choices": ["A", "B", "C"],
+    "sites": [
+      {"weight": 3, "covers": ["A", "B"]},
+      {"weight": 3, "covers": ["A", "C"]},
+      {"weight": 1, "covers": ["B"]},
+      {"weight": 1, "covers": ["C"]}
+    ]
+  },
+  "certificate": {
+    "problem_sha256": "47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3",
+    "value": "10/11",
+    "mix": [
+      {"order": ["A", "B", "C"], "mass": "8/11"},
+      {"order": ["B", "C", "A"], "mass": "3/11"}
+    ],
+    "dual": ["3/11", "8/11", 0]
+  }
+}

@@ -1,0 +1,3556 @@
+{
+  "certificates": [
+    {
+      "best": [
+        6,
+        8,
+        8
+      ],
+      "best_pure": "7/8",
+      "expected": [
+        "10/11",
+        "10/11",
+        "1"
+      ],
+      "kind": "coverage-v1",
+      "lower": "10/11",
+      "orders_checked": 6,
+      "packet_sha256": "90f031b082b8bc894651d8886c77454d7bb2403abc71f01879daf3fe2fe023a0",
+      "problem_sha256": "47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3",
+      "status": "verified",
+      "upper": "10/11",
+      "value": "10/11"
+    },
+    {
+      "contradiction": "0 < 0",
+      "kind": "infeasible-v1",
+      "packet_sha256": "d039a17408bfd716dfdfe9a49852dbf1a432c5d88d8dfc6e1dc0e1ff662c222b",
+      "problem_sha256": "0e2c842d8d0e0d08cdf278ed9f50d4726756253cbd8f2d8f4686af1072a2a286",
+      "right": "0",
+      "rows_checked": 3,
+      "status": "verified",
+      "strict": true
+    }
+  ],
+  "faults": [
+    {
+      "counts": {
+        "detected": 9,
+        "escape": 0,
+        "retained": 2,
+        "unexpected": 0
+      },
+      "packet_sha256": "90f031b082b8bc894651d8886c77454d7bb2403abc71f01879daf3fe2fe023a0",
+      "seed": 17,
+      "status": "passed",
+      "trials": [
+        {
+          "expected": "problem_pin",
+          "name": "Break problem binding",
+          "observed": "problem_pin",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "problem_sha256"
+          ],
+          "reason": "Problem differs from the pinned input",
+          "replacement": "0000000000000000000000000000000000000000000000000000000000000000",
+          "sha256": "f6c29d31b1b561354ec868cd5b2519b8abf834b46c230b0bc3c4c2a07ea20c36"
+        },
+        {
+          "expected": "fields",
+          "name": "Drop required field",
+          "observed": "fields",
+          "outcome": "detected",
+          "path": [
+            "certificate"
+          ],
+          "reason": "Expected exactly problem_sha256, value, mix, dual",
+          "replacement": {
+            "problem_sha256": "47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3"
+          },
+          "sha256": "e806af7332d2879ce43c5729bed00128d0f24dfcebaaddf152d09c4ab6bd2960"
+        },
+        {
+          "expected": "lower_bound",
+          "name": "Inflate the claim",
+          "observed": "lower_bound",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "value"
+          ],
+          "reason": "Mixture falls below the claim",
+          "replacement": "91/100",
+          "sha256": "19c94ac43cd1b074dd4f742cbdbdcf3bc06bda9a75bba04e543221bd2ced31b6"
+        },
+        {
+          "expected": "upper_bound",
+          "name": "Understate the optimum",
+          "observed": "upper_bound",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "value"
+          ],
+          "reason": "Order beats the proposed dual bound",
+          "replacement": "90/100",
+          "sha256": "f5cb7c5debb2b3c6e8c48aece9a5aa02f90ad1e2b392d4781a9732cf2c3dabdf"
+        },
+        {
+          "expected": "permutation",
+          "name": "Duplicate a choice",
+          "observed": "permutation",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "mix",
+            1,
+            "order",
+            1
+          ],
+          "reason": "Order must be a permutation",
+          "replacement": "A",
+          "sha256": "cbb8522425556f855f21dbdef082adda0a22b06d411db055fc5fc793dba26dd2"
+        },
+        {
+          "expected": "mass",
+          "name": "Zero a mixture weight",
+          "observed": "mass",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "mix",
+            1,
+            "mass"
+          ],
+          "reason": "Weights must form a probability distribution",
+          "replacement": 0,
+          "sha256": "fcc10a1692fb2abf8dc606f51dad22e66d7e5323b07eeb379b158a6d4201962d"
+        },
+        {
+          "expected": "mass",
+          "name": "Delete dual mass",
+          "observed": "mass",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "dual"
+          ],
+          "reason": "Weights must form a probability distribution",
+          "replacement": [
+            "3/11",
+            0,
+            0
+          ],
+          "sha256": "0b1b661fa8209c04f42dd7c022c6796beaf2f7b072b388597a61f5cbde1e67ed"
+        },
+        {
+          "expected": "problem_pin",
+          "name": "Reuse stale proof",
+          "observed": "problem_pin",
+          "outcome": "detected",
+          "path": [
+            "problem",
+            "sites",
+            0,
+            "weight"
+          ],
+          "reason": "Problem differs from the pinned input",
+          "replacement": 1,
+          "sha256": "1d255cb63a6716b3b1e815fd33310586c2492752d03714e41643afcf444d993c"
+        },
+        {
+          "expected": "number",
+          "name": "Substitute a decimal",
+          "observed": "number",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "value"
+          ],
+          "reason": "Expected an integer or fraction p/q with at most 12 digits per part and q > 0",
+          "replacement": "0.91",
+          "sha256": "fa7f45367265710506ff0f056ce6dec06fab509fb954a77201268de6aec93673"
+        },
+        {
+          "expected": "verified",
+          "name": "Reorder the mixture",
+          "observed": "verified",
+          "outcome": "retained",
+          "path": [
+            "certificate",
+            "mix"
+          ],
+          "reason": "Valid certificate",
+          "replacement": [
+            {
+              "mass": "3/11",
+              "order": [
+                "B",
+                "C",
+                "A"
+              ]
+            },
+            {
+              "mass": "8/11",
+              "order": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          ],
+          "sha256": "babfb861f9adb263ab1d736a96179a8ac90e5b525925e82c25d686555acd039f"
+        },
+        {
+          "expected": "verified",
+          "name": "Equivalent fraction",
+          "observed": "verified",
+          "outcome": "retained",
+          "path": [
+            "certificate",
+            "value"
+          ],
+          "reason": "Valid certificate",
+          "replacement": "20/22",
+          "sha256": "d22cbd01ab5d459687b760d858af5d49e905cd170e0b81fd6574c863558366f0"
+        }
+      ]
+    },
+    {
+      "counts": {
+        "detected": 7,
+        "escape": 0,
+        "retained": 1,
+        "unexpected": 0
+      },
+      "packet_sha256": "d039a17408bfd716dfdfe9a49852dbf1a432c5d88d8dfc6e1dc0e1ff662c222b",
+      "seed": 17,
+      "status": "passed",
+      "trials": [
+        {
+          "expected": "problem_pin",
+          "name": "Break problem binding",
+          "observed": "problem_pin",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "problem_sha256"
+          ],
+          "reason": "Problem differs from the pinned input",
+          "replacement": "0000000000000000000000000000000000000000000000000000000000000000",
+          "sha256": "ac9655fec4e784fd486a5da234db0896919702b609870d46a1e08de43bef8135"
+        },
+        {
+          "expected": "fields",
+          "name": "Drop required field",
+          "observed": "fields",
+          "outcome": "detected",
+          "path": [
+            "certificate"
+          ],
+          "reason": "Expected exactly problem_sha256, multipliers",
+          "replacement": {
+            "problem_sha256": "0e2c842d8d0e0d08cdf278ed9f50d4726756253cbd8f2d8f4686af1072a2a286"
+          },
+          "sha256": "5e4df71c52b6cedef738eed4fd9898b328d4ec7a9c465a602a49acc526df7dee"
+        },
+        {
+          "expected": "shape",
+          "name": "Remove a multiplier",
+          "observed": "shape",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "multipliers"
+          ],
+          "reason": "Expected a list of length 3",
+          "replacement": [
+            1,
+            1
+          ],
+          "sha256": "f20be110bfb9cb8c3ca13c8d1ad55aa0ba405436173d190aa7e1112631e9082b"
+        },
+        {
+          "expected": "multiplier",
+          "name": "Zero every multiplier",
+          "observed": "multiplier",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "multipliers"
+          ],
+          "reason": "Require nonnegative weights with a positive entry",
+          "replacement": [
+            0,
+            0,
+            0
+          ],
+          "sha256": "aa0bbfd7e079866611c350e5e36161e02093e32e7e0cf390d4819a891a4c394e"
+        },
+        {
+          "expected": "multiplier",
+          "name": "Reverse a sign",
+          "observed": "multiplier",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "multipliers",
+            2
+          ],
+          "reason": "Require nonnegative weights with a positive entry",
+          "replacement": "-1",
+          "sha256": "1114e12356c05efd77258660cf4ba02644b6bba4b27e0f8230dcb8be6f777e62"
+        },
+        {
+          "expected": "problem_pin",
+          "name": "Reuse stale proof",
+          "observed": "problem_pin",
+          "outcome": "detected",
+          "path": [
+            "problem",
+            "rows",
+            0,
+            "b"
+          ],
+          "reason": "Problem differs from the pinned input",
+          "replacement": 2,
+          "sha256": "e75e10de32d4c41bf606b5fe84639657373243b16129209c7d1a1d6fc967549b"
+        },
+        {
+          "expected": "number",
+          "name": "Use a zero denominator",
+          "observed": "number",
+          "outcome": "detected",
+          "path": [
+            "certificate",
+            "multipliers",
+            2
+          ],
+          "reason": "Expected an integer or fraction p/q with at most 12 digits per part and q > 0",
+          "replacement": "1/0",
+          "sha256": "e73aec4c2d5c63fa1aca99312f3d1d2f1e9ea8aa1e986fbf3764d097e209aff8"
+        },
+        {
+          "expected": "verified",
+          "name": "Equivalent fraction",
+          "observed": "verified",
+          "outcome": "retained",
+          "path": [
+            "certificate",
+            "multipliers",
+            2
+          ],
+          "reason": "Valid certificate",
+          "replacement": "1/1",
+          "sha256": "02adf7a15a54b89dba330ad42d0512c62ccaef0153579de5bf195b1885f16f1d"
+        }
+      ]
+    }
+  ],
+  "format": "klara-replay-v1",
+  "graph": {
+    "all_states_sha256": "e996a6248e3d65800047e2b57366a534c724de54451e7e481cdd67c0732ba53b",
+    "example": {
+      "map_sha256": "0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b",
+      "rerouted": [],
+      "review": [
+        "lower",
+        "optimum"
+      ],
+      "status": "analyzed",
+      "supported": [
+        "dual",
+        "sites",
+        "upper"
+      ],
+      "unsupported": [
+        "lower",
+        "optimum"
+      ],
+      "withdrawn": [
+        "mix",
+        "table"
+      ],
+      "witness": {
+        "upper": [
+          "sites",
+          "dual"
+        ]
+      }
+    },
+    "subsets": 128
+  },
+  "sweep": {
+    "counts": {
+      "lower_bound": 232,
+      "upper_bound": 23,
+      "verified": 1
+    },
+    "rows": [
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "2/3",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "1/2",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "2/5",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "25/44",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "5/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "28/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "31/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "31/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "31/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "31/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "15/22",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "6/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "5/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "3/4",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "3/5",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "1/2",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "36/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "6/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "13/22",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "19/22",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "38/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "19/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "38/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "41/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "41/66",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "41/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "1",
+        "claim": "10/11",
+        "order": [
+          "B",
+          "C",
+          "A"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          1,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "4/5",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "2/3",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "4/7",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "47/66",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "47/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "46/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "23/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "46/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "23/44",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "49/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "49/66",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "49/88",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "91/99",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          1,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "26/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "52/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "13/22",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "51/55",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          1,
+          4,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "5/6",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "5/7",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "5/8",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          1,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "53/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "3/5",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "36/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "41/66",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "2/3",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "43/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "47/66",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "49/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "49/66",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "7/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "52/55",
+        "claim": "10/11",
+        "order": [
+          "B",
+          "C",
+          "A"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          2,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "43/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "52/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "91/99",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          2,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "97/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "5/7",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "58/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "19/22",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "57/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "57/88",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "91/99",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          2,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "60/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "15/22",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "51/55",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          2,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "63/88",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "113/121",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          2,
+          4,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "119/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "3/4",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          2,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "67/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "89/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "53/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "53/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "53/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "53/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "1",
+        "claim": "10/11",
+        "order": [
+          "B",
+          "C",
+          "A"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          3,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "43/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "89/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "97/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "111/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "reason": "verified",
+        "weights": [
+          3,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "43/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "89/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "91/99",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          3,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "97/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "51/55",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "111/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "119/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "68/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "97/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "51/55",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          3,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "111/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "113/121",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          3,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "119/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "31/33",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          3,
+          4,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "127/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "65/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "133/165",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          3,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "39/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "43/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "89/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "8/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "21/22",
+        "claim": "10/11",
+        "order": [
+          "B",
+          "C",
+          "A"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          2,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "83/99",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "43/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "89/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "91/99",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "97/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "111/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "91/99",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          3,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "97/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "25/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "51/55",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "111/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "113/121",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "119/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "31/33",
+        "claim": "10/11",
+        "order": [
+          "B",
+          "A",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          3,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "127/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "65/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "133/165",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "achieved": "79/88",
+        "claim": "10/11",
+        "horizon": 1,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "achieved": "105/121",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          1,
+          3
+        ]
+      },
+      {
+        "achieved": "111/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          1,
+          4
+        ]
+      },
+      {
+        "achieved": "113/121",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          4,
+          2,
+          1
+        ]
+      },
+      {
+        "achieved": "29/33",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          2,
+          2
+        ]
+      },
+      {
+        "achieved": "119/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          2,
+          3
+        ]
+      },
+      {
+        "achieved": "61/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "achieved": "31/33",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          4,
+          3,
+          1
+        ]
+      },
+      {
+        "achieved": "127/143",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "achieved": "65/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "achieved": "133/165",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          3,
+          4
+        ]
+      },
+      {
+        "achieved": "135/143",
+        "claim": "10/11",
+        "order": [
+          "A",
+          "B",
+          "C"
+        ],
+        "reason": "upper_bound",
+        "weights": [
+          4,
+          4,
+          4,
+          1
+        ]
+      },
+      {
+        "achieved": "69/77",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "achieved": "47/55",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      {
+        "achieved": "9/11",
+        "claim": "10/11",
+        "horizon": 2,
+        "reason": "lower_bound",
+        "weights": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "rows_sha256": "3ccf2ae153a25b7e0e85b176861b10830c0c5f45d6dc9f08ec1c0f8f09dd773d"
+  }
+}

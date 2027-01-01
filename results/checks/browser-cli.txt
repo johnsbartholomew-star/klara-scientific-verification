@@ -1,0 +1,5 @@
+Chromium 159.0.8154.6
+Passed at 1280 px. All slider states, both fault sets, withdrawal, restore, layout and 4 downloads checked in Python. No external requests.
+Passed at 390 px. All slider states, both fault sets, withdrawal, restore, layout and 4 downloads checked in Python. No external requests.
+Passed at 320 px. All slider states, both fault sets, withdrawal, restore, layout and 4 downloads checked in Python. No external requests.
+Passed at 768 px. All slider states, both fault sets, withdrawal, restore, layout and 4 downloads checked in Python. No external requests.

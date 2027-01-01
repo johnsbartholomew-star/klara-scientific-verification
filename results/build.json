@@ -1,0 +1,35 @@
+{
+  "build_environment": {
+    "pip": "26.2.2",
+    "python": "3.12.14",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "builds": 2,
+  "different_wheel_bytes": 0,
+  "limits": [
+    "No external validation",
+    "No publication to a package index",
+    "Other operating systems untested"
+  ],
+  "offline_demo": {
+    "different_outputs": 0,
+    "execution": [
+      "source module",
+      "installed module in a temporary target directory",
+      "installed CLI entry point on 3.12.14"
+    ],
+    "python": [
+      "3.10.4",
+      "3.12.14",
+      "3.14.7"
+    ],
+    "stdout_sha256": "904f46a09627fd55f5927bf075381a3d3aa2222d561b6e7311ac8835defca0f6"
+  },
+  "scope": "producer packaging check on one arm64 Mac",
+  "source_date_epoch": 1798675200,
+  "version": "0.1.0",
+  "wheel_members": 15,
+  "wheel_sha256": "737690c6b9ce29e2cae91f4a7f0f3f48c7b1d904369dc0d1dc63a0e2c10dbefe",
+  "wheel_source_files_compared": 10
+}

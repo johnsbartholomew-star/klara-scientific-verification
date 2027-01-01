@@ -1,0 +1,15 @@
+{
+  "kind": "infeasible-v1",
+  "problem": {
+    "variables": ["x", "y"],
+    "rows": [
+      {"a": [1, 1], "op": "<=", "b": 1},
+      {"a": [-1, 0], "op": "<=", "b": "-1/2"},
+      {"a": [0, -1], "op": "<", "b": "-1/2"}
+    ]
+  },
+  "certificate": {
+    "problem_sha256": "0e2c842d8d0e0d08cdf278ed9f50d4726756253cbd8f2d8f4686af1072a2a286",
+    "multipliers": [1, 1, 1]
+  }
+}

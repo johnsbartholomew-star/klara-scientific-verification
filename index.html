@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>Klara Foundry · Scientific Verification Suite</title>
+<style>
+:root{--ink:#132f32;--muted:#526766;--paper:#f6f7f1;--teal:#006859;--rule:#d5ded7;--green:#acedd1;--gold:#f3c27e;--amber:#8e421a;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:transparent;border:0}button,summary,input{touch-action:manipulation}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e58b2d;outline-offset:4px}
+[hidden]{display:none!important}h1,h2,h3,p,figure{margin:0}p{color:var(--muted)}.inner{width:91%;max-width:1136px;margin:auto}
+header{border-bottom:1px solid var(--rule)}.top,.brand,.row,nav,.label,.key,.actions,.group{display:flex;align-items:center}.row,.top{justify-content:space-between;gap:12px}
+.top{min-height:76px}.brand{gap:11px;font-weight:680;letter-spacing:-.035em;font-size:20px}.brand svg{color:var(--teal);width:33px;height:36px}
+.brand small{letter-spacing:.01em;margin-left:7px;padding-left:20px;border-left:1px solid #cbd6d1;font-size:14px;font-weight:450;color:var(--muted)}
+.label,.eyebrow,.mono,.status,.caption,code{font-family:var(--mono)}.label,.eyebrow,.caption{font-size:11px;line-height:1.4;text-transform:uppercase;letter-spacing:.115em;font-weight:600}
+.label{gap:8px;color:var(--teal)}.label i,.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.hero{padding:38px 0 28px}h1{margin:8px 0 11px;font:normal clamp(38px,5.15vw,66px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.046em}
+.hero p{font-size:17px;max-width:810px;line-height:1.55;text-wrap:pretty}.eyebrow{color:var(--teal)}
+nav{border-bottom:1px solid #c4d0c8;gap:36px;margin-bottom:24px}nav button{min-height:50px;padding:0 2px;border-bottom:3px solid transparent;font-weight:560;color:var(--muted);font-size:15px;display:flex;align-items:center;gap:10px}
+nav .mono{font-size:11px;opacity:.82}nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}nav button:hover{color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.panel{min-width:0;border:1px solid var(--rule);border-radius:16px;padding:25px 27px;background:#fff}
+.dark{background:#103637;color:#f3fff8;border-color:#103637}.dark p,.dark .caption{color:#b8d5cf}.dark .key{font-size:13px;color:#e3efed}.key{gap:10px;flex-wrap:wrap}
+h2{font-size:21px;letter-spacing:-.028em;font-weight:600}h3{font-size:15px;font-weight:620;margin-bottom:6px}
+.key span{display:inline-flex;align-items:center;gap:7px}.key .line{display:inline-block;width:17px;height:3px;border-radius:4px;background:var(--green)}.key .line.dashed{height:0;border-top:3px dashed var(--gold);background:none}
+#plot{width:100%;display:block;overflow:visible;margin:14px 0 9px}.dark .key{gap:20px;margin-top:10px}
+#plot text{font:12px var(--mono);fill:#bed8d0}#plot .point{font-weight:650;font-size:13px;fill:#113b39}
+input[type=range]{margin:9px 0;display:block;width:100%;accent-color:var(--green);cursor:pointer;height:28px}
+.split-label{font-size:13px;letter-spacing:.01em}.split-label b{font:600 14px var(--mono)}.split-label span:first-child{color:var(--green)}.split-label span:last-child{color:var(--gold)}
+.slider{border-top:1px solid #38615f;padding-top:17px}.subtle{line-height:1.35;text-decoration:underline;text-underline-offset:4px;padding:4px 0;font-size:13px}
+.reset{color:var(--green)}.caption{color:var(--muted)}.status{display:inline-flex;align-items:center;gap:7px;color:#00604f;background:#e0f5ea;font-size:12px;font-weight:580;padding:5px 10px;border-radius:22px}
+.status.fail{background:#fff0dd;color:var(--amber)}.answer{display:flex;flex-direction:column;justify-content:space-between}
+.big{display:flex;align-items:baseline;gap:17px;margin:4px 0 5px;flex-wrap:wrap}.big strong{font:normal 62px/1.2 Georgia,serif;letter-spacing:-.05em}.big .mono{color:var(--teal);font-size:17px}.answer p,#faults p,#map p{font-size:14px;line-height:1.53}
+.metrics{margin:18px 0 14px}.metric{padding:10px 0;display:flex;justify-content:space-between;border-top:1px solid #e1e6e2;font-size:14px}
+.metric b{font:600 14px var(--mono);margin-left:10px;line-height:1.6}.actions{gap:12px;justify-content:space-between;flex-wrap:wrap}
+.primary,.outline{font-size:14px;font-weight:580;border:1px solid var(--teal);border-radius:8px;padding:10px 16px;min-height:43px}
+.primary{background:var(--teal);color:white}.primary:hover{background:#004a3e}.outline{color:var(--teal)}.outline:hover{background:#e5f5eb}
+details{margin:20px 0 0;padding:16px 23px;border:1px solid var(--rule);border-radius:12px}
+summary{cursor:pointer;font-weight:600;font-size:15px}.details{display:grid;grid-template-columns:1fr 1.8fr;align-items:center;gap:28px;margin:17px 0 7px}
+.details p{font-size:15px}code{font-size:13px;overflow-wrap:anywhere}table{font-size:13px;border-collapse:collapse}
+td,th{padding:6px 8px;text-align:center;border-bottom:1px solid var(--rule)}td{font-weight:600;color:var(--teal)}
+.chip{margin-top:13px;padding:4px;gap:2px;display:inline-flex;background:#e9efeb;border-radius:10px}.chip button{padding:8px 14px;font-size:14px;border-radius:7px}.chip button[aria-pressed=true]{background:#fff;color:var(--teal);font-weight:600;box-shadow:0 1px 3px #10363720}
+#faults .split{grid-template-columns:1fr 1fr}.faults-list{display:grid;gap:2px;margin-top:14px}
+.faults-list button{display:flex;justify-content:space-between;gap:5px;border:1px solid transparent;padding:8px 9px;align-items:center;border-radius:6px;text-align:left;font-size:14px}
+.faults-list button:hover,.faults-list button[aria-pressed=true]{background:#eef5ef}.faults-list button[aria-pressed=true]{border-color:#79aa9a}
+.faults-list small{font:11px var(--mono);color:#3c645b}.faults-list .retained small{color:#335481}.faults-list .retained span::before{color:#335481;content:"＋ "}
+.faults-list button:not(.retained) span::before{color:var(--teal);content:"✓  "}
+.counts{display:flex;flex-wrap:wrap;gap:21px;border-bottom:1px solid #36625c;padding:17px 0;margin-bottom:25px}
+.counts b{display:block;font:40px/1.3 Georgia,serif}.counts small{color:#bdd9d4;font:12px var(--mono)}
+.dark h2+p{margin-top:10px}.block{padding:16px;background:#0b2c2e;border-radius:10px;margin:18px 0;overflow-wrap:anywhere;white-space:pre-wrap;font:13px/1.8 var(--mono);color:var(--green)}
+#trace .row{margin-top:17px;border-top:1px solid #38615f;padding:13px 0;align-items:flex-start;gap:16px}#trace code{color:var(--green);text-align:right}
+#map .group{gap:10px;margin-top:15px}.toggle-list{margin:17px 0}.toggle-list button{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:13px 0;text-align:left;width:100%;font-size:15px}
+.switch{width:36px;height:21px;border-radius:11px;background:var(--teal);position:relative;flex-shrink:0}
+.switch:after{content:"";position:absolute;width:15px;height:15px;background:white;right:3px;top:3px;border-radius:50%}
+[aria-checked=false] .switch{background:#869897}[aria-checked=false] .switch:after{left:3px;right:auto}
+#tree{display:block;width:100%;height:auto;margin:17px 0}#tree text{font:15px -apple-system,sans-serif;fill:#e2f2ed}#tree .state{font:12px var(--mono)}
+#tree .out text,#tree .lost text{fill:#fbc695}#tree .ok .state{fill:var(--green)}#tree .alt .state{fill:#f7d784}
+#maptext{padding-top:15px;border-top:1px solid #38615f}.dark .caption{cursor:default}.caption .mono{letter-spacing:.01em}
+footer{display:flex;align-items:baseline;justify-content:space-between;gap:20px;color:var(--muted);padding:23px 0 31px;font-size:12px}footer p{max-width:750px}footer span{white-space:nowrap}
+@media(max-width:920px){.inner{width:93%}.panel{padding:20px}.split{gap:14px;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}.brand small{display:none}.choice .primary{padding:10px}.big strong{font-size:50px}}
+@media(max-width:740px){.inner{width:92%}.split,#faults .split,.details{grid-template-columns:minmax(0,1fr)}.hero{padding:24px 0 13px}.hero p{font-size:15px}.top{min-height:62px}.brand{font-size:17px;gap:8px}.brand svg{width:27px}.label{font-size:10px}.panel{padding:19px}.caption,.eyebrow{font-size:10px}h2{font-size:19px}nav{margin-bottom:16px;gap:0;justify-content:space-between}nav button{font-size:14px;min-height:48px}nav .mono{display:none}.metrics{margin:12px 0}.metric{padding:8px 0}.details{gap:16px}details{margin-top:14px;padding:14px 17px}footer{flex-wrap:wrap;gap:9px}.dark .key{font-size:12px;gap:11px}.split-label{font-size:12px}.split-label b{font-size:12px}#plot{margin:10px 0}.big{margin:2px 0}.answer .actions{margin-top:8px}#faults .dark{order:-1}.counts{margin-bottom:14px;padding:9px 0}.counts b{font-size:32px}.block{margin:10px 0;font-size:12px}#trace .row{margin:7px 0;padding:7px 0}#tree{margin:14px 0}#trace .caption{font-size:10px}.hero h1{font-size:clamp(34px,8vw,46px)}.actions{gap:7px}}
+@media(max-width:380px){nav button{font-size:13px}.panel{padding:15px}.brand{font-size:16px}.chip button{padding:7px}td,th{padding:6px 4px}}
+</style>
+</head>
+<body>
+<header><div class="inner top">
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M18 2 34 11 18 20 2 11Z" fill="#ccecdc"/><path d="m2 18 16 9 16-9M2 25l16 9 16-9M18 2v18"/></svg>Klara Foundry <small>Scientific Verification Suite</small></div>
+<div class="label"><i></i>Offline lab</div></div></header>
+<main class="inner">
+<div class="hero">
+<div class="eyebrow" id="kicker">Experiment 01 / 03</div>
+<h1 id="heading">Can we guarantee 10/11?</h1>
+<p id="intro">Three sensors cover eight sites. Pick an activation order before you know how many sensors you can switch on. Can a random choice of orders beat every fixed order?</p></div>
+<nav aria-label="Experiments">
+<button aria-controls="certificate" aria-pressed="true"><span class="mono">01</span>Certificate</button>
+<button aria-controls="faults" aria-pressed="false"><span class="mono">02</span>Fault injection</button>
+<button aria-controls="map" aria-pressed="false"><span class="mono">03</span>Proof map</button></nav>
+<noscript>The interactive lab requires JavaScript. You can reproduce every result offline with the Python CLI.</noscript>
+
+<section id="certificate">
+<div class="split">
+<div class="panel dark">
+<div class="row"><h2>Expected coverage</h2><button type="button" class="subtle reset" id="reset">Reset</button></div>
+<div class="key"><span><i class="line"></i>Stop after one</span><span><i class="line dashed"></i>Stop after two</span></div>
+<svg id="plot" role="img" aria-label="Coverage as a share of the best possible at each stopping point"></svg>
+<div class="slider">
+<label for="mix" class="caption">Probability of starting with A</label>
+<input id="mix" type="range" min="0" max="11" step="1" value="8">
+<div class="row split-label"><span>A → B → C &nbsp; <b id="mass1">8/11</b></span><span><b id="mass2">3/11</b> &nbsp; B → C → A</span></div>
+</div></div>
+<div class="panel answer choice">
+<div aria-live="polite">
+<div class="row"><span class="caption">Worst stop</span><span class="status" id="state"></span></div>
+<div class="big"><strong id="result"></strong><span class="mono" id="percent"></span></div>
+<p id="explanation"></p></div>
+<div class="metrics"><div class="metric">After one sensor <b id="one"></b></div><div class="metric">After two sensors <b id="two"></b></div><div class="metric">After all three <b>100%</b></div><div class="metric">Best fixed order <b>87.5%</b></div></div>
+<div class="actions"><button class="primary" id="optimal">Use optimal mix</button><button class="subtle" id="packet">Save certificate ↓</button></div>
+</div></div>
+<details><summary>Where does 10/11 come from?</summary><div class="details">
+<table><thead><tr><th>Sensor</th><th>Sites 1–3</th><th>4–6</th><th>7</th><th>8</th></tr></thead><tbody>
+<tr><th>A</th><td>✓</td><td>✓</td><td>–</td><td>–</td></tr>
+<tr><th>B</th><td>✓</td><td>–</td><td>✓</td><td>–</td></tr>
+<tr><th>C</th><td>–</td><td>✓</td><td>–</td><td>✓</td></tr></tbody></table>
+<p>A alone sees six sites. B and C together see all eight. The optimal mixture balances the first two stopping points at 10/11 of their respective best counts. Weight those two ratios by 3/11 and 8/11. No order beats 10/11 on that weighted average, so no mixture can beat it at both stops. The stop must be independent of the sampled order. The guarantee holds in expectation.</p>
+</div></details>
+</section>
+<section id="faults" hidden>
+<div class="split">
+<div class="panel">
+<h2>Choose a control</h2>
+<div class="chip" role="group" aria-label="Certificate family"><button id="cover-set" aria-pressed="true">Sensors</button><button id="ineq-set" aria-pressed="false">Inequalities</button></div>
+<div id="edits" class="faults-list"></div>
+</div>
+<div class="panel dark" id="trace">
+<div class="caption" id="trial-label">Campaign · seed 17</div><div class="counts" id="counts"></div>
+<div aria-live="polite"><h2 id="edit"></h2><p id="reason"></p><div class="block" id="diff"></div><div class="row"><span class="caption">Expected</span><code id="want"></code></div><div class="row"><span class="caption">Observed</span><code id="seen"></code></div></div>
+<button class="subtle reset" id="receipt">Save campaign receipt ↓</button>
+</div>
+</div>
+<details><summary>What would a missed fault look like?</summary><div class="details"><h3>A bad edit gets through.</h3><p>An accepted invalid edit is an escape. A rejection for the wrong reason is unexpected. An equivalent edit must still pass. The campaign fails if an escape or unexpected outcome occurs. These results cover only the listed edits.</p></div></details>
+</section>
+<section id="map" hidden>
+<div class="split">
+<div class="panel dark">
+<div class="row"><h2>Support paths</h2><span id="lost" class="caption"></span></div>
+<svg id="tree" viewBox="0 0 532 302" role="img" aria-label="Dependency graph. Withdraw a premise to see its downstream effects."></svg>
+<p id="maptext" aria-live="polite"></p>
+</div>
+<div class="panel answer">
+<div><div class="row"><h2>Available evidence</h2><button class="subtle" id="restore">Restore all</button></div>
+<div class="toggle-list" id="toggles"></div>
+<p>Try removing the mixture calculation. The enumeration table can still support the lower bound. Now remove the table as well.</p></div>
+<div class="group"><button class="outline" id="mapdownload">Save impact report ↓</button></div>
+</div></div>
+<details><summary>How do support paths work?</summary><div class="details"><h3>Every premise in at least one route must be present.</h3><p>The site counts support both bounds. The calculation and the table offer alternative paths to the lower bound. The exact optimum needs both bounds. A missing route signals a need for review, without deciding whether the statement is false. The four inputs here are synthetic assumptions.</p></div></details>
+</section>
+</main>
+<footer class="inner"><p>Explore precomputed results from the bundled synthetic examples. Verify new inputs locally with <code>python -m klara_verify</code>.</p><span class="mono">Klara Verify · 0.1.0</span></footer>
+<script type="application/json" id="records">{"campaigns":[{"counts":{"detected":9,"escape":0,"retained":2,"unexpected":0},"packet_sha256":"90f031b082b8bc894651d8886c77454d7bb2403abc71f01879daf3fe2fe023a0","seed":17,"status":"passed","trials":[{"expected":"problem_pin","name":"Break problem binding","observed":"problem_pin","outcome":"detected","path":["certificate","problem_sha256"],"reason":"Problem differs from the pinned input","replacement":"0000000000000000000000000000000000000000000000000000000000000000","sha256":"f6c29d31b1b561354ec868cd5b2519b8abf834b46c230b0bc3c4c2a07ea20c36"},{"expected":"fields","name":"Drop required field","observed":"fields","outcome":"detected","path":["certificate"],"reason":"Expected exactly problem_sha256, value, mix, dual","replacement":{"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3"},"sha256":"e806af7332d2879ce43c5729bed00128d0f24dfcebaaddf152d09c4ab6bd2960"},{"expected":"lower_bound","name":"Inflate the claim","observed":"lower_bound","outcome":"detected","path":["certificate","value"],"reason":"Mixture falls below the claim","replacement":"91/100","sha256":"19c94ac43cd1b074dd4f742cbdbdcf3bc06bda9a75bba04e543221bd2ced31b6"},{"expected":"upper_bound","name":"Understate the optimum","observed":"upper_bound","outcome":"detected","path":["certificate","value"],"reason":"Order beats the proposed dual bound","replacement":"90/100","sha256":"f5cb7c5debb2b3c6e8c48aece9a5aa02f90ad1e2b392d4781a9732cf2c3dabdf"},{"expected":"permutation","name":"Duplicate a choice","observed":"permutation","outcome":"detected","path":["certificate","mix",1,"order",1],"reason":"Order must be a permutation","replacement":"A","sha256":"cbb8522425556f855f21dbdef082adda0a22b06d411db055fc5fc793dba26dd2"},{"expected":"mass","name":"Zero a mixture weight","observed":"mass","outcome":"detected","path":["certificate","mix",1,"mass"],"reason":"Weights must form a probability distribution","replacement":0,"sha256":"fcc10a1692fb2abf8dc606f51dad22e66d7e5323b07eeb379b158a6d4201962d"},{"expected":"mass","name":"Delete dual mass","observed":"mass","outcome":"detected","path":["certificate","dual"],"reason":"Weights must form a probability distribution","replacement":["3/11",0,0],"sha256":"0b1b661fa8209c04f42dd7c022c6796beaf2f7b072b388597a61f5cbde1e67ed"},{"expected":"problem_pin","name":"Reuse stale proof","observed":"problem_pin","outcome":"detected","path":["problem","sites",0,"weight"],"reason":"Problem differs from the pinned input","replacement":1,"sha256":"1d255cb63a6716b3b1e815fd33310586c2492752d03714e41643afcf444d993c"},{"expected":"number","name":"Substitute a decimal","observed":"number","outcome":"detected","path":["certificate","value"],"reason":"Expected an integer or fraction p/q with at most 12 digits per part and q > 0","replacement":"0.91","sha256":"fa7f45367265710506ff0f056ce6dec06fab509fb954a77201268de6aec93673"},{"expected":"verified","name":"Reorder the mixture","observed":"verified","outcome":"retained","path":["certificate","mix"],"reason":"Valid certificate","replacement":[{"mass":"3/11","order":["B","C","A"]},{"mass":"8/11","order":["A","B","C"]}],"sha256":"babfb861f9adb263ab1d736a96179a8ac90e5b525925e82c25d686555acd039f"},{"expected":"verified","name":"Equivalent fraction","observed":"verified","outcome":"retained","path":["certificate","value"],"reason":"Valid certificate","replacement":"20/22","sha256":"d22cbd01ab5d459687b760d858af5d49e905cd170e0b81fd6574c863558366f0"}]},{"counts":{"detected":7,"escape":0,"retained":1,"unexpected":0},"packet_sha256":"d039a17408bfd716dfdfe9a49852dbf1a432c5d88d8dfc6e1dc0e1ff662c222b","seed":17,"status":"passed","trials":[{"expected":"problem_pin","name":"Break problem binding","observed":"problem_pin","outcome":"detected","path":["certificate","problem_sha256"],"reason":"Problem differs from the pinned input","replacement":"0000000000000000000000000000000000000000000000000000000000000000","sha256":"ac9655fec4e784fd486a5da234db0896919702b609870d46a1e08de43bef8135"},{"expected":"fields","name":"Drop required field","observed":"fields","outcome":"detected","path":["certificate"],"reason":"Expected exactly problem_sha256, multipliers","replacement":{"problem_sha256":"0e2c842d8d0e0d08cdf278ed9f50d4726756253cbd8f2d8f4686af1072a2a286"},"sha256":"5e4df71c52b6cedef738eed4fd9898b328d4ec7a9c465a602a49acc526df7dee"},{"expected":"shape","name":"Remove a multiplier","observed":"shape","outcome":"detected","path":["certificate","multipliers"],"reason":"Expected a list of length 3","replacement":[1,1],"sha256":"f20be110bfb9cb8c3ca13c8d1ad55aa0ba405436173d190aa7e1112631e9082b"},{"expected":"multiplier","name":"Zero every multiplier","observed":"multiplier","outcome":"detected","path":["certificate","multipliers"],"reason":"Require nonnegative weights with a positive entry","replacement":[0,0,0],"sha256":"aa0bbfd7e079866611c350e5e36161e02093e32e7e0cf390d4819a891a4c394e"},{"expected":"multiplier","name":"Reverse a sign","observed":"multiplier","outcome":"detected","path":["certificate","multipliers",2],"reason":"Require nonnegative weights with a positive entry","replacement":"-1","sha256":"1114e12356c05efd77258660cf4ba02644b6bba4b27e0f8230dcb8be6f777e62"},{"expected":"problem_pin","name":"Reuse stale proof","observed":"problem_pin","outcome":"detected","path":["problem","rows",0,"b"],"reason":"Problem differs from the pinned input","replacement":2,"sha256":"e75e10de32d4c41bf606b5fe84639657373243b16129209c7d1a1d6fc967549b"},{"expected":"number","name":"Use a zero denominator","observed":"number","outcome":"detected","path":["certificate","multipliers",2],"reason":"Expected an integer or fraction p/q with at most 12 digits per part and q > 0","replacement":"1/0","sha256":"e73aec4c2d5c63fa1aca99312f3d1d2f1e9ea8aa1e986fbf3764d097e209aff8"},{"expected":"verified","name":"Equivalent fraction","observed":"verified","outcome":"retained","path":["certificate","multipliers",2],"reason":"Valid certificate","replacement":"1/1","sha256":"02adf7a15a54b89dba330ad42d0512c62ccaef0153579de5bf195b1885f16f1d"}]}],"graph":{"kind":"map-v1","nodes":[{"given":true,"id":"sites","label":"Site counts"},{"given":true,"id":"mix","label":"Mixture calculation"},{"given":true,"id":"table","label":"Enumeration table"},{"given":true,"id":"dual","label":"Upper bound witness"},{"id":"lower","label":"Achievable","routes":[["sites","mix"],["sites","table"]]},{"id":"upper","label":"Unbeatable","routes":[["sites","dual"]]},{"id":"optimum","label":"Exact optimum","routes":[["lower","upper"]]}]},"maps":[{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":[],"status":"analyzed","supported":["dual","lower","mix","optimum","sites","table","upper"],"unsupported":[],"withdrawn":[],"witness":{"lower":["sites","mix"],"optimum":["lower","upper"],"upper":["sites","dual"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["dual","mix","table"],"unsupported":["lower","optimum","upper"],"withdrawn":["sites"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":["lower"],"review":[],"status":"analyzed","supported":["dual","lower","optimum","sites","table","upper"],"unsupported":[],"withdrawn":["mix"],"witness":{"lower":["sites","table"],"optimum":["lower","upper"],"upper":["sites","dual"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["dual","table"],"unsupported":["lower","optimum","upper"],"withdrawn":["mix","sites"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":[],"status":"analyzed","supported":["dual","lower","mix","optimum","sites","upper"],"unsupported":[],"withdrawn":["table"],"witness":{"lower":["sites","mix"],"optimum":["lower","upper"],"upper":["sites","dual"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["dual","mix"],"unsupported":["lower","optimum","upper"],"withdrawn":["sites","table"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum"],"status":"analyzed","supported":["dual","sites","upper"],"unsupported":["lower","optimum"],"withdrawn":["mix","table"],"witness":{"upper":["sites","dual"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["dual"],"unsupported":["lower","optimum","upper"],"withdrawn":["mix","sites","table"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["optimum","upper"],"status":"analyzed","supported":["lower","mix","sites","table"],"unsupported":["optimum","upper"],"withdrawn":["dual"],"witness":{"lower":["sites","mix"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["mix","table"],"unsupported":["lower","optimum","upper"],"withdrawn":["dual","sites"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":["lower"],"review":["optimum","upper"],"status":"analyzed","supported":["lower","sites","table"],"unsupported":["optimum","upper"],"withdrawn":["dual","mix"],"witness":{"lower":["sites","table"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["table"],"unsupported":["lower","optimum","upper"],"withdrawn":["dual","mix","sites"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["optimum","upper"],"status":"analyzed","supported":["lower","mix","sites"],"unsupported":["optimum","upper"],"withdrawn":["dual","table"],"witness":{"lower":["sites","mix"]}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["mix"],"unsupported":["lower","optimum","upper"],"withdrawn":["dual","sites","table"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":["sites"],"unsupported":["lower","optimum","upper"],"withdrawn":["dual","mix","table"],"witness":{}},{"map_sha256":"0396fb1f977ac32b67456d1a09b58c92fab1452e0ddbb4d1e282ff9570bc668b","rerouted":[],"review":["lower","optimum","upper"],"status":"analyzed","supported":[],"unsupported":["lower","optimum","upper"],"withdrawn":["dual","mix","sites","table"],"witness":{}}],"trials":[{"guarantee":"2/3","one":"2/3","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"1","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"2/3","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"1"},{"guarantee":"23/33","one":"23/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"1/11","order":["A","B","C"]},{"mass":"10/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"23/33","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"87/88"},{"guarantee":"8/11","one":"8/11","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"2/11","order":["A","B","C"]},{"mass":"9/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"8/11","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"43/44"},{"guarantee":"25/33","one":"25/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"3/11","order":["A","B","C"]},{"mass":"8/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"25/33","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"85/88"},{"guarantee":"26/33","one":"26/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"4/11","order":["A","B","C"]},{"mass":"7/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"26/33","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"21/22"},{"guarantee":"9/11","one":"9/11","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"5/11","order":["A","B","C"]},{"mass":"6/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"9/11","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"83/88"},{"guarantee":"28/33","one":"28/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"6/11","order":["A","B","C"]},{"mass":"5/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"28/33","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"41/44"},{"guarantee":"29/33","one":"29/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"7/11","order":["A","B","C"]},{"mass":"4/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"29/33","claim":"10/11","code":"lower_bound","horizon":1,"message":"Mixture falls below the claim","status":"rejected"},"two":"81/88"},{"guarantee":"10/11","one":"10/11","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"8/11","order":["A","B","C"]},{"mass":"3/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"best":[6,8,8],"best_pure":"7/8","expected":["10/11","10/11","1"],"kind":"coverage-v1","lower":"10/11","orders_checked":6,"packet_sha256":"90f031b082b8bc894651d8886c77454d7bb2403abc71f01879daf3fe2fe023a0","problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","status":"verified","upper":"10/11","value":"10/11"},"two":"10/11"},{"guarantee":"79/88","one":"31/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"9/11","order":["A","B","C"]},{"mass":"2/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"79/88","claim":"10/11","code":"lower_bound","horizon":2,"message":"Mixture falls below the claim","status":"rejected"},"two":"79/88"},{"guarantee":"39/44","one":"32/33","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"10/11","order":["A","B","C"]},{"mass":"1/11","order":["B","C","A"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"39/44","claim":"10/11","code":"lower_bound","horizon":2,"message":"Mixture falls below the claim","status":"rejected"},"two":"39/44"},{"guarantee":"7/8","one":"1","packet":{"certificate":{"dual":["3/11","8/11",0],"mix":[{"mass":"1","order":["A","B","C"]}],"problem_sha256":"47cda9807029cb13cab7bcf810d123453d0cd2fd33c498d164ea0aeabe52eac3","value":"10/11"},"kind":"coverage-v1","problem":{"choices":["A","B","C"],"sites":[{"covers":["A","B"],"weight":3},{"covers":["A","C"],"weight":3},{"covers":["B"],"weight":1},{"covers":["C"],"weight":1}]}},"result":{"achieved":"7/8","claim":"10/11","code":"lower_bound","horizon":2,"message":"Mixture falls below the claim","status":"rejected"},"two":"7/8"}]}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data = JSON.parse($("records").textContent);
+const header = [
+  [$("heading").textContent, $("intro").textContent],
+  ["Can the checker catch a bad edit?", "Change one part of a certificate at a time. A good checker catches the error for the right reason and still accepts a valid alternative."],
+  ["What breaks if evidence disappears?", "Remove a premise and follow its consequences. A second route can keep a conclusion supported even when the original argument is lost."]
+];
+function save(name, obj) {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2) + "\n"], {type:"application/json"}));
+  link.href = url;
+  link.download = name + ".json";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+const nav = Array.from(document.querySelectorAll("nav button"));
+nav.forEach((button, i) => button.onclick = () => {
+  nav.forEach(b => {
+    b.setAttribute("aria-pressed", String(b === button));
+    $(b.getAttribute("aria-controls")).hidden = b !== button;
+  });
+  $("kicker").textContent = "Experiment 0" + (i+1) + " / 03";
+  [$("heading").textContent, $("intro").textContent] = header[i];
+  if (i === 0) drawChart();
+  if (i === 2) drawMap();
+});
+const ns = "http://www.w3.org/2000/svg";
+function svg(parent, tag, attrs, text) {
+  const el = document.createElementNS(ns,tag);
+  Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function value(ratio) {
+  const [a,b = 1] = ratio.split("/").map(Number);
+  return a/b;
+}
+const percent = ratio => (100 * value(ratio)).toFixed(2) + "%";
+function drawChart() {
+  if ($("certificate").hidden) return;
+  const plot = $("plot"), i = Number($("mix").value);
+  const w = plot.clientWidth || 310, h = w < 380 ? 178 : 205;
+  plot.setAttribute("viewBox", "0 0 " + w + " " + h);
+  plot.replaceChildren();
+  const x = k => 43 + (w-61)*k/11, y = v => 14 + (h-45)*(1-v)/0.4;
+  for (const p of [60,70,80,90,100]) {
+    const v = y(p/100);
+    svg(plot,"line",{x1:x(0),y1:v,x2:x(11),y2:v,stroke:"#35615d"});
+    svg(plot,"text",{x:34,y:v+4,"text-anchor":"end"},p+"%");
+  }
+  const cursor = x(i);
+  svg(plot,"line",{x1:cursor,y1:6,x2:cursor,y2:h-30,stroke:"#b2d4c9","stroke-dasharray":"3 4"});
+  const ticks = [0,4,8,11].filter(k => Math.abs(x(k)-cursor)>36);
+  ticks.forEach(k => svg(plot,"text",{x:x(k),y:h-6,"text-anchor":"middle"}, k===11 ? "1" : k===0 ? "0" : k+"/11"));
+  const labelX = Math.min(cursor,w-25);
+  svg(plot,"rect",{x:labelX-23,y:h-23,width:46,height:23,rx:6,fill:"#acedd1"});
+  svg(plot,"text",{x:labelX,y:h-7,"text-anchor":"middle",class:"point"},i+"/11");
+  const lines = [["one","#acedd1","none"],["two","#f3c27e","7 6"]];
+  for (const [key,color,dash] of lines) {
+    const points = data.trials.map((r,k) => x(k)+","+y(value(r[key]))).join(" ");
+    svg(plot,"polyline",{points,fill:"none",stroke:color,"stroke-dasharray":dash,"stroke-width":3,"stroke-linecap":"round"});
+  }
+  lines.forEach(([key,color],n) => {
+    const both = i===8 && n===1;
+    svg(plot,"circle",{cx:cursor,cy:y(value(data.trials[i][key])),r:both?3:6,
+      fill:color,stroke:"#103637","stroke-width":both?1:2});
+  });
+}
+function display() {
+  const i = Number($("mix").value), trial = data.trials[i];
+  const good = trial.result.status === "verified";
+  $("mix").setAttribute("aria-valuetext", i+" out of 11");
+  $("mass1").textContent = i+"/11";
+  $("mass2").textContent = (11-i)+"/11";
+  $("result").textContent = trial.guarantee;
+  $("percent").textContent = percent(trial.guarantee);
+  $("state").textContent = good ? "Verified" : "Rejected";
+  $("state").classList.toggle("fail",!good);
+  $("one").textContent = percent(trial.one);
+  $("two").textContent = percent(trial.two);
+  $("explanation").textContent = good
+    ? "Both stops reach 10/11. The upper bound proves that no mixture can do better. Move the slider to challenge the claim."
+    : "This mix falls short of 10/11 after "+(trial.result.horizon === 1 ? "one sensor. Try starting with A more often." : "two sensors. Try starting with B more often.");
+  drawChart();
+}
+$("mix").oninput = display;
+$("reset").onclick = $("optimal").onclick = () => { $("mix").value = 8; display(); };
+$("packet").onclick = () => save("sensors-"+$("mix").value+"-of-11",data.trials[+$("mix").value].packet);
+
+let family = 0;
+function control(index) {
+  const row = data.campaigns[family].trials[index];
+  Array.from($("edits").children).forEach((b,i) => b.setAttribute("aria-pressed", String(i===index)));
+  $("edit").textContent = row.name;
+  $("reason").textContent = row.reason;
+  $("diff").textContent = row.path.join(".") + "  ←  " + JSON.stringify(row.replacement);
+  $("want").textContent = row.expected;
+  $("seen").textContent = row.observed;
+}
+function campaign(index) {
+  family = index;
+  const record = data.campaigns[index];
+  ["cover-set","ineq-set"].forEach((k,i) => $(k).setAttribute("aria-pressed",String(i===index)));
+  $("counts").replaceChildren();
+  const labels = {detected:"caught", escape:"escaped", retained:"valid edits", unexpected:"unexpected"};
+  Object.entries(labels).forEach(([k,label]) => {
+    const col = document.createElement("div");
+    const n = document.createElement("b"), title = document.createElement("small");
+    n.textContent = record.counts[k];
+    title.textContent = label;
+    col.append(n, title);
+    $("counts").append(col);
+  });
+  $("edits").replaceChildren();
+  record.trials.forEach((row,i) => {
+    const button = document.createElement("button");
+    const title = document.createElement("span"), outcome = document.createElement("small");
+    button.className = row.outcome;
+    title.textContent = row.name;
+    outcome.textContent = row.outcome;
+    button.append(title,outcome);
+    button.onclick = () => control(i);
+    $("edits").append(button);
+  });
+  control(2);
+}
+$("cover-set").onclick = () => campaign(0);
+$("ineq-set").onclick = () => campaign(1);
+$("receipt").onclick = () => save("controls-"+(family ? "inequalities" : "sensors"),data.campaigns[family]);
+
+let mask = 0;
+const nodes = data.graph.nodes;
+const names = Object.fromEntries(nodes.map(n=>[n.id,n.label]));
+const leaves = nodes.filter(n => n.given);
+leaves.forEach((n,i) => {
+  const button = document.createElement("button");
+  button.setAttribute("role","switch");
+  button.id = "toggle-"+n.id;
+  button.textContent = n.label;
+  const icon = document.createElement("span");
+  icon.className = "switch";
+  button.append(icon);
+  button.onclick = () => { mask ^= 1<<i; drawMap(); };
+  $("toggles").append(button);
+});
+function drawMap() {
+  const report = data.maps[mask];
+  leaves.forEach(n => $("toggle-"+n.id).setAttribute("aria-checked",String(report.supported.includes(n.id))));
+  $("lost").textContent = report.review.length+" to review";
+  const desc = report.review.length ? "Review " + report.review.map(k=>names[k]).join(", ") + "." : "All three conclusions still have support.";
+  $("maptext").textContent = desc + (report.rerouted.length ? " The lower bound now relies on the enumeration table." : mask===0 ? " Solid paths show the chosen argument. The dashed line is an alternate route." : "");
+  const box = $("tree");
+  const small = box.clientWidth > 0 && box.clientWidth < 440;
+  box.replaceChildren();
+  const pos = small ? {
+    sites:[1,26,148], mix:[1,91,148], table:[1,156,148], dual:[1,221,148],
+    lower:[188,90,110], upper:[188,221,110], optimum:[78,310,142]
+  } : {
+    sites:[1,36,176], mix:[1,112,176], table:[1,188,176], dual:[1,264,176],
+    lower:[224,81,113], upper:[224,221,113], optimum:[387,151,143]
+  };
+  box.setAttribute("viewBox",small ? "0 0 300 340" : "0 0 532 302");
+  for (const n of nodes.filter(n=>n.routes)) {
+    const [x,y,w] = pos[n.id];
+    for (const k of new Set(n.routes.flat())) {
+      const [u,v,t] = pos[k];
+      const active = (report.witness[n.id]||[]).includes(k);
+      const lost = !report.supported.includes(k) || !report.supported.includes(n.id);
+      const mid = (u+t+x)/2;
+      let path = "M"+(u+t)+" "+v+" C"+mid+" "+v+" "+mid+" "+y+" "+x+" "+y;
+      if (small && n.id==="optimum") {
+        path = k==="upper" ? "M243 244 Q243 274 195 287" : "M188 105 H168 V258 Q168 273 140 287";
+      }
+      svg(box,"path",{d:path,stroke:lost?"#bd8864":active?"#8edbc1":"#8ca7a5","stroke-width":1.8,"stroke-dasharray":active?"none":"4 4",fill:"none"});
+    }
+  }
+  for (const n of nodes) {
+    const [x,y,w] = pos[n.id];
+    const state = report.withdrawn.includes(n.id) ? "out" : report.review.includes(n.id) ? "lost" : report.rerouted.includes(n.id) ? "alt" : "ok";
+    const bad = state==="out" || state==="lost";
+    const group = svg(box,"g",{class:state});
+    svg(group,"rect",{x,y:y-23,width:w,height:46,rx:8,fill:bad?"#453931":"#184c49",stroke:bad?"#bc8a66":"#548983"});
+    const short = {dual:"Upper witness", mix:"Mixture", table:"Enumeration"};
+    svg(group,"text",{x:x+w/2,y:y-3,"text-anchor":"middle"}, (small && short[n.id])||n.label);
+    const note = {out:"withdrawn",lost:"review",alt:"alternate",ok:n.given?"given":"supported"};
+    svg(group,"text",{x:x+w/2,y:y+14,"text-anchor":"middle",class:"state"},note[state]);
+  }
+}
+$("restore").onclick = () => { mask = 0; drawMap(); };
+$("mapdownload").onclick = () => save("impact-"+mask,data.maps[mask]);
+window.addEventListener("resize", () => { drawChart(); if (!$("map").hidden) drawMap(); });
+display();
+campaign(0);
+drawMap();
+</script>
+</body>
+</html>

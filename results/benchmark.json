@@ -1,0 +1,68 @@
+{
+  "clock": "perf_counter_ns",
+  "environment": {
+    "arch": "arm64",
+    "os": "Darwin",
+    "python": "3.14.7"
+  },
+  "format": "klara-benchmark-v1",
+  "repeats": 5,
+  "results": {
+    "coverage_3": {
+      "median_ns": 134625,
+      "output_sha256": "c532f8915d6c2f455d92932aca7ae373efdbd0ac68403b42cf07756b8ce137f0",
+      "samples_ns": [
+        156709,
+        141167,
+        134625,
+        133334,
+        128833
+      ]
+    },
+    "coverage_7": {
+      "median_ns": 55675917,
+      "output_sha256": "8bd9d432851d8e97854ef309e53b0a5910cf26019fc37950ec5c98e538a32581",
+      "samples_ns": [
+        56067833,
+        57009666,
+        55580041,
+        55338042,
+        55675917
+      ]
+    },
+    "faults_coverage_3": {
+      "median_ns": 984917,
+      "output_sha256": "3665362d81e3a88fab6a165cda4994358cbb88d19f0caf48af1f2196212b9aad",
+      "samples_ns": [
+        1019666,
+        1004417,
+        976458,
+        971333,
+        984917
+      ]
+    },
+    "replay": {
+      "median_ns": 17773250,
+      "output_sha256": "3002f5d23ec279b9590803d26fa55d491a4d0321c05b146574c42135c5233964",
+      "samples_ns": [
+        17533459,
+        17789959,
+        17795833,
+        17773250,
+        17717458
+      ]
+    },
+    "sweep_256": {
+      "median_ns": 12638542,
+      "output_sha256": "72f470b601a538752ae79d2a9601a10c025f206c6906cfd33835f13baa0ff68e",
+      "samples_ns": [
+        12638542,
+        12709959,
+        12636208,
+        12656292,
+        12447666
+      ]
+    }
+  },
+  "warmups": 1
+}
