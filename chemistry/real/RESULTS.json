@@ -1,0 +1,501 @@
+{
+ "proteins": [
+  {
+   "id": "7om8",
+   "mistake": "Two amino acids built with the wrong handedness",
+   "wrong": "7om8-v2-0.cif",
+   "right": "7om8-v3-1.cif",
+   "source": "Author's revision note in the PDB entry: Chirality errors in Ile194 and Glu195 of chain Z fixed",
+   "alone": {
+    "verdict": "fail",
+    "problems": [
+     "bond_length",
+     "handedness"
+    ],
+    "not_checked": [],
+    "notes": {
+     "twisted": 4,
+     "close": 66,
+     "cif_part": 1
+    }
+   },
+   "corrected_alone": {
+    "verdict": "fail",
+    "problems": [
+     "clash"
+    ],
+    "not_checked": [],
+    "notes": {
+     "twisted": 4,
+     "close": 106,
+     "cif_part": 1
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "atom_moved",
+     "bond_length",
+     "clash",
+     "handedness"
+    ],
+    "not_checked": [],
+    "notes": {
+     "twisted": 4,
+     "cif_part": 1
+    }
+   },
+   "outcome": "flagged alone: bond_length, handedness"
+  },
+  {
+   "id": "4i3h",
+   "mistake": "Chain links twisted or cis where they should be trans",
+   "wrong": "4i3h-v1-4.cif",
+   "right": "4i3h-v2-2.cif",
+   "source": "Author's revision note in the PDB entry",
+   "alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "twisted": 1,
+     "cis": 6,
+     "incomplete": 457,
+     "close": 19,
+     "cif_part": 1
+    }
+   },
+   "corrected_alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "incomplete": 445,
+     "close": 13,
+     "cif_part": 1
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "residue_mapping"
+    ],
+    "not_checked": [],
+    "notes": {
+     "twisted": 1,
+     "cis": 6,
+     "incomplete": 457,
+     "cif_part": 1
+    }
+   },
+   "outcome": "noted alone: twisted, cis"
+  },
+  {
+   "id": "8v8f",
+   "mistake": "Two chains built backwards",
+   "wrong": "8v8f-v1-0.cif",
+   "right": "8v8f-v2-0.cif",
+   "source": "Author's revision note in the PDB entry",
+   "alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "twisted": 3,
+     "incomplete": 28,
+     "cif_part": 1
+    }
+   },
+   "corrected_alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "incomplete": 23,
+     "cif_part": 1
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "residue_mapping"
+    ],
+    "not_checked": [],
+    "notes": {
+     "twisted": 3,
+     "incomplete": 28,
+     "cif_part": 1
+    }
+   },
+   "outcome": "noted alone: twisted"
+  },
+  {
+   "id": "7bv2",
+   "mistake": "Nine-residue sequence shift near the end of a chain",
+   "wrong": "7bv2-v1-0.cif",
+   "right": "7bv2-v3-5.cif",
+   "source": "Author's revision note in the PDB entry",
+   "alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "incomplete": 12,
+     "close": 2,
+     "cif_part": 1
+    }
+   },
+   "corrected_alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "twisted": 1,
+     "incomplete": 8,
+     "cif_part": 1
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "residue_mapping"
+    ],
+    "not_checked": [],
+    "notes": {
+     "incomplete": 12,
+     "cif_part": 1
+    }
+   },
+   "outcome": "found only against the corrected file"
+  },
+  {
+   "id": "7r2v",
+   "mistake": "Alanine 92 modelled as glutamate",
+   "wrong": "7r2v-v1-0.cif",
+   "right": "7r2v-v2-2.cif",
+   "source": "Author's revision note in the PDB entry",
+   "alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "incomplete": 2,
+     "nonstandard": 2,
+     "close": 2,
+     "cif_part": 1
+    }
+   },
+   "corrected_alone": {
+    "verdict": "unverified",
+    "problems": [],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "nonstandard": 2,
+     "close": 2,
+     "cif_part": 1
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "residue_mapping"
+    ],
+    "not_checked": [],
+    "notes": {
+     "incomplete": 2,
+     "nonstandard": 2,
+     "cif_part": 1
+    }
+   },
+   "outcome": "found only against the corrected file"
+  },
+  {
+   "id": "6vyo",
+   "mistake": "Four chloride ions modelled as zinc",
+   "wrong": "6vyo-v1-1.cif",
+   "right": "6vyo-v2-0.cif",
+   "source": "Author's revision note in the PDB entry",
+   "alone": {
+    "verdict": "pass",
+    "problems": [],
+    "not_checked": [],
+    "notes": {
+     "cif_part": 1
+    }
+   },
+   "corrected_alone": {
+    "verdict": "pass",
+    "problems": [],
+    "not_checked": [],
+    "notes": {
+     "cif_part": 1
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "atom_moved",
+     "atoms_added",
+     "atoms_missing"
+    ],
+    "not_checked": [],
+    "notes": {
+     "cif_part": 1
+    }
+   },
+   "outcome": "found only against the corrected file"
+  },
+  {
+   "id": "1fdx",
+   "mistake": "Sequence and numbering error",
+   "wrong": "1fdx.pdb",
+   "right": "1dur.pdb",
+   "source": "1DUR is titled REPLACEMENT FOR 1FDX",
+   "alone": {
+    "verdict": "fail",
+    "problems": [
+     "bond_length",
+     "handedness"
+    ],
+    "not_checked": [],
+    "notes": {
+     "b_scale": 1,
+     "close": 9
+    }
+   },
+   "corrected_alone": {
+    "verdict": "pass",
+    "problems": [],
+    "not_checked": [],
+    "notes": {
+     "incomplete": 1,
+     "water_occupancy": 15
+    }
+   },
+   "against_corrected": {
+    "verdict": "fail",
+    "problems": [
+     "atoms_added",
+     "atoms_missing",
+     "bond_length",
+     "handedness",
+     "record_changed",
+     "residue_mapping",
+     "sequence_record"
+    ],
+    "not_checked": [],
+    "notes": {
+     "b_scale": 1,
+     "records": 23
+    }
+   },
+   "outcome": "flagged alone: bond_length, handedness"
+  },
+  {
+   "id": "1pf4",
+   "mistake": "Whole structure solved in the wrong hand, retracted",
+   "wrong": "1pf4.pdb",
+   "right": null,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2141898",
+   "alone": {
+    "verdict": "fail",
+    "problems": [
+     "peptide_bond"
+    ],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "incomplete": 88,
+     "close": 122
+    }
+   },
+   "corrected_alone": null,
+   "against_corrected": null,
+   "outcome": "flagged alone: peptide_bond"
+  },
+  {
+   "id": "1s7b",
+   "mistake": "Whole structure solved in the wrong hand, retracted",
+   "wrong": "1s7b.pdb",
+   "right": null,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1805606",
+   "alone": {
+    "verdict": "pass",
+    "problems": [],
+    "not_checked": [],
+    "notes": {
+     "close": 44
+    }
+   },
+   "corrected_alone": null,
+   "against_corrected": null,
+   "outcome": "missed"
+  },
+  {
+   "id": "2hr0",
+   "mistake": "Judged more likely than not falsified or fabricated, withdrawn",
+   "wrong": "2hr0.pdb",
+   "right": null,
+   "source": "https://www.wwpdb.org/documentation/UAB-2",
+   "alone": {
+    "verdict": "fail",
+    "problems": [
+     "clash"
+    ],
+    "not_checked": [
+     "unverified_chain_gap"
+    ],
+    "notes": {
+     "twisted": 4,
+     "cis": 2,
+     "incomplete": 1,
+     "close": 211
+    }
+   },
+   "corrected_alone": null,
+   "against_corrected": null,
+   "outcome": "flagged alone: clash"
+  },
+  {
+   "id": "1bef",
+   "mistake": "Withdrawn after its paper was retracted in the same case",
+   "wrong": "1bef.pdb",
+   "right": null,
+   "source": "https://www.wwpdb.org/documentation/UAB-2",
+   "alone": {
+    "verdict": "fail",
+    "problems": [
+     "clash"
+    ],
+    "not_checked": [],
+    "notes": {
+     "close": 46
+    }
+   },
+   "corrected_alone": null,
+   "against_corrected": null,
+   "outcome": "flagged alone: clash"
+  }
+ ],
+ "molecules": [
+  {
+   "name": "TIC10",
+   "wrong_cid": 336423,
+   "right_cid": 73777259,
+   "source": "PubChem lists CID 336423 as TIC-10 Isomer",
+   "outcome": "found only against the corrected file",
+   "against": [
+    "different_molecule"
+   ]
+  },
+  {
+   "name": "Bosutinib",
+   "wrong_cid": 60202320,
+   "right_cid": 5328940,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3320885",
+   "outcome": "found only against the corrected file",
+   "against": [
+    "different_molecule"
+   ]
+  },
+  {
+   "name": "Samoquasine A",
+   "wrong_cid": 135465824,
+   "right_cid": 5748566,
+   "source": "https://doi.org/10.1021/acs.jnatprod.8b00319",
+   "outcome": "found only against the corrected file",
+   "against": [
+    "different_molecule"
+   ]
+  },
+  {
+   "name": "Nobilisitine A",
+   "wrong_cid": 12303692,
+   "right_cid": 70698006,
+   "source": "https://doi.org/10.1021/ol102249q",
+   "outcome": "found only against the corrected file",
+   "against": [
+    "different_stereo"
+   ]
+  },
+  {
+   "name": "Elatenyne",
+   "wrong_cid": 23426475,
+   "right_cid": 60203421,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10711670",
+   "outcome": "found only against the corrected file",
+   "against": [
+    "different_molecule"
+   ]
+  },
+  {
+   "name": "Aldingenin C",
+   "wrong_cid": 162977842,
+   "right_cid": 14314413,
+   "source": "https://doi.org/10.1021/jo501228v",
+   "outcome": "found only against the corrected file",
+   "against": [
+    "different_molecule"
+   ]
+  }
+ ],
+ "generated": {
+  "molecules": 488,
+  "ours": {
+   "pass": 220,
+   "fail": 268,
+   "unverified": 0
+  },
+  "table": {
+   "bond_length": {
+    "both_ok": 389,
+    "both_bad": 79,
+    "only_ours_bad": 0,
+    "only_theirs_bad": 0
+   },
+   "bond_angle": {
+    "both_ok": 377,
+    "both_bad": 91,
+    "only_ours_bad": 0,
+    "only_theirs_bad": 0
+   },
+   "self_clash": {
+    "both_ok": 440,
+    "both_bad": 23,
+    "only_ours_bad": 0,
+    "only_theirs_bad": 5
+   },
+   "flatness": {
+    "both_ok": 464,
+    "both_bad": 4,
+    "only_ours_bad": 0,
+    "only_theirs_bad": 0
+   },
+   "sdf_damaged": {
+    "both_ok": 468,
+    "both_bad": 20,
+    "only_ours_bad": 0,
+    "only_theirs_bad": 0
+   }
+  },
+  "agreed": 2355,
+  "compared": 2360
+ }
+}

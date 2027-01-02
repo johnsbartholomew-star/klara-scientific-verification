@@ -1,0 +1,26 @@
+{
+ "entries": [
+  {
+   "id": "1ubq",
+   "require": [
+    "rmsd",
+    "tm_score"
+   ]
+  },
+  {
+   "id": "1ay7",
+   "require": [
+    "rmsd",
+    "tm_score",
+    "dockq"
+   ]
+  }
+ ],
+ "tolerances": {
+  "dockq": 0.99,
+  "rmsd_angstrom": 0.001,
+  "rmsd_methods_angstrom": 0.01,
+  "tm_score": 0.999
+ },
+ "usalign_sha256": "4ac238e663ccc26242eac3f739a13839fe6994b38d885ccb5a00eeb96196aa98"
+}

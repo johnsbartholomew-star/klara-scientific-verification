@@ -18,6 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+PLAN = ROOT/"plans/version-0.2.0.json"
 sys.path.insert(0, str(ROOT))
 from klara_chem import __main__ as cli, receipts as R
 
@@ -42,9 +43,9 @@ TOOLS = ("BRIEF.md", "blind.py", "judge.py", "sandbox.sh", "validate.py")
 
 def locked(folder=None):
     """One digest for the checkers and these tools. Every later step must find it unchanged."""
-    plan = R.load(ROOT/"plans/recorded-01.json")
-    R.need(cli.sources() == plan["files"], "the checkers differ from the plan for recorded run 01")
-    pin = R.digest(dict(checkers=R.sha256(ROOT/"plans/recorded-01.json"), tools={n: R.sha256(HERE/n) for n in TOOLS}))
+    plan = R.load(PLAN)
+    R.need(cli.sources() == plan["files"], "the checkers differ from the plan for "+PLAN.stem)
+    pin = R.digest(dict(checkers=R.sha256(PLAN), tools={n: R.sha256(HERE/n) for n in TOOLS}))
     R.need(folder is None or R.load(folder/"beacon.json")["rules_sha256"] == pin, "checkers or tools changed after the draw")
     return pin
 
@@ -112,7 +113,7 @@ def verdict(family, *args):
 def screen(folder):
     """Part A. Do the locked checkers accept untouched public files they have never seen?"""
     locked(folder)
-    raw, tested = folder/"originals", dict(molecules={}, structures={}, quantum={})
+    raw, tested, usable = folder/"originals", dict(molecules={}, structures={}, quantum={}), set()
     for d in ("molecules", "structures", "quantum"):
         (raw/d).mkdir(parents=True)
     rng, missing = stream(folder, "molecules"), []
@@ -130,8 +131,7 @@ def screen(folder):
     ids, rng = pdb_ids(), stream(folder, "structures")
     order, absent = rng.sample(ids, len(ids)), []
     for name in order:
-        enough = sum(v["verdict"] == "pass" for v in tested["structures"].values()) >= ORIGINALS["structures"]
-        if len(tested["structures"]) >= SCREEN["structures"] and enough:
+        if len(tested["structures"]) >= SCREEN["structures"] and len(usable) >= ORIGINALS["structures"]:
             break
         files = {e: fetch(f"https://files.rcsb.org/download/{name}.{e}") for e in ("pdb", "cif")}
         if not all(files.values()):
@@ -140,17 +140,20 @@ def screen(folder):
         for e, data in files.items():
             (raw/f"structures/{name}.{e}").write_bytes(data)
         pdb, cif = (raw/f"structures/{name}.{e}" for e in ("pdb", "cif"))
-        tested["structures"][name] = verdict("structures", pdb, pdb, cif)
+        # Alone, as a user would. Then the mmCIF version against the PDB version, which must count as the same structure.
+        tested["structures"][name] = dict(verdict("structures", pdb), other_format=verdict("structures", cif, pdb))
+        usable |= {name} if tested["structures"][name]["other_format"]["verdict"] == "pass" else set()
     rng = stream(folder, "quantum")
     for name, (charge, shape) in SHAPES.items():
         path = raw/f"quantum/{name}.json"
         made = verdict("quantum", "make", name, charge, shape, round(rng.uniform(0.85, 1.25), 4), path)
         tested["quantum"][name] = verdict("quantum", path) if made["verdict"] == "pass" else made
-    chosen = {f: [n for n in t if t[n]["verdict"] == "pass"][:ORIGINALS[f]] for f, t in tested.items()}
+    chosen = {f: [n for n in t if (n in usable if f == "structures" else t[n]["verdict"] == "pass")][:ORIGINALS[f]]
+              for f, t in tested.items()}
     (folder/"pdb-list.txt").write_text("\n".join(ids)+"\n")
     save(folder/"screen.json", dict(results=tested, chosen=chosen, missing_cids=missing, missing_pdb=absent, pdb_list=len(ids),
          files={str(p.relative_to(raw)): R.sha256(p) for p in sorted(raw.rglob("*.*"))}))
-    return dict(status="pass", drawn={f: count(v["verdict"] for v in t.values()) for f, t in tested.items()},
+    return dict(status="pass", other_format=count(v["other_format"]["verdict"] for v in tested["structures"].values()), drawn={f: count(v["verdict"] for v in t.values()) for f, t in tested.items()},
                 chosen={f: len(v) for f, v in chosen.items()})
 
 

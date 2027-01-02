@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 TESTS = dict(molecules=("molecules", "run"), quantum=("quantum", "run"), scores=("structures", "run_scores"),
-             geometry=("structures", "run_geometry"), contract=("contract", "run"))
+             geometry=("structures", "run_geometry"), shapes=("shape", "run"), records=("pdbfile", "run"), contract=("contract", "run"))
 
 
 def main(test, packet_path, want):

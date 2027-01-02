@@ -1,15 +1,17 @@
-# Pre-test plan · frozen 2027-01-02 for recorded run 01
+# What version 0.2.0 must do · locked before blind round 02
 
 **Question:** does this lab accept correct chemistry and protein-structure files, and reject damaged ones for the right reason?
 
-**Scope:** software checks on public data and synthetic faults. No new chemistry, no protein folding, no GPU, no paid service, no private study data. A pass does not show speed, experimental accuracy, or that a molecule is safe, useful or can be made.
+**Scope:** software checks on public data and planted faults. No new chemistry, no protein folding, no GPU, no paid service, no private study data. A pass does not show that a structure is right, or that a molecule is safe, useful or can be made.
 
 | Test | Must hold on the originals |
 |---|---|
-| molecules | 32 PubChem molecules: one SMILES and one InChI over 20 atom orders each; InChI, InChIKey and formula equal PubChem; mass within 1e-5 u of PubChem by RDKit and by a separate sum |
-| quantum | H2, stretched H2, HeH+, LiH, water in STO-3G: energy unchanged by rotation, shift and atom order within 1e-8 hartree; analytic force within 1e-5 hartree/bohr of central differences; full CI not above Hartree-Fock. Two-electron cases: CCSD equals full CI within 1e-7 hartree, and a separate integral and SCF code equals PySCF within 1e-8 hartree |
-| scores | 1UBQ and 1AY7: PDB and mmCIF agree exactly; RMSD at most 0.001 angstrom, TM-score at least 0.999, DockQ at least 0.99 for 1AY7 |
-| geometry | Peptide bonds 1.15 to 1.60 angstrom; no contact beyond those in the original file. Overlap limits 0.4 angstrom, or 0.8 between N and O atoms |
+| molecules | 32 PubChem molecules: one SMILES and one InChI over 20 atom orders each. InChI, InChIKey, formula and mass fit PubChem. The drawing and its data fields fit the same molecule. |
+| quantum | H2, stretched H2, HeH+, LiH and water in STO-3G: energies, forces and full CI agree with their cross-checks, and a formula used as a name fits the atoms |
+| shapes | Four PubChem 3D molecules: bond lengths, angles, overlaps and flat groups within PoseBusters' published limits |
+| geometry | 1UBQ and 1AY7: chain links, bond lengths, handedness, element names and close contacts |
+| scores | 1UBQ and 1AY7: PDB and mmCIF agree. Every atom within 0.02 angstrom of the original, plus RMSD, TM-score and DockQ |
+| records | 1UBQ and 1AY7: occupancies, B-factors, sequence, disulfides, bonds, unit cell, resolution and header lines agree with the atoms and with the original |
 | contract | Each of 22 receipt and job scenarios ends exactly as listed |
 
 **Controls:** every planted fault must be rejected with its exact listed codes. Every harmless edit must be accepted. One miss, one false rejection or one different code fails the test.
@@ -18,6 +20,17 @@
 
 **Resources:** no time, memory or CPU caps, by the owner's choice. Each calculation uses one thread so that repeated runs match.
 
-**Rules:** one recorded run of the frozen plan. No tolerance changes after freezing. A failed or interrupted run is kept as it is.
+## What changed since recorded run 01
 
-**Known in advance:** the quantum reference energies came from this same PySCF version, so matching them shows repeatability only. The separate checks are the rotation, force, CCSD and own-integral comparisons. Tolerances were set after seeing trial results. Structure thresholds were set after looking at these two files.
+- Masses for 84 elements in place of seven. Ions, hydrogens written out and formulas in any order are accepted.
+- Proteins are compared atom by atom, including ligands, water, hydrogens and alternative positions. The rest of a PDB file is read too.
+- A 3D shape check for small molecules, and a command to check your own files.
+- Most of these changes answer faults that [blind round 01](blind/round-01/RESULT.md) exposed.
+
+## Where the limits come from
+
+- **Bond lengths, handedness, twisted links and severe overlaps in proteins:** set after measuring 76 random PDB entries, listed in `fixtures/residues.json`. Bond lengths and handedness lie outside what those files showed. Two of the files have a severe overlap. Twisted links are only noted, never failed.
+- **Small-molecule shapes:** PoseBusters' published limits, unchanged.
+- **The rest:** tolerances from recorded run 01, except that RMSD went from 0.001 to 0.01 angstrom so that coordinates rounded to two decimals are accepted.
+
+The [plan for recorded run 01](plans/recorded-01.md) is kept as it was. This version has had trial runs only. It has no recorded run yet, because that needs the owner's approval.

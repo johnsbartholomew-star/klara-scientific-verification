@@ -52,7 +52,8 @@ def chem():
 def struct():
     from klara_chem import structures as s
     from klara_chem.receipts import sha256
-    lim = dict(peptide_min_angstrom=1.15, peptide_max_angstrom=1.6, overlap_angstrom=0.4, polar_overlap_angstrom=0.8)
+    lim = dict(peptide_min_angstrom=1.15, peptide_max_angstrom=1.6, overlap_angstrom=0.4, polar_overlap_angstrom=0.8,
+               bond_angstrom=0.3, hand_volume=1.0, twist_degrees=30)
     entries, need = [], {"1ubq": ["rmsd", "tm_score"], "1ay7": ["rmsd", "tm_score", "dockq"]}
     for name in need:
         m, codes = s.load_entry(ROOT, name)
@@ -62,7 +63,7 @@ def struct():
     put("geometry.json", dict(entries=entries, limits=lim))
     put("scores.json", dict(entries=[dict(id=k, require=v) for k, v in need.items()],
         usalign_sha256=sha256(ROOT/"build/bin/USalign"),
-        tolerances=dict(rmsd_angstrom=0.001, tm_score=0.999, dockq=0.99, rmsd_methods_angstrom=0.01)))
+        tolerances=dict(rmsd_angstrom=0.01, atom_angstrom=0.02, tm_score=0.999, dockq=0.99, rmsd_methods_angstrom=0.01)))
     put("contract.json", dict(structure="fixtures/structures/1ubq.pdb"))
 
 

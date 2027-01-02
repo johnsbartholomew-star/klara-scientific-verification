@@ -13,8 +13,11 @@ None of these are copied into this repository, except `klara-verify` and the dat
 | DockQ | 2.1.3 | MIT |
 | US-align | 20260527 | Permissive, notices and references must be kept |
 | klara-verify | 0.1.1, in `vendor/` | MIT |
-| 1UBQ, 1AY7 | wwPDB archive | CC0 1.0 |
-| `fixtures/pubchem.json`, and the same records in `fixtures/molecules.json` | PubChem, retrieved 2027-01-01 | NCBI places no restrictions on use or distribution, and asks for acknowledgment. See below. |
+| 1UBQ, 1AY7, the protein files in `blind/`, and bond lengths measured from the files named in `fixtures/residues.json` | wwPDB archive | CC0 1.0 |
+| `fixtures/masses.json` | NIST Atomic Weights and Isotopic Compositions | US government data, credit requested |
+| AI-made molecules and verdicts used by `real/run.py`, not copied here | Zenodo record 24913687 | CC BY 4.0 |
+| Limits in `klara_chem/shape.py` | PoseBusters, Chem. Sci. 2024, 15, 3130 | Numbers from the paper. None of its code is used. |
+| `fixtures/pubchem.json`, the same records in `fixtures/molecules.json`, `fixtures/shapes.json`, `real/cases.json` and the molecule files in `blind/` | PubChem, retrieved 2027-01-01 and 2027-01-02 | NCBI places no restrictions on use or distribution, and asks for acknowledgment. See below. |
 
 This lab's own code is under the [MIT License](LICENSE). That does not change the terms of anything listed above.
 

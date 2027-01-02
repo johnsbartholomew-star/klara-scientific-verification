@@ -2,6 +2,9 @@
 import hashlib
 import json
 import math
+import re
+import unicodedata
+from collections import Counter
 from pathlib import Path, PurePosixPath
 
 STATES = ("pass", "fail", "unverified")
@@ -103,13 +106,16 @@ def receipt(test, inputs, tools, parameters, tolerances, results, status):
     return dict(body, receipt_sha256=digest(body))
 
 
-def check_receipt(value, root):
-    """Recheck a receipt's own digest and the input files it names."""
+def check_receipt(value, root, kept=None):
+    """Recheck a receipt's own digest and the input files it names. Files that changed later are kept with the run."""
     need(type(value) is dict and value.get("schema") == SCHEMA, "unknown receipt schema")
     body = {k: v for k, v in value.items() if k != "receipt_sha256"}
     need(digest(body) == value.get("receipt_sha256"), "receipt digest mismatch")
     need(value["status"] in STATES, "unknown status")
-    files = check_files(root, value["inputs"])
+    old = {n: h for n, h in value["inputs"].items() if kept and safe(kept, n).is_file()}
+    new = {n: h for n, h in value["inputs"].items() if n not in old}
+    parts = [check_files(r, group) for r, group in ((kept, old), (root, new)) if group or not value["inputs"]]
+    files = dict(status=combine(p["status"] for p in parts), **{k: sorted(sum((p[k] for p in parts), [])) for k in ("missing", "changed")})
     return dict(status=combine([value["status"], files["status"]]), files=files, recorded=value["status"])
 
 
@@ -130,3 +136,17 @@ def differences(left, right, tolerance, path=""):
         ok = math.isfinite(left) and math.isfinite(right) and abs(left - right) <= tolerance
         return [] if ok else [f"{path}: {left!r} != {right!r}"]
     return [] if left == right else [path + ": value"]
+
+
+def atoms_in(formula):
+    """Element counts and charge, whatever the order, in one piece or as parts like C6H7N.ClH. None if it is not a formula."""
+    counts, total = Counter(), 0
+    for part in re.split(r"[.·]", unicodedata.normalize("NFKC", str(formula)).strip()):
+        many, body, charge = re.fullmatch(r"(\d*)(.*?)((?:[+-]\d*)?)", part, re.S).groups()
+        found = re.findall(r"([A-Z][a-z]?)(\d*)", body)
+        if not found or "".join(a + n for a, n in found) != body:
+            return None
+        for symbol, n in found:
+            counts[symbol] += int(many or 1)*int(n or 1)
+        total += int(many or 1)*int(charge[0]+(charge[1:] or "1")) if charge else 0
+    return counts, total

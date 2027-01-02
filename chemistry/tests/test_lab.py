@@ -115,7 +115,8 @@ class StructureFiles(unittest.TestCase):
             return self.s.read(p)
 
     def test_round_trip(self):
-        self.assertEqual(self.read(self.s.pdb_text(self.native)), (self.native, None))
+        again, code = self.read(self.s.pdb_text(self.native))  # The text holds protein only.
+        self.assertEqual((again, code), (dict(chains=self.native["chains"], other=[]), None))
 
     def test_bad_files(self):
         body = self.s.pdb_text(self.native).replace("END\n", "")
@@ -139,9 +140,151 @@ class StructureFiles(unittest.TestCase):
         a = dict(native=self.native, model=bent, require=["rmsd", "tm_score"], tolerances=p["tolerances"],
                  usalign_sha256=p["usalign_sha256"])
         codes, got = self.s.score(a, ROOT)
-        self.assertEqual(codes, ["rmsd", "tm_score"])
+        self.assertEqual(codes, ["rmsd", "atom_moved", "tm_score"])
         self.assertGreater(got["rmsd_angstrom"], 1)
         self.assertLessEqual(abs(got["rmsd_angstrom"]-got["usalign_rmsd_angstrom"]), 0.01)
+
+
+@unittest.skipUnless(STRUCT, "structure environment")
+class Proteins(unittest.TestCase):
+    """What a user gets for a file of their own."""
+    def setUp(self):
+        from klara_chem import own, structures
+        self.own, self.s, self.path = own, structures, ROOT/"fixtures/structures/1ubq.pdb"
+        self.text = self.path.read_text()
+
+    def look(self, text, original=True):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)/"mine.pdb"
+            p.write_text(text)
+            r = self.own.protein(p, self.path if original else None)
+        return r["verdict"], {i["code"] for i in r["problems"]+r["not_checked"]}
+
+    def test_good_files_pass(self):
+        for original in (True, False):
+            self.assertEqual(self.look(self.text, original), ("pass", set()))
+
+    def test_whole_mirror_image_is_seen_without_an_original(self):
+        flipped = self.s.pdb_text(self.s.transform(self.s.read(self.path)[0], self.s.np.diag([1, 1, -1])))
+        self.assertEqual(self.look(flipped, False), ("fail", {"handedness"}))
+
+    def test_small_edits_are_seen_against_the_original(self):
+        lines = self.text.splitlines()
+        water = [n for n in lines if "HOH" not in n or n[:6] != "HETATM"]
+        self.assertEqual(self.look("\n".join(water)), ("fail", {"atoms_missing"}))
+        tip = next(i for i, n in enumerate(lines) if n[12:26] == " NZ  LYS A   6")
+        x = float(lines[tip][30:38])+0.05
+        lines[tip] = lines[tip][:30]+f"{x:8.3f}"+lines[tip][38:]
+        self.assertEqual(self.look("\n".join(lines)), ("fail", {"atom_moved"}))
+
+    def test_flaws_of_the_original_are_not_held_against_a_copy(self):
+        bad = self.s.pdb_text(self.s.transform(self.s.read(self.path)[0], self.s.np.diag([1, 1, -1])))
+        with tempfile.TemporaryDirectory() as t:
+            a, b = Path(t)/"a.pdb", Path(t)/"b.pdb"
+            a.write_text(bad)
+            b.write_text(bad)
+            self.assertEqual((self.own.protein(a)["verdict"], self.own.protein(a, b)["verdict"]), ("fail", "pass"))
+
+    def test_equivalent_labels_may_be_exchanged(self):
+        swap = {" CD1 TYR": " CD2 TYR", " CD2 TYR": " CD1 TYR", " CE1 TYR": " CE2 TYR", " CE2 TYR": " CE1 TYR"}
+        lines = [n[:12]+swap.get(n[12:20], n[12:20])+n[20:] if n[:4] == "ATOM" else n for n in self.text.splitlines()]
+        self.assertEqual(self.look("\n".join(lines)), ("pass", set()))
+        half = {" CD1 TYR": " CD2 TYR", " CD2 TYR": " CD1 TYR"}
+        lines = [n[:12]+half.get(n[12:20], n[12:20])+n[20:] if n[:4] == "ATOM" else n for n in self.text.splitlines()]
+        self.assertEqual(self.look("\n".join(lines))[0], "fail")
+
+    def test_first_alternative_is_used_throughout(self):
+        out = []
+        for n in self.text.splitlines():
+            if n.startswith("ATOM") and n[22:26] == "  20":
+                moved = f"{float(n[30:38])+9:8.3f}"
+                out += [n[:16]+"B"+n[17:30]+moved+n[38:], n[:16]+"A"+n[17:]]
+            else:
+                out.append(n)
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)/"x.pdb"
+            p.write_text("\n".join(out))
+            self.assertEqual(self.s.read(p), self.s.read(self.path))
+        # Both copies claim to be fully present, which the record check must notice.
+        self.assertIn("occupancy", self.look("\n".join(out))[1])
+
+    def test_ring_shaped_chain_is_not_a_clash(self):
+        s = self.s.read(self.path)[0]
+        first, last = s["chains"][0]["residues"][0], s["chains"][0]["residues"][-1]
+        self.assertEqual(self.s.contacts(s, 0.4, 0.8)[0], [])
+        c, n = (next(a for a in r["atoms"] if a[0] == k) for r, k in ((last, "C"), (first, "N")))
+        n[2:] = [c[2]+1330, c[3], c[4]]
+        near = self.s.contacts(s, 1.2, 1.6)[0]
+        self.assertFalse([x for x in near if "MET1:N" in x and "GLY76:C" in x], near)
+
+    def test_modified_residue_stays_in_the_chain(self):
+        text = "\n".join("HETATM"+n[6:17]+"MSE"+n[20:] if n[:4] == "ATOM" and n[17:26] == "MET A   1" else n
+                         for n in self.text.replace("SEQRES   1 A   76  MET", "SEQRES   1 A   76  MSE").splitlines())
+        self.assertEqual(self.look(text, False), ("pass", set()))
+
+
+@unittest.skipUnless(CHEM, "chemistry environment")
+class Molecules(unittest.TestCase):
+    def look(self, name, text, original=None):
+        from klara_chem import own
+        with tempfile.TemporaryDirectory() as t:
+            paths = [Path(t)/f"{i}-{name}" for i, x in enumerate((text, original)) if x is not None]
+            for p, x in zip(paths, (text, original)):
+                p.write_text(x)
+            return [(r["verdict"], {i["code"] for i in r["problems"]+r["not_checked"]}) for r in own.main(*paths)]
+
+    def test_lists_and_empty_files(self):
+        self.assertEqual(self.look("x.smi", "CCO ethanol\n\nCC(C)(C)(C)C bad\n"), [("pass", set()), ("fail", {"valence"})])
+        self.assertEqual(self.look("x.smi", "\n"), [("unverified", {"unverified_empty"})])
+        self.assertEqual(self.look("x.sdf", "not a molecule"), [("fail", {"sdf_damaged"})])
+
+    def test_every_record_is_read(self):
+        from rdkit import Chem
+        blocks = [Chem.MolToMolBlock(Chem.MolFromSmiles(s, sanitize=False)) for s in ("CCO", "CC(C)(C)(C)C")]
+        for end in ("$$$$\n", "$$$$ \n", "$$$$\r\n"):
+            self.assertEqual([v for v, _ in self.look("x.sdf", end.join(blocks))], ["pass", "fail"], repr(end))
+        self.assertEqual(self.look("x.json", json.dumps(dict(SMILES="CCO", InChI="InChI=1S/CH4/h1H4"))), [("fail", {"identifier"})])
+        two = "CCO\nCCN\n"
+        self.assertEqual([v for v, _ in self.look("x.smi", two, two)], ["pass", "pass"])
+        self.assertEqual(self.look("x.smi", two, two+"CCC\n"), [("unverified", {"unverified_count"})])
+
+    def test_hydrogens_in_a_3d_file_are_checked(self):
+        from rdkit import Chem
+        block = json.loads((ROOT/"fixtures/shapes.json").read_text())["molecules"][0]["sdf"]
+        lines = block.split("\n")
+        at = next(i for i, n in enumerate(lines[4:], 4) if n[31:33] == "H ")
+        lines[at] = "    9.0000    9.0000    9.0000"+lines[at][30:]
+        self.assertEqual(self.look("x.sdf", "\n".join(lines)), [("fail", {"bond_length"})])
+
+    def test_formulas_in_other_styles(self):
+        for a, b in (("C6H7N.ClH", "C6H8ClN"), ("2ClH.C4H12N2", "C4H14Cl2N2"), ("C\u2086H\u2081\u2082O\u2086", "C6H12O6"), ("OC2H6", "C2H6O")):
+            self.assertEqual(R.atoms_in(a), R.atoms_in(b), a)
+        for a in ("", "water", "C6H7N.", "C2H6O junk"):
+            self.assertIsNone(R.atoms_in(a), a)
+        self.assertNotEqual(R.atoms_in("HO-"), R.atoms_in("HO"))
+
+    def test_ions_and_both_mass_conventions(self):
+        for mass, want in (("74.096974391", "pass"), ("74.096425811", "pass"), ("74.095877", "fail")):
+            row = json.dumps(dict(smiles="C[N+](C)(C)C", formula="C4H12N+", mass=mass))
+            self.assertEqual(self.look("x.json", row)[0][0], want, mass)
+
+    def test_mirror_image_against_an_original(self):
+        left, right = (json.dumps(dict(smiles=s)) for s in ("C[C@@H](C(=O)O)N", "C[C@H](C(=O)O)N"))
+        self.assertEqual(self.look("x.json", left, right), [("fail", {"different_stereo"})])
+        self.assertEqual(self.look("x.json", left, left), [("pass", set())])
+
+    def test_drawing_may_show_a_side_the_name_leaves_open(self):
+        from rdkit import Chem
+        from rdkit.Chem import AllChem, inchi
+        from klara_chem.molecules import drawing
+        def block(smiles):
+            m = Chem.MolFromSmiles(smiles)
+            AllChem.Compute2DCoords(m)
+            return Chem.MolToMolBlock(m)
+        name = {s: inchi.MolToInchi(Chem.MolFromSmiles(s)) for s in ("CC=CC", "C/C=C/C", "C/C=C\\C", "C[C@@H](C(=O)O)N")}
+        self.assertEqual(drawing(block("C/C=C/C"), name["CC=CC"]), [])
+        self.assertEqual(drawing(block("C/C=C/C"), name["C/C=C\\C"]), ["sdf_identity"])
+        self.assertEqual(drawing(block("CC(C(=O)O)N"), name["C[C@@H](C(=O)O)N"]), ["sdf_identity"])
 
 
 class Runner(unittest.TestCase):

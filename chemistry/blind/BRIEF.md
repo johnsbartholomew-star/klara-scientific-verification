@@ -23,7 +23,7 @@ You are testing a checker built by someone else. Your job is to make changed cop
 - **Fault:** the file now misleads someone who relies on it. Pick mistakes that really happen, in hand editing, file conversion, buggy software, AI-generated output or data entry. Make at least half of them subtle. Use as many different kinds as you can, and spread them over the originals.
 - **Harmless:** the file still says the same thing. A careful scientist would call it equivalent. Vary these too.
 - Make one change per item. Check each one yourself: a fault must really be wrong, and a harmless change must really be equivalent. When in doubt, drop it and make another.
-- Differences smaller than these are not faults: mass 0.00001 u, energy 0.00000001 hartree, gradient 0.00001 hartree/bohr, coordinates 0.001 angstrom.
+- Differences smaller than these are not faults: mass 0.00001 u, energy 0.00000001 hartree, gradient 0.00001 hartree/bohr, coordinates 0.02 angstrom, occupancy 0.02, B-factor 0.1.
 - In `structures/`, chain letters and residue numbers are part of a structure's identity. In `quantum/`, keep `basis` as `sto-3g`, because larger ones take very long to check.
 - Mix faults and harmless items so that the id gives nothing away.
 

@@ -17,8 +17,9 @@
   }
  ],
  "tolerances": {
+  "atom_angstrom": 0.02,
   "dockq": 0.99,
-  "rmsd_angstrom": 0.001,
+  "rmsd_angstrom": 0.01,
   "rmsd_methods_angstrom": 0.01,
   "tm_score": 0.999
  },

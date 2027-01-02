@@ -1,0 +1,283 @@
+{
+ "retrieved": "2027-01-02",
+ "proteins": [
+  {
+   "id": "7om8",
+   "mistake": "Two amino acids built with the wrong handedness",
+   "wrong": "7om8-v2-0.cif",
+   "right": "7om8-v3-1.cif",
+   "source": "Author's revision note in the PDB entry: Chirality errors in Ile194 and Glu195 of chain Z fixed"
+  },
+  {
+   "id": "4i3h",
+   "mistake": "Chain links twisted or cis where they should be trans",
+   "wrong": "4i3h-v1-4.cif",
+   "right": "4i3h-v2-2.cif",
+   "source": "Author's revision note in the PDB entry"
+  },
+  {
+   "id": "8v8f",
+   "mistake": "Two chains built backwards",
+   "wrong": "8v8f-v1-0.cif",
+   "right": "8v8f-v2-0.cif",
+   "source": "Author's revision note in the PDB entry"
+  },
+  {
+   "id": "7bv2",
+   "mistake": "Nine-residue sequence shift near the end of a chain",
+   "wrong": "7bv2-v1-0.cif",
+   "right": "7bv2-v3-5.cif",
+   "source": "Author's revision note in the PDB entry"
+  },
+  {
+   "id": "7r2v",
+   "mistake": "Alanine 92 modelled as glutamate",
+   "wrong": "7r2v-v1-0.cif",
+   "right": "7r2v-v2-2.cif",
+   "source": "Author's revision note in the PDB entry"
+  },
+  {
+   "id": "6vyo",
+   "mistake": "Four chloride ions modelled as zinc",
+   "wrong": "6vyo-v1-1.cif",
+   "right": "6vyo-v2-0.cif",
+   "source": "Author's revision note in the PDB entry"
+  },
+  {
+   "id": "1fdx",
+   "mistake": "Sequence and numbering error",
+   "wrong": "1fdx.pdb",
+   "right": "1dur.pdb",
+   "source": "1DUR is titled REPLACEMENT FOR 1FDX"
+  },
+  {
+   "id": "1pf4",
+   "mistake": "Whole structure solved in the wrong hand, retracted",
+   "wrong": "1pf4.pdb",
+   "right": null,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2141898"
+  },
+  {
+   "id": "1s7b",
+   "mistake": "Whole structure solved in the wrong hand, retracted",
+   "wrong": "1s7b.pdb",
+   "right": null,
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1805606"
+  },
+  {
+   "id": "2hr0",
+   "mistake": "Judged more likely than not falsified or fabricated, withdrawn",
+   "wrong": "2hr0.pdb",
+   "right": null,
+   "source": "https://www.wwpdb.org/documentation/UAB-2"
+  },
+  {
+   "id": "1bef",
+   "mistake": "Withdrawn after its paper was retracted in the same case",
+   "wrong": "1bef.pdb",
+   "right": null,
+   "source": "https://www.wwpdb.org/documentation/UAB-2"
+  }
+ ],
+ "molecules": [
+  {
+   "name": "TIC10",
+   "source": "PubChem lists CID 336423 as TIC-10 Isomer",
+   "wrong": {
+    "cid": 336423,
+    "smiles": "CC1=CC=CC=C1CN2C3=C(CN(CC3)CC4=CC=CC=C4)C(=O)N5C2=NCC5",
+    "inchi": "InChI=1S/C24H26N4O/c1-18-7-5-6-10-20(18)16-28-22-11-13-26(15-19-8-3-2-4-9-19)17-21(22)23(29)27-14-12-25-24(27)28/h2-10H,11-17H2,1H3",
+    "inchikey": "RSAQARAFWMUYLL-UHFFFAOYSA-N",
+    "formula": "C24H26N4O",
+    "mass": "386.21066147"
+   },
+   "right": {
+    "cid": 73777259,
+    "smiles": "CC1=CC=CC=C1CN2C(=O)C3=C(CCN(C3)CC4=CC=CC=C4)N5C2=NCC5",
+    "inchi": "InChI=1S/C24H26N4O/c1-18-7-5-6-10-20(18)16-28-23(29)21-17-26(15-19-8-3-2-4-9-19)13-11-22(21)27-14-12-25-24(27)28/h2-10H,11-17H2,1H3",
+    "inchikey": "VLULRUCCHYVXOH-UHFFFAOYSA-N",
+    "formula": "C24H26N4O",
+    "mass": "386.21066147"
+   }
+  },
+  {
+   "name": "Bosutinib",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3320885",
+   "wrong": {
+    "cid": 60202320,
+    "smiles": "CN1CCN(CC1)CCCOC2=C(C=C3C(=C2)N=CC(=C3NC4=CC(=C(C(=C4)Cl)OC)Cl)C#N)OC",
+    "inchi": "InChI=1S/C26H29Cl2N5O3/c1-32-6-8-33(9-7-32)5-4-10-36-24-14-22-19(13-23(24)34-2)25(17(15-29)16-30-22)31-18-11-20(27)26(35-3)21(28)12-18/h11-14,16H,4-10H2,1-3H3,(H,30,31)",
+    "inchikey": "YCLIWTLPTXAGPQ-UHFFFAOYSA-N",
+    "formula": "C26H29Cl2N5O3",
+    "mass": "529.1647452"
+   },
+   "right": {
+    "cid": 5328940,
+    "smiles": "CN1CCN(CC1)CCCOC2=C(C=C3C(=C2)N=CC(=C3NC4=CC(=C(C=C4Cl)Cl)OC)C#N)OC",
+    "inchi": "InChI=1S/C26H29Cl2N5O3/c1-32-6-8-33(9-7-32)5-4-10-36-25-13-21-18(11-24(25)35-3)26(17(15-29)16-30-21)31-22-14-23(34-2)20(28)12-19(22)27/h11-14,16H,4-10H2,1-3H3,(H,30,31)",
+    "inchikey": "UBPYILGKFZZVDX-UHFFFAOYSA-N",
+    "formula": "C26H29Cl2N5O3",
+    "mass": "529.1647452"
+   }
+  },
+  {
+   "name": "Samoquasine A",
+   "source": "https://doi.org/10.1021/acs.jnatprod.8b00319",
+   "wrong": {
+    "cid": 135465824,
+    "smiles": "C1=CC=C2C(=C1)C=CC3=C2N=CNC3=O",
+    "inchi": "InChI=1S/C12H8N2O/c15-12-10-6-5-8-3-1-2-4-9(8)11(10)13-7-14-12/h1-7H,(H,13,14,15)",
+    "inchikey": "BJVYARVTSUNBMW-UHFFFAOYSA-N",
+    "formula": "C12H8N2O",
+    "mass": "196.063662883"
+   },
+   "right": {
+    "cid": 5748566,
+    "smiles": "C1=CC=C2C(=C1)C3=C(C=N2)C(=O)NC=C3",
+    "inchi": "InChI=1S/C12H8N2O/c15-12-10-7-14-11-4-2-1-3-9(11)8(10)5-6-13-12/h1-7H,(H,13,15)",
+    "inchikey": "ULIAUQBOGQCMQM-UHFFFAOYSA-N",
+    "formula": "C12H8N2O",
+    "mass": "196.063662883"
+   }
+  },
+  {
+   "name": "Nobilisitine A",
+   "source": "https://doi.org/10.1021/ol102249q",
+   "wrong": {
+    "cid": 12303692,
+    "smiles": "CN1CC[C@@H]2[C@H]1[C@H]3[C@@H]([C@@H](C2)O)OC(=O)C4=CC5=C(C=C34)OCO5",
+    "inchi": "InChI=1S/C17H19NO5/c1-18-3-2-8-4-11(19)16-14(15(8)18)9-5-12-13(22-7-21-12)6-10(9)17(20)23-16/h5-6,8,11,14-16,19H,2-4,7H2,1H3/t8-,11+,14-,15-,16+/m0/s1",
+    "inchikey": "ATGABXDKTMWXAQ-VAIJKOLBSA-N",
+    "formula": "C17H19NO5",
+    "mass": "317.12632271"
+   },
+   "right": {
+    "cid": 70698006,
+    "smiles": "CN1CC[C@@H]2[C@H]1[C@@H]3[C@H]([C@@H](C2)O)OC(=O)C4=CC5=C(C=C34)OCO5",
+    "inchi": "InChI=1S/C17H19NO5/c1-18-3-2-8-4-11(19)16-14(15(8)18)9-5-12-13(22-7-21-12)6-10(9)17(20)23-16/h5-6,8,11,14-16,19H,2-4,7H2,1H3/t8-,11+,14+,15-,16-/m0/s1",
+    "inchikey": "ATGABXDKTMWXAQ-FZPJYDSMSA-N",
+    "formula": "C17H19NO5",
+    "mass": "317.12632271"
+   }
+  },
+  {
+   "name": "Elatenyne",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10711670",
+   "wrong": {
+    "cid": 23426475,
+    "smiles": "CC[C@H]1[C@H](C[C@@H]2[C@H](O1)C[C@@H]([C@@H](O2)C/C=C\\C#C)Br)Br",
+    "inchi": "InChI=1S/C15H20Br2O2/c1-3-5-6-7-13-11(17)9-14-15(19-13)8-10(16)12(4-2)18-14/h1,5-6,10-15H,4,7-9H2,2H3/b6-5-/t10-,11-,12-,13-,14+,15+/m0/s1",
+    "inchikey": "ONEBNODSYJNGPV-OXXOWAFVSA-N",
+    "formula": "C15H20Br2O2",
+    "mass": "389.98301"
+   },
+   "right": {
+    "cid": 60203421,
+    "smiles": "CC[C@@H]1[C@H](C[C@@H](O1)[C@@H]2C[C@H]([C@@H](O2)C/C=C\\C#C)Br)Br",
+    "inchi": "InChI=1S/C15H20Br2O2/c1-3-5-6-7-13-11(17)9-15(19-13)14-8-10(16)12(4-2)18-14/h1,5-6,10-15H,4,7-9H2,2H3/b6-5-/t10-,11+,12+,13-,14+,15-/m0/s1",
+    "inchikey": "SKSTYQSRJPCZSW-JJPBSXHVSA-N",
+    "formula": "C15H20Br2O2",
+    "mass": "389.98301"
+   }
+  },
+  {
+   "name": "Aldingenin C",
+   "source": "https://doi.org/10.1021/jo501228v",
+   "wrong": {
+    "cid": 162977842,
+    "smiles": "C[C@]12CCC(C[C@@H]1O)[C@@]3(C(O2)C[C@H](C(O3)(C)C)Br)C",
+    "inchi": "InChI=1S/C15H25BrO3/c1-13(2)10(16)8-12-15(4,19-13)9-5-6-14(3,18-12)11(17)7-9/h9-12,17H,5-8H2,1-4H3/t9?,10-,11+,12?,14+,15-/m1/s1",
+    "inchikey": "IFRYZAZPOYZDBK-NWOHRIMVSA-N",
+    "formula": "C15H25BrO3",
+    "mass": "332.09871"
+   },
+   "right": {
+    "cid": 14314413,
+    "smiles": "C[C@@]1(CC[C@@H](C[C@@H]1Br)[C@@]2([C@@H](C[C@H](C(O2)(C)C)Br)O)C)Cl",
+    "inchi": "InChI=1S/C15H25Br2ClO2/c1-13(2)10(16)8-12(19)15(4,20-13)9-5-6-14(3,18)11(17)7-9/h9-12,19H,5-8H2,1-4H3/t9-,10+,11-,12+,14-,15+/m0/s1",
+    "inchikey": "ZAULPZAMCNCFDT-SYPGZIFDSA-N",
+    "formula": "C15H25Br2ClO2",
+    "mass": "429.99098"
+   }
+  }
+ ],
+ "files": {
+  "7om8-v2-0.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/om/pdb_00007om8/pdb_00007om8_xyz_v2-0.cif.gz",
+   "sha256": "bfb3af8154b7474765b4905632c5d4e94dc75fa04184ea8e52ef8e25b354d0fa"
+  },
+  "7om8-v3-1.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/om/pdb_00007om8/pdb_00007om8_xyz_v3-1.cif.gz",
+   "sha256": "b4372e18ab023781bb9e17f1f92f7bf9f39aa9d41ed9d94c09850507bb52e433"
+  },
+  "4i3h-v1-4.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/i3/pdb_00004i3h/pdb_00004i3h_xyz_v1-4.cif.gz",
+   "sha256": "77b76677193165ad245278efde3bf2c26e96917e85ff220c7777fdc619f08b1f"
+  },
+  "4i3h-v2-2.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/i3/pdb_00004i3h/pdb_00004i3h_xyz_v2-2.cif.gz",
+   "sha256": "2f2cb21b00c2c2eeb6659745dc3a989686e9cf3e29d9277581850159b2167611"
+  },
+  "8v8f-v1-0.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/v8/pdb_00008v8f/pdb_00008v8f_xyz_v1-0.cif.gz",
+   "sha256": "8eca081e9e902a1edcc2b516e938eb316fc73772a2b501e9393a4b69abf0f32c"
+  },
+  "8v8f-v2-0.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/v8/pdb_00008v8f/pdb_00008v8f_xyz_v2-0.cif.gz",
+   "sha256": "51cf0190da49f5caaa2b05070ee750f2f086f4f3a45c03ec177caeda31f4d73e"
+  },
+  "7bv2-v1-0.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/bv/pdb_00007bv2/pdb_00007bv2_xyz_v1-0.cif.gz",
+   "sha256": "4feb9bf1c43a32ac31ba81113c1669b118918d6c6ddf4fa5b25c3e2b861953d9"
+  },
+  "7bv2-v3-5.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/bv/pdb_00007bv2/pdb_00007bv2_xyz_v3-5.cif.gz",
+   "sha256": "a544a9446cdb61ab7e243e51d385f038509e5d173c81c3826a4210472a8de5bb"
+  },
+  "7r2v-v1-0.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/r2/pdb_00007r2v/pdb_00007r2v_xyz_v1-0.cif.gz",
+   "sha256": "7ac167aa086d09961827e8e18e4724ef393f4002e64ba9926591e10bf65559bd"
+  },
+  "7r2v-v2-2.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/r2/pdb_00007r2v/pdb_00007r2v_xyz_v2-2.cif.gz",
+   "sha256": "ba885980cf1f881049be54c20e4e3c9d4f6a95ae822acaaadfa099585ceb57b9"
+  },
+  "6vyo-v1-1.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/vy/pdb_00006vyo/pdb_00006vyo_xyz_v1-1.cif.gz",
+   "sha256": "501f1d79d4a99655222ff6e3bc9a3046d381c4c2bb4bc06c603d3422e45868c2"
+  },
+  "6vyo-v2-0.cif": {
+   "url": "https://files-versioned.wwpdb.org/pdb_versioned/data/entries/vy/pdb_00006vyo/pdb_00006vyo_xyz_v2-0.cif.gz",
+   "sha256": "1978cfb1d24e23f0cb4704ef6da1a4077671b26e17d5b650b56680ffa9d680ab"
+  },
+  "1fdx.pdb": {
+   "url": "https://files.wwpdb.org/pub/pdb/data/structures/obsolete/pdb/fd/pdb1fdx.ent.gz",
+   "sha256": "49da543c9839446c9d7ba10cef81a951825f95286a1bb2b82b83de187d95a5e8"
+  },
+  "1dur.pdb": {
+   "url": "https://files.wwpdb.org/pub/pdb/data/structures/divided/pdb/du/pdb1dur.ent.gz",
+   "sha256": "0d3c367ac5165e6ded15c9ee9be9637639c1211d192c9e653be46c6122aec60c"
+  },
+  "1pf4.pdb": {
+   "url": "https://files.wwpdb.org/pub/pdb/data/structures/obsolete/pdb/pf/pdb1pf4.ent.gz",
+   "sha256": "cf078ecc40d3de26fcae4f951adff714ae614384ab68e7ec794dfebb6ddf24cd"
+  },
+  "1s7b.pdb": {
+   "url": "https://files.wwpdb.org/pub/pdb/data/structures/obsolete/pdb/s7/pdb1s7b.ent.gz",
+   "sha256": "b9419eafe03cb7c56921898855a13b1a9e4fbfa4588148151f2080fa88423ccc"
+  },
+  "2hr0.pdb": {
+   "url": "https://files.wwpdb.org/pub/pdb/data/structures/obsolete/pdb/hr/pdb2hr0.ent.gz",
+   "sha256": "cc80cbf46cf9989eb87fcfc2cdf55a30ee4b34187064668641576f926e8768b1"
+  },
+  "1bef.pdb": {
+   "url": "https://files.wwpdb.org/pub/pdb/data/structures/obsolete/pdb/be/pdb1bef.ent.gz",
+   "sha256": "6c25422d2377316323b387798d227bf26d7a5ce2ebe37ea56def3e82f22580cc"
+  },
+  "generated.zip": {
+   "url": "https://zenodo.org/api/records/24913687/files/pose-gated-cascade-zenodo-v1.0.0.zip/content",
+   "sha256": "54f09e5607ca11ff14f9ebd24fa5c3efce69b335160ee8422c046477fbd187bb"
+  }
+ },
+ "generated": "DiffSBDD molecules and PoseBusters verdicts, Zenodo record 24913687, CC BY 4.0. Not copied here."
+}

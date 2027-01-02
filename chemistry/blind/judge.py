@@ -34,20 +34,11 @@ def quantum(path):
     return q.check(dict(m, max_cycle=100, seed=7, tolerances=load(ROOT/"fixtures/quantum.json")["tolerances"]))
 
 
-def structure(model_path, native_path, cif_path=None):
-    from klara_chem import structures as s
-    p, limits = load(ROOT/"fixtures/scores.json"), load(ROOT/"fixtures/geometry.json")["limits"]
-    (native, bad), (model, code) = s.read(native_path), s.read(model_path)
-    if bad or code:
-        return [bad or code], {}
-    if cif_path and s.read(cif_path) != (native, None):
-        return ["format_disagreement"], {}
-    need = ["rmsd", "tm_score"] + ["dockq"]*(len(native["chains"]) > 1)
-    known = s.contacts(native, limits["overlap_angstrom"], limits["polar_overlap_angstrom"])[0]
-    a, x = s.score(dict(native=native, model=model, require=need, tolerances=p["tolerances"],
-                        usalign_sha256=p["usalign_sha256"]), ROOT)
-    b, y = s.geometry(dict(model=model, limits=limits, known_contacts=known))
-    return a+b, x | y
+def structure(model_path, native_path=None):
+    """The same check a user gets. With an original it looks for differences, alone it looks for faults."""
+    from klara_chem import own
+    r = own.protein(Path(model_path), Path(native_path) if native_path else None)
+    return [p["code"] for p in r["problems"]+r["not_checked"]], {p["code"]: p["where"][:5] for p in r["problems"]}
 
 
 def make(name, charge, shape, by, path):

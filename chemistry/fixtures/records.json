@@ -1,0 +1,12 @@
+{
+ "entries": [
+  "1ubq",
+  "1ay7"
+ ],
+ "limits": {
+  "atom_angstrom": 0.02,
+  "b_factor": 0.1,
+  "occupancy": 0.02,
+  "spread": 0.001
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "files": [
+  "1bv9",
+  "1o49",
+  "1ppd",
+  "1rgl",
+  "1thf",
+  "1tri",
+  "1vwr",
+  "2a8w",
+  "2c07",
+  "2d0d",
+  "2ejc",
+  "2fwv",
+  "2rh3",
+  "2xbs",
+  "2yj8",
+  "2z5r",
+  "2zq3",
+  "3dck",
+  "3fjb",
+  "3fke",
+  "3i4q",
+  "3lhe",
+  "3lve",
+  "3n90",
+  "3r91",
+  "3wl2",
+  "4f26",
+  "4ix0",
+  "4oad",
+  "4wch",
+  "4xcj",
+  "5ans",
+  "5dom",
+  "5fgx",
+  "5ihg",
+  "5k03",
+  "5lir",
+  "5llk",
+  "5pbc",
+  "5rys",
+  "5rz4",
+  "5tff",
+  "5wxg",
+  "5wzw",
+  "5xiu",
+  "6bgf",
+  "6dn4",
+  "6gxe",
+  "6i0i",
+  "6km3",
+  "6nwk",
+  "6vgv",
+  "6wh1",
+  "6wq8",
+  "6wxd",
+  "6ywg",
+  "7c2c",
+  "7f7c",
+  "7ils",
+  "7jif",
+  "7ltd",
+  "7lux",
+  "7nzg",
+  "7qzb",
+  "7r4w",
+  "8bfh",
+  "8bi2",
+  "8oke",
+  "8r5m",
+  "8uqf",
+  "9bzq",
+  "9hk0",
+  "9kkr",
+  "9qmo",
+  "9wzm",
+  "9zop"
+ ],
+ "meaning": "Typical bond length in angstrom for each bond of each amino acid. * holds the backbone bonds.",
+ "source": "Medians over the protein files listed here, downloaded from the wwPDB archive on 2027-01-02. They were drawn with drand quicknet round 30000001 and are never used in a blind round.",
+ "typical": {
+  "*": {
+   "C-O": 1.234,
+   "C-OXT": 1.235,
+   "CA-C": 1.524,
+   "CA-CB": 1.531,
+   "N-CA": 1.459
+  },
+  "ARG": {
+   "CB-CG": 1.522,
+   "CD-NE": 1.46,
+   "CG-CD": 1.522,
+   "CZ-NH1": 1.327,
+   "CZ-NH2": 1.327,
+   "NE-CZ": 1.33
+  },
+  "ASN": {
+   "CB-CG": 1.515,
+   "CG-ND2": 1.327,
+   "CG-OD1": 1.232
+  },
+  "ASP": {
+   "CB-CG": 1.519,
+   "CG-OD1": 1.25,
+   "CG-OD2": 1.25
+  },
+  "CYS": {
+   "CB-SG": 1.809
+  },
+  "GLN": {
+   "CB-CG": 1.522,
+   "CD-NE2": 1.328,
+   "CD-OE1": 1.232,
+   "CG-CD": 1.514
+  },
+  "GLU": {
+   "CB-CG": 1.522,
+   "CD-OE1": 1.251,
+   "CD-OE2": 1.25,
+   "CG-CD": 1.519
+  },
+  "HIS": {
+   "CB-CG": 1.495,
+   "CE1-NE2": 1.321,
+   "CG-CD2": 1.354,
+   "CG-ND1": 1.378,
+   "ND1-CE1": 1.322,
+   "NE2-CD2": 1.374
+  },
+  "ILE": {
+   "CB-CG1": 1.532,
+   "CB-CG2": 1.527,
+   "CG1-CD1": 1.517
+  },
+  "LEU": {
+   "CB-CG": 1.53,
+   "CG-CD1": 1.521,
+   "CG-CD2": 1.522
+  },
+  "LYS": {
+   "CB-CG": 1.522,
+   "CD-CE": 1.52,
+   "CE-NZ": 1.489,
+   "CG-CD": 1.522
+  },
+  "MET": {
+   "CB-CG": 1.519,
+   "CG-SD": 1.804,
+   "SD-CE": 1.79
+  },
+  "PHE": {
+   "CB-CG": 1.505,
+   "CD1-CE1": 1.388,
+   "CD2-CE2": 1.388,
+   "CE1-CZ": 1.382,
+   "CE2-CZ": 1.382,
+   "CG-CD1": 1.389,
+   "CG-CD2": 1.387
+  },
+  "PRO": {
+   "CB-CG": 1.499,
+   "CD-N": 1.474,
+   "CG-CD": 1.508
+  },
+  "SER": {
+   "CB-OG": 1.418
+  },
+  "THR": {
+   "CB-CG2": 1.522,
+   "CB-OG1": 1.432
+  },
+  "TRP": {
+   "CB-CG": 1.497,
+   "CD1-NE1": 1.374,
+   "CD2-CE3": 1.4,
+   "CE2-CD2": 1.411,
+   "CE3-CZ3": 1.385,
+   "CG-CD1": 1.365,
+   "CG-CD2": 1.434,
+   "CH2-CZ2": 1.372,
+   "CZ2-CE2": 1.396,
+   "CZ3-CH2": 1.4,
+   "NE1-CE2": 1.37
+  },
+  "TYR": {
+   "CB-CG": 1.511,
+   "CD1-CE1": 1.388,
+   "CD2-CE2": 1.388,
+   "CE1-CZ": 1.384,
+   "CE2-CZ": 1.383,
+   "CG-CD1": 1.391,
+   "CG-CD2": 1.391,
+   "CZ-OH": 1.376
+  },
+  "VAL": {
+   "CB-CG1": 1.524,
+   "CB-CG2": 1.523
+  }
+ }
+}

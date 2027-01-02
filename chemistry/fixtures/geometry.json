@@ -12,9 +12,12 @@
   }
  ],
  "limits": {
+  "bond_angstrom": 0.3,
+  "hand_volume": 1.0,
   "overlap_angstrom": 0.4,
   "peptide_max_angstrom": 1.6,
   "peptide_min_angstrom": 1.15,
-  "polar_overlap_angstrom": 0.8
+  "polar_overlap_angstrom": 0.8,
+  "twist_degrees": 30
  }
 }

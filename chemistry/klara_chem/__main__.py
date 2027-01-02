@@ -1,4 +1,4 @@
-"""Freeze a plan, run it once, and replay or recheck the receipts."""
+"""Check your own file, or freeze a plan, run it once, and replay or recheck the receipts."""
 import argparse
 import datetime
 import json
@@ -12,9 +12,10 @@ import time
 from pathlib import Path
 
 from . import receipts as R
+from .own import MOLECULE, PROTEIN
 from .worker import ROOT, TESTS
 
-ENVS = dict(molecules="chem", quantum="chem", scores="struct", geometry="struct", contract="struct")
+ENVS = dict(molecules="chem", quantum="chem", shapes="chem", scores="struct", geometry="struct", records="struct", contract="struct")
 THREADS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "BLIS_NUM_THREADS", "NUMEXPR_NUM_THREADS")
 
 
@@ -90,10 +91,10 @@ def run(plan_path, want, out, trial):
 def check(folder):
     sums = dict(reversed(x.split("  ")) for x in (folder/"SHA256SUMS").read_text().splitlines())
     files = R.check_files(folder, sums)
-    recs = {t: R.load(folder/f"{t}.json") for t in TESTS}
-    found = {t: R.check_receipt(r, ROOT) for t, r in recs.items()}
     pin, plan = R.sha256(folder/"plan.json"), R.load(folder/"plan.json")
-    linked = R.load(folder/"intent.json")["plan_sha256"] == pin and all(
+    recs = {t: R.load(folder/f"{t}.json") for t in plan["tests"]}
+    found = {t: R.check_receipt(r, ROOT, folder/"inputs") for t, r in recs.items()}
+    linked = bool(recs) and R.load(folder/"intent.json")["plan_sha256"] == pin and all(
         r["test"] == t and r["parameters"]["plan_sha256"] == pin and r["inputs"] == evidence(t, plan["tests"][t], plan)
         for t, r in recs.items())
     states = [files["status"], "pass" if linked else "fail"]+[f["status"] for f in found.values()]
@@ -108,10 +109,44 @@ def compare(left, right, tolerance):
         R.need(check(d)["files"]["status"] == "pass", f"damaged run {d.name}")
     plans = [R.load(d/"intent.json")["plan_sha256"] for d in (left, right)]
     R.need(plans[0] == plans[1], "runs used different plans")
+    tests = R.load(left/"plan.json")["tests"]
     diff = {t: R.differences(R.load(left/f"{t}.json")["results"], R.load(right/f"{t}.json")["results"], tolerance)
-            for t in TESTS}
-    same = {t: R.sha256(left/f"{t}.json") == R.sha256(right/f"{t}.json") for t in TESTS}
+            for t in tests}
+    same = {t: R.sha256(left/f"{t}.json") == R.sha256(right/f"{t}.json") for t in tests}
     return dict(status="fail" if any(diff.values()) else "pass", differences=diff, identical_bytes=same)
+
+
+def inspect(path, original):
+    """Your own file. Nothing is saved or sent."""
+    kind = path.suffix.lower()
+    R.need(kind in PROTEIN + MOLECULE, "use one of these file types: " + " ".join(PROTEIN + MOLECULE))
+    for p in filter(None, (path, original)):
+        R.need(p.is_file(), f"no such file: {p}")
+    R.need(original is None or (original.suffix.lower() in PROTEIN) == (kind in PROTEIN), "compare a protein with a protein")
+    python = ROOT/f".venv-{'struct' if kind in PROTEIN else 'chem'}/bin/python"
+    R.need(python.is_file(), "run bootstrap.sh first")
+    done = subprocess.run([str(python), "-I", "-B", str(ROOT/"klara_chem/own.py"), *map(str, filter(None, (path.resolve(), original and original.resolve())))],
+                          capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    R.need(done.returncode == 0, "the check stopped: " + done.stderr.strip()[-500:])
+    found = json.loads(done.stdout)
+    return dict(status=R.combine([f["verdict"] for f in found]), results=found)
+
+
+def spoken(got):
+    """The same result in plain words."""
+    title, out = {"pass": "PASS", "fail": "PROBLEM FOUND", "unverified": "COULD NOT FULLY CHECK"}, []
+    for r in got["results"]:
+        facts = ", ".join(f"{k.replace('_', ' ')}: {' '.join(map(str, v)) if isinstance(v, list) else v}" for k, v in r["facts"].items()
+                          if v not in (None, [], "") and k != "inchi")
+        out += [f"{title[r['verdict']]}  {r['name']}", *([f"  {facts}"] if facts else [])]
+        for mark, group in (("x", "problems"), ("?", "not_checked"), ("-", "notes")):
+            for i in r[group]:
+                more = f" and {len(i['where'])-5} more" if len(i["where"]) > 5 else ""
+                out.append(f"  {mark} {i['says']}" + (f": {'; '.join(i['where'][:5])}{more}" if i["where"] else ""))
+    if len(got["results"]) > 1:
+        verdicts = [r["verdict"] for r in got["results"]]
+        out.append("Total: " + ", ".join(f"{verdicts.count(v)} {title[v].lower()}" for v in title if v in verdicts))
+    return "\n".join(out + ["A pass means these checks found nothing wrong. It does not mean the structure is right."])
 
 
 def now():
@@ -133,7 +168,14 @@ def main():
     a.add_argument("left", type=Path)
     a.add_argument("right", type=Path)
     a.add_argument("--tolerance", type=float, default=1e-7)
+    a = sub.add_parser("inspect", help="check a molecule or protein file of your own")
+    a.add_argument("file", type=Path)
+    a.add_argument("--original", type=Path, help="a trusted version to compare with")
+    a.add_argument("--json", action="store_true", help="print JSON in place of words")
     x = cli.parse_args()
+    if x.action == "inspect":
+        got = inspect(x.file, x.original)
+        return got if x.json else dict(status=got["status"], words=spoken(got))
     if x.action == "freeze":
         return dict(status="pass", plan_sha256=freeze(x.plan))
     if x.action == "run":
@@ -147,5 +189,5 @@ if __name__ == "__main__":
     except (R.ReceiptError, OSError, ValueError) as exc:
         print(json.dumps(dict(status="unverified", error=str(exc))))
         sys.exit(2)
-    print(json.dumps(result, indent=1, sort_keys=True))
+    print(result["words"] if "words" in result else json.dumps(result, indent=1, sort_keys=True))
     sys.exit(0 if result["status"] == "pass" else 1)

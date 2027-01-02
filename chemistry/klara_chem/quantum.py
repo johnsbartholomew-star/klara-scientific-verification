@@ -1,6 +1,7 @@
 """Small-molecule PySCF checks. Agreement between calculations, not experimental accuracy."""
 import itertools
 import math
+from collections import Counter
 
 import numpy as np
 import pyscf
@@ -8,7 +9,11 @@ import scipy
 from pyscf import cc, fci, gto, lib, scf
 
 from .adapter import Control, campaign
+from .receipts import atoms_in
 
+WORDS = {"water": "H2O", "ammonia": "NH3", "methane": "CH4", "hydrogen": "H2", "nitrogen": "N2", "oxygen": "O2", "fluorine": "F2",
+         "carbon monoxide": "CO", "carbon dioxide": "CO2", "hydrogen fluoride": "HF", "hydroxide": "OH-", "lithium hydride": "LiH",
+         "beryllium hydride": "BeH2", "dilithium": "Li2", "helium hydride": "HeH+", "hydronium": "H3O+", "ammonium": "NH4+"}
 BOHR = 0.529177210903  # angstrom, CODATA 2018
 
 
@@ -97,18 +102,24 @@ def check(packet):
     elements = [a["element"] for a in packet["atoms"]]
     xyz = np.array([a["xyz_angstrom"] for a in packet["atoms"]], dtype=float) / BOHR
     claimed = np.array([a["gradient"] for a in packet["atoms"]], dtype=float)
+    name = str(packet.get("name", "")).strip()
+    stated = atoms_in(WORDS.get(name.lower(), name))  # A name such as "OH-" or "water" is a claim too.
+    if stated and stated != (Counter(elements), packet["charge"]):
+        codes.append("name")
+    if (sum(gto.charge(e) for e in elements)-packet["charge"]) % 2:
+        return codes + ["unverified_open_shell"], got  # These checks need paired electrons.
     lib.num_threads(1)
     mf = hartree_fock(elements, xyz, packet)
     if not mf.converged:
         return ["unverified_not_converged"], dict(converged=False)
     e = got["rhf_hartree"] = float(mf.e_tot)
-    if abs(e - packet["reference"]["rhf_hartree"]) > tol["energy_hartree"]:
+    if not abs(e - packet["reference"]["rhf_hartree"]) <= tol["energy_hartree"]:
         codes.append("energy_reference")
     # Same molecule, moved, turned and listed backwards.
     turned = (xyz @ rotation(packet["seed"]).T + np.array([1.0, -2.0, 0.5]))[::-1]
     other = hartree_fock(elements[::-1], turned, packet)
     got["rotation_gap_hartree"] = abs(float(other.e_tot) - e)
-    if not other.converged or got["rotation_gap_hartree"] > tol["energy_hartree"]:
+    if not (other.converged and got["rotation_gap_hartree"] <= tol["energy_hartree"]):
         codes.append("invariance")
     # Analytic force against central differences, and against the supplied values.
     grad = mf.nuc_grad_method()
@@ -126,9 +137,9 @@ def check(packet):
         numeric[i, k] = (pair[0]-pair[1])/(2*h)
     got["gradient_gap"] = float(np.max(np.abs(analytic-numeric)))
     got["claimed_gradient_gap"] = float(np.max(np.abs(claimed-numeric)))
-    if got["gradient_gap"] > tol["gradient_hartree_per_bohr"]:
+    if not got["gradient_gap"] <= tol["gradient_hartree_per_bohr"]:
         codes.append("gradient_method")
-    if got["claimed_gradient_gap"] > tol["gradient_hartree_per_bohr"]:
+    if not got["claimed_gradient_gap"] <= tol["gradient_hartree_per_bohr"]:
         codes.append("gradient")
     solver = fci.FCI(mf)
     solver.conv_tol, solver.max_cycle = 1e-12, 200
@@ -138,7 +149,7 @@ def check(packet):
     got["fci_hartree"] = full
     if full > e + 1e-10:
         codes.append("fci_above_hf")
-    if abs(full - packet["reference"]["fci_hartree"]) > tol["energy_hartree"]:
+    if not abs(full - packet["reference"]["fci_hartree"]) <= tol["energy_hartree"]:
         codes.append("fci_reference")
     if mf.mol.nelectron == 2:
         coupled = cc.CCSD(mf)
@@ -147,14 +158,12 @@ def check(packet):
         if not coupled.converged:
             codes.append("unverified_not_converged")
         got["ccsd_fci_gap_hartree"] = abs(float(coupled.e_tot) - full)
-        if got["ccsd_fci_gap_hartree"] > tol["ccsd_fci_hartree"]:
+        if not got["ccsd_fci_gap_hartree"] <= tol["ccsd_fci_hartree"]:
             codes.append("ccsd_fci")
         own = separate_rhf(mf.mol)
-        if own is None:
-            codes.append("unverified_separate_rhf")
-        else:
+        if own is not None:  # It covers two s functions only. Larger cases rely on the other comparisons.
             got["separate_rhf_gap_hartree"] = abs(own - e)
-            if got["separate_rhf_gap_hartree"] > tol["energy_hartree"]:
+            if not got["separate_rhf_gap_hartree"] <= tol["energy_hartree"]:
                 codes.append("separate_rhf")
     return codes, got
 
@@ -174,6 +183,10 @@ def controls(packet):
         ("Atom moved 0.01 angstrom", ("atoms", len(packet["atoms"])-1, "xyz_angstrom"), moved, shifted),
         ("Force sign flipped", ("atoms", len(packet["atoms"])-1, "gradient"),
          [-g for g in first["gradient"]], "gradient"),
+        ("Named as another molecule", ("name",), "carbon dioxide", "name"),
+        ("One electron too few", ("charge",), packet["charge"]+1, "name+unverified_open_shell" if atoms_in(
+            WORDS.get(packet["name"], packet["name"])) else "unverified_open_shell"),
+        ("Force missing", ("atoms", len(packet["atoms"])-1, "gradient"), ["nan"]*3, "gradient"),
         ("Energy changed by a millionth", ("reference", "rhf_hartree"), ref["rhf_hartree"]+1e-6, "energy_reference"),
         ("Correlation left out", ("reference", "fci_hartree"), ref["rhf_hartree"], "fci_reference"),
         ("Calculation stopped early", ("max_cycle",), 1, "unverified_not_converged"),
