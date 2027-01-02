@@ -1,0 +1,1370 @@
+{
+ "sealed_sha256": "ebe836bc98d4b4b088fc5c5f470d25263179574d0807848f3b777e1a6d27e190",
+ "verdicts": {
+  "m01": {
+   "codes": [
+    "identifier"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 3.620000939008605e-07,
+    "molecules": [
+     {
+      "mass_gap_u": 3.620000939008605e-07,
+      "name": "item",
+      "smiles": "Cc1ccc(-c2nnc(NC(=O)[C@H](C)N(c3ccc(C)c(C)c3)S(C)(=O)=O)s2)cc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid100577885",
+   "verdict": "fail"
+  },
+  "m02": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.7999980173044605e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 1.7999980173044605e-08,
+      "name": "item",
+      "smiles": "c1cnn(-c2ccc(CNC3CCC(Oc4ccc5cnccc5c4)CC3)cc2)c1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid59268547",
+   "verdict": "pass"
+  },
+  "m03": {
+   "codes": [
+    "formula",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.0078250235699784,
+    "molecules": [
+     {
+      "mass_gap_u": 1.0078250235699784,
+      "name": "item",
+      "smiles": "CCCCNC(=O)NC(=O)CN1C(=O)N[C@@](C)(Cc2ccc3c(c2)OCO3)C1=O"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid8996353",
+   "verdict": "fail"
+  },
+  "m04": {
+   "codes": [
+    "identifier"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 3.907996415364323e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 3.907996415364323e-08,
+      "name": "item",
+      "smiles": "CCCCOC(=O)C(CC(C)C(=O)OC)ON1C(C)(C)CC(OC(=O)CCCCCCCCC(=O)OC2CC(C)(C)N(O[C@H](CC(C)C(=O)OC)C(=O)OCCCC)C(C)(C)C2)CC1(C)C"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid140438408",
+   "verdict": "fail"
+  },
+  "m05": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.7399997886968777e-07,
+    "molecules": [
+     {
+      "mass_gap_u": 1.7399997886968777e-07,
+      "name": "item",
+      "smiles": "CCCS(=O)(=O)c1ccccc1NC1CNC(=O)C1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid106191977",
+   "verdict": "pass"
+  },
+  "m06": {
+   "codes": [
+    "identifier"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 2.3999973564059474e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 2.3999973564059474e-08,
+      "name": "item",
+      "smiles": "CCOC(=O)[C@@H]1CCCN(C(=O)c2cc(-c3ccc(Cl)cc3)nc3ccccc23)C1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid7859021",
+   "verdict": "fail"
+  },
+  "m07": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 3.560000436664268e-07,
+    "molecules": [
+     {
+      "mass_gap_u": 3.560000436664268e-07,
+      "name": "item",
+      "smiles": "CCC(C)=C(NCC(=O)N1CCCCCC1)Sc1cc2sc(NCC(=O)O)nc2cc1C"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid143593712",
+   "verdict": "pass"
+  },
+  "m08": {
+   "codes": [
+    "identifier",
+    "sdf_identity"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.671003246883629e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 1.671003246883629e-08,
+      "name": "item",
+      "smiles": "Cc1nc(C(=O)N2C[C@@H]3C[C@H]2CN3C(=O)[C@@H](CC(=O)c2cc3ccccc3[nH]2)C(C)(C)C)ccc1-c1ccccc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid58286498",
+   "verdict": "fail"
+  },
+  "m09": {
+   "codes": [
+    "formula",
+    "identifier",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.007276452090025,
+    "molecules": [
+     {
+      "mass_gap_u": 1.007276452090025,
+      "name": "item",
+      "smiles": "Cc1cc(C)cc(C(C)N(CC(=O)[O-])c2ccccc2)c1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid81867257",
+   "verdict": "fail"
+  },
+  "m10": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.0000007932831068e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 1.0000007932831068e-08,
+      "name": "item",
+      "smiles": "Cc1ccc(C(=O)N2CCN(C(=O)c3ccc(C(C)C)cc3)CC2)cc1[N+](=O)[O-]"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid38028026",
+   "verdict": "pass"
+  },
+  "m11": {
+   "codes": [
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 0.001999995999995008,
+    "molecules": [
+     {
+      "mass_gap_u": 0.001999995999995008,
+      "name": "item",
+      "smiles": "CC(c1ccc2ccccc2c1)C1CCCCC1C(=O)O"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid299440",
+   "verdict": "fail"
+  },
+  "m12": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 2.999996695507434e-09,
+    "molecules": [
+     {
+      "mass_gap_u": 2.999996695507434e-09,
+      "name": "item",
+      "smiles": "O=CCc1cccnc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid11073404",
+   "verdict": "pass"
+  },
+  "m13": {
+   "codes": [
+    "identifier"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 3.7039967537566554e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 3.7039967537566554e-08,
+      "name": "item",
+      "smiles": "CCCC/C=C\\CCCCCCC(=O)OCC(COC(=O)CCCCCCC\\C=C/C=C\\C=C/C=C\\CCCCC)OC(=O)CCC/C=C\\C/C=C\\C/C=C/CCCCCCCC"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid138261133",
+   "verdict": "fail"
+  },
+  "m14": {
+   "codes": [
+    "sdf_identity"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 2.603997018013615e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 2.603997018013615e-08,
+      "name": "item",
+      "smiles": "CCOC(=O)/C=C\\CC[C@H](NC(=O)OC(C)(C)C)C(=O)N[C@@H](CCC(N)O)C(=O)N1CCC[C@H]1C(=O)N[C@@H](CC(C)C)C(=O)OC"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid147426495",
+   "verdict": "fail"
+  },
+  "m15": {
+   "codes": [
+    "formula",
+    "identifier",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 14.015650049999977,
+    "molecules": [
+     {
+      "mass_gap_u": 14.015650049999977,
+      "name": "item",
+      "smiles": "CN1CCCC(NCCn2ccnc2)C1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid62976927",
+   "verdict": "fail"
+  },
+  "m16": {
+   "codes": [
+    "formula",
+    "identifier",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 2.0156500610000023,
+    "molecules": [
+     {
+      "mass_gap_u": 2.0156500610000023,
+      "name": "item",
+      "smiles": "OCCc1cccnc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid11073404",
+   "verdict": "fail"
+  },
+  "m17": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 8.200004231184721e-09,
+    "molecules": [
+     {
+      "mass_gap_u": 8.200004231184721e-09,
+      "name": "item",
+      "smiles": "CC(c1ccc2ccccc2c1)C1CCCCC1C(=O)O"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid299440",
+   "verdict": "pass"
+  },
+  "m18": {
+   "codes": [
+    "identifier",
+    "sdf_identity"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.1000025779139833e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 1.1000025779139833e-08,
+      "name": "item",
+      "smiles": "CN(C)C(C#N)=CCN(C)c1ccccc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid86130570",
+   "verdict": "fail"
+  },
+  "m19": {
+   "codes": [
+    "formula",
+    "identifier",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 14.015650042000061,
+    "molecules": [
+     {
+      "mass_gap_u": 14.015650042000061,
+      "name": "item",
+      "smiles": "CCCOc1cc(C(Nc2ccc(C(=N)N)cc2)c2nc(=O)n(-c3ccccc3C(=O)OC(C)=O)[nH]2)ccc1OCC(C)(C)C(=O)N(C)C"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid87267688",
+   "verdict": "fail"
+  },
+  "m20": {
+   "codes": [
+    "identifier",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.9970499219999738,
+    "molecules": [
+     {
+      "mass_gap_u": 1.9970499219999738,
+      "name": "item",
+      "smiles": "Cc1cnc(NC(C)C2CCOCC2)nc1-n1cnc(C(=O)NC[C@H](C)c2cccc([37Cl])c2)c1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid153189364",
+   "verdict": "fail"
+  },
+  "m21": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 8.399979378737044e-09,
+    "molecules": [
+     {
+      "mass_gap_u": 8.399979378737044e-09,
+      "name": "item",
+      "smiles": "Cc1cc(C)cc(C(C)N(CC(=O)O)c2ccccc2)c1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid81867257",
+   "verdict": "pass"
+  },
+  "m22": {
+   "codes": [
+    "sdf_identity"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.3999965631228406e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 1.3999965631228406e-08,
+      "name": "item",
+      "smiles": "COc1nc(C2CC2)nc(NCCN2CCOCC2)c1N"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid82456207",
+   "verdict": "fail"
+  },
+  "m23": {
+   "codes": [
+    "formula",
+    "identifier",
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 15.977156371999854,
+    "molecules": [
+     {
+      "mass_gap_u": 15.977156371999854,
+      "name": "item",
+      "smiles": "COc1cc(C(=O)Sc2ccccc2C=NNC(=O)c2[nH]c3c(C)cc(C)cc3c2-c2ccccc2)cc(OC)c1OC"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid126398965",
+   "verdict": "fail"
+  },
+  "m24": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 4.68500047645648e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 4.68500047645648e-08,
+      "name": "item",
+      "smiles": "Cc1cnc(NC(C)C2CCOCC2)nc1-n1cnc(C(=O)NC[C@H](C)c2cccc(Cl)c2)c1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid153189364",
+   "verdict": "pass"
+  },
+  "m25": {
+   "codes": [
+    "identifier",
+    "sdf_identity"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 2.8000016527585103e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 2.8000016527585103e-08,
+      "name": "item",
+      "smiles": "Cc1cc(NCc2nncn2C(C)C)ncn1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid133314349",
+   "verdict": "fail"
+  },
+  "m26": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 3.7039967537566554e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 3.7039967537566554e-08,
+      "name": "item",
+      "smiles": "CCCC/C=C\\CCCCCCC(=O)OCC(COC(=O)CCCCCCC\\C=C/C=C\\C=C/C=C\\CCCCC)OC(=O)CCC/C=C\\C/C=C\\C/C=C\\CCCCCCCC"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid138261133",
+   "verdict": "pass"
+  },
+  "m27": {
+   "codes": [
+    "identifier"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.899999801935337e-07,
+    "molecules": [
+     {
+      "mass_gap_u": 1.899999801935337e-07,
+      "name": "item",
+      "smiles": "Cn1ccc(CCNS(=O)(=O)C2CCNCC2)n1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid106105586",
+   "verdict": "fail"
+  },
+  "m28": {
+   "codes": [
+    "mass"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 0.43438729200005355,
+    "molecules": [
+     {
+      "mass_gap_u": 0.43438729200005355,
+      "name": "item",
+      "smiles": "COc1ccc(-c2csc(NS(=O)(=O)c3ccc(OC)c(NC(C)=O)c3)n2)cc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid24283549",
+   "verdict": "fail"
+  },
+  "m29": {
+   "codes": [],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.1000025779139833e-08,
+    "molecules": [
+     {
+      "mass_gap_u": 1.1000025779139833e-08,
+      "name": "item",
+      "smiles": "CN(C)C(C#N)=CCN(C)c1ccccc1"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid86130570",
+   "verdict": "pass"
+  },
+  "m30": {
+   "codes": [
+    "sdf_identity"
+   ],
+   "family": "molecules",
+   "measured": {
+    "max_mass_gap_u": 1.9200001588615123e-07,
+    "molecules": [
+     {
+      "mass_gap_u": 1.9200001588615123e-07,
+      "name": "item",
+      "smiles": "CCCn1c(=O)n2cnnc2c2[nH]c(-c3cc(S(=O)(=O)N4CCN(C)CC4)ccc3OCC)cc21"
+     }
+    ],
+    "shuffles_each": 20
+   },
+   "original": "cid135724349",
+   "verdict": "fail"
+  },
+  "q01": {
+   "codes": [
+    "energy_reference"
+   ],
+   "family": "quantum",
+   "measured": {
+    "ccsd_fci_gap_hartree": 4.477973547523106e-12,
+    "claimed_gradient_gap": 3.640120614933906e-07,
+    "fci_hartree": -1.1347922507659827,
+    "gradient_gap": 3.640120614933906e-07,
+    "rhf_hartree": -1.1166102757616783,
+    "rotation_gap_hartree": 4.440892098500626e-16,
+    "separate_rhf_gap_hartree": 1.3322676295501878e-14
+   },
+   "original": "H2",
+   "verdict": "fail"
+  },
+  "q02": {
+   "codes": [],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 8.306371479527286e-08,
+    "fci_hartree": -24.809727135956358,
+    "gradient_gap": 8.306371290789372e-08,
+    "rhf_hartree": -24.751106388189314,
+    "rotation_gap_hartree": 4.263256414560601e-14
+   },
+   "original": "BH",
+   "verdict": "pass"
+  },
+  "q03": {
+   "codes": [
+    "fci_reference"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 4.438128886619097e-07,
+    "fci_hartree": -98.59781292222632,
+    "gradient_gap": 4.438128886619097e-07,
+    "rhf_hartree": -98.57145574163054,
+    "rotation_gap_hartree": 1.4210854715202004e-13
+   },
+   "original": "HF",
+   "verdict": "fail"
+  },
+  "q04": {
+   "codes": [
+    "gradient"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 1.8895534406465853,
+    "fci_hartree": -111.20154620703457,
+    "gradient_gap": 2.3829488160487244e-06,
+    "rhf_hartree": -111.09468114547929,
+    "rotation_gap_hartree": 2.2737367544323206e-13
+   },
+   "original": "CO",
+   "verdict": "fail"
+  },
+  "q05": {
+   "codes": [],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 2.0871410684117353e-07,
+    "fci_hartree": -55.52453980217014,
+    "gradient_gap": 2.0871412773071363e-07,
+    "rhf_hartree": -55.453245620651316,
+    "rotation_gap_hartree": 1.1368683772161603e-13
+   },
+   "original": "NH3",
+   "verdict": "pass"
+  },
+  "q06": {
+   "codes": [
+    "energy_reference",
+    "fci_reference",
+    "gradient"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 0.020929734552587974,
+    "fci_hartree": -15.59155532676868,
+    "gradient_gap": 9.5322101545392e-08,
+    "rhf_hartree": -15.559605759454795,
+    "rotation_gap_hartree": 3.552713678800501e-15
+   },
+   "original": "BeH2",
+   "verdict": "fail"
+  },
+  "q07": {
+   "codes": [
+    "energy_reference",
+    "fci_reference"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 1.074139227341675e-06,
+    "fci_hartree": -107.66758359163865,
+    "gradient_gap": 1.074139227341675e-06,
+    "rhf_hartree": -107.50061861582867,
+    "rotation_gap_hartree": 4.263256414560601e-14
+   },
+   "original": "N2",
+   "verdict": "fail"
+  },
+  "q08": {
+   "codes": [],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 4.230974348651273e-09,
+    "fci_hartree": -14.666957751822938,
+    "gradient_gap": 4.230973571495156e-09,
+    "rhf_hartree": -14.637591795392144,
+    "rotation_gap_hartree": 7.105427357601002e-15
+   },
+   "original": "Li2",
+   "verdict": "pass"
+  },
+  "q09": {
+   "codes": [
+    "energy_reference",
+    "fci_reference",
+    "gradient"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 0.017183365813492557,
+    "fci_hartree": -74.06660190598521,
+    "gradient_gap": 2.759202817337325e-07,
+    "rhf_hartree": -73.9010786899077,
+    "rotation_gap_hartree": 1.1368683772161603e-13
+   },
+   "original": "OH-",
+   "verdict": "fail"
+  },
+  "q10": {
+   "codes": [
+    "gradient"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 0.00635347771466243,
+    "fci_hartree": -39.80247690979114,
+    "gradient_gap": 7.188893258458506e-09,
+    "rhf_hartree": -39.72624539743085,
+    "rotation_gap_hartree": 4.263256414560601e-14
+   },
+   "original": "CH4",
+   "verdict": "fail"
+  },
+  "q11": {
+   "codes": [],
+   "family": "quantum",
+   "measured": {
+    "ccsd_fci_gap_hartree": 3.4501290713251365e-12,
+    "claimed_gradient_gap": 2.0994310512278958e-07,
+    "fci_hartree": -2.8606481932036116,
+    "gradient_gap": 2.0994310512278958e-07,
+    "rhf_hartree": -2.8515482810414907,
+    "rotation_gap_hartree": 0.0,
+    "separate_rhf_gap_hartree": 4.440892098500626e-15
+   },
+   "original": "HeH+",
+   "verdict": "pass"
+  },
+  "q12": {
+   "codes": [
+    "fci_reference"
+   ],
+   "family": "quantum",
+   "measured": {
+    "ccsd_fci_gap_hartree": 4.477973547523106e-12,
+    "claimed_gradient_gap": 3.640120614933906e-07,
+    "fci_hartree": -1.1347922507659827,
+    "gradient_gap": 3.640120614933906e-07,
+    "rhf_hartree": -1.1166102757616783,
+    "rotation_gap_hartree": 4.440892098500626e-16,
+    "separate_rhf_gap_hartree": 1.3322676295501878e-14
+   },
+   "original": "H2",
+   "verdict": "fail"
+  },
+  "q13": {
+   "codes": [
+    "gradient"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 0.00029991693983947437,
+    "fci_hartree": -24.809727135956336,
+    "gradient_gap": 8.306016052728182e-08,
+    "rhf_hartree": -24.751106388189328,
+    "rotation_gap_hartree": 4.973799150320701e-14
+   },
+   "original": "BH",
+   "verdict": "fail"
+  },
+  "q14": {
+   "codes": [
+    "fci_reference"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 4.438128886619097e-07,
+    "fci_hartree": -98.59781292222632,
+    "gradient_gap": 4.438128886619097e-07,
+    "rhf_hartree": -98.57145574163054,
+    "rotation_gap_hartree": 1.4210854715202004e-13
+   },
+   "original": "HF",
+   "verdict": "fail"
+  },
+  "q15": {
+   "codes": [
+    "gradient"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 0.003938096231183519,
+    "fci_hartree": -14.666957751822935,
+    "gradient_gap": 4.232750705490673e-09,
+    "rhf_hartree": -14.63759179539214,
+    "rotation_gap_hartree": 7.105427357601002e-15
+   },
+   "original": "Li2",
+   "verdict": "fail"
+  },
+  "q16": {
+   "codes": [
+    "fci_reference"
+   ],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 2.0864305256759752e-07,
+    "fci_hartree": -55.524539802170054,
+    "gradient_gap": 2.0864305256759752e-07,
+    "rhf_hartree": -55.453245620651316,
+    "rotation_gap_hartree": 5.684341886080802e-14
+   },
+   "original": "NH3",
+   "verdict": "fail"
+  },
+  "q17": {
+   "codes": [],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 1.0740255405039534e-06,
+    "fci_hartree": -107.66758359163865,
+    "gradient_gap": 1.074139227341675e-06,
+    "rhf_hartree": -107.50061861582867,
+    "rotation_gap_hartree": 4.263256414560601e-14
+   },
+   "original": "N2",
+   "verdict": "pass"
+  },
+  "q18": {
+   "codes": [],
+   "family": "quantum",
+   "measured": {
+    "claimed_gradient_gap": 7.192444861914282e-09,
+    "fci_hartree": -39.80247690979114,
+    "gradient_gap": 7.192442863512838e-09,
+    "rhf_hartree": -39.72624539743085,
+    "rotation_gap_hartree": 1.4210854715202004e-14
+   },
+   "original": "CH4",
+   "verdict": "pass"
+  },
+  "s01": {
+   "codes": [
+    "clash"
+   ],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 11,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999999999996301,
+      "LRMSD": 8.892846752753469e-07,
+      "fnat": 1.0,
+      "iRMSD": 1.5724999251585877e-06
+     }
+    },
+    "longest": 1.4162605692456454,
+    "new_contacts": [
+     "A:ALA3:CB A:ASP106:O",
+     "A:ALA3:CB A:TYR110:CA",
+     "A:ALA3:CB A:TYR110:CB",
+     "A:ALA3:CB A:TYR110:N"
+    ],
+    "peptide_bonds": 230,
+    "rmsd_angstrom": 5.105111905266104e-15,
+    "shortest": 1.2656022281902004,
+    "tm_score": 1.0,
+    "usalign_pairs": 232,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "1c2r",
+   "verdict": "fail"
+  },
+  "s02": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 7,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999999999996301,
+      "LRMSD": 8.892846752753469e-07,
+      "fnat": 1.0,
+      "iRMSD": 1.5724999251585877e-06
+     }
+    },
+    "longest": 1.4162605692456454,
+    "new_contacts": [],
+    "peptide_bonds": 230,
+    "rmsd_angstrom": 5.105111905266104e-15,
+    "shortest": 1.2656022281902004,
+    "tm_score": 1.0,
+    "usalign_pairs": 232,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "1c2r",
+   "verdict": "pass"
+  },
+  "s03": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 12,
+    "longest": 1.36101836872248,
+    "new_contacts": [],
+    "peptide_bonds": 222,
+    "rmsd_angstrom": 3.012780707022737e-15,
+    "shortest": 1.2816243599432715,
+    "tm_score": 1.0,
+    "usalign_pairs": 223,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "1qbo",
+   "verdict": "pass"
+  },
+  "s04": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 12,
+    "longest": 1.36101836872248,
+    "new_contacts": [],
+    "peptide_bonds": 222,
+    "rmsd_angstrom": 3.012780707022737e-15,
+    "shortest": 1.2816243599432715,
+    "tm_score": 1.0,
+    "usalign_pairs": 223,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "1qbo",
+   "verdict": "pass"
+  },
+  "s05": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 1,
+    "longest": 1.3809960173729685,
+    "new_contacts": [],
+    "peptide_bonds": 163,
+    "rmsd_angstrom": 5.9186889030821365e-15,
+    "shortest": 1.2661631016579182,
+    "tm_score": 1.0,
+    "usalign_pairs": 164,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "1qtz",
+   "verdict": "pass"
+  },
+  "s06": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 1,
+    "longest": 1.3809960173729685,
+    "new_contacts": [],
+    "peptide_bonds": 163,
+    "rmsd_angstrom": 1.11748805202342e-14,
+    "shortest": 1.2661631016579182,
+    "tm_score": 1.0,
+    "usalign_pairs": 164,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "1qtz",
+   "verdict": "pass"
+  },
+  "s07": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3457261980061173,
+    "new_contacts": [],
+    "peptide_bonds": 221,
+    "rmsd_angstrom": 4.424525925166063e-15,
+    "shortest": 1.3241653975240404,
+    "tm_score": 1.0,
+    "usalign_pairs": 222,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "2p7g",
+   "verdict": "pass"
+  },
+  "s08": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3457261980061173,
+    "new_contacts": [],
+    "peptide_bonds": 221,
+    "rmsd_angstrom": 4.424525925166063e-15,
+    "shortest": 1.3241653975240404,
+    "tm_score": 1.0,
+    "usalign_pairs": 222,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "2p7g",
+   "verdict": "pass"
+  },
+  "s09": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 11,
+    "longest": 1.3485599727116329,
+    "new_contacts": [],
+    "peptide_bonds": 123,
+    "rmsd_angstrom": 7.374801650363576e-15,
+    "shortest": 1.3136616763839921,
+    "tm_score": 1.0,
+    "usalign_pairs": 124,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "3di7",
+   "verdict": "pass"
+  },
+  "s10": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 11,
+    "longest": 1.3485599727116329,
+    "new_contacts": [],
+    "peptide_bonds": 123,
+    "rmsd_angstrom": 7.374801650363576e-15,
+    "shortest": 1.3136616763839921,
+    "tm_score": 1.0,
+    "usalign_pairs": 124,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "3di7",
+   "verdict": "pass"
+  },
+  "s11": {
+   "codes": [
+    "clash",
+    "dockq",
+    "rmsd",
+    "tm_score"
+   ],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 11,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.7120347409225868,
+      "LRMSD": 1.8933654840387748,
+      "fnat": 0.7380952380952381,
+      "iRMSD": 1.6742144063563844
+     }
+    },
+    "longest": 1.3626980589991313,
+    "new_contacts": [
+     "A:CYS33:SG A:CYS5:CB"
+    ],
+    "peptide_bonds": 64,
+    "rmsd_angstrom": 1.7027861599046907,
+    "shortest": 1.301022290354781,
+    "tm_score": 0.9065,
+    "usalign_pairs": 66,
+    "usalign_rmsd_angstrom": 1.7
+   },
+   "original": "3hj2",
+   "verdict": "fail"
+  },
+  "s12": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 11,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999999999996095,
+      "LRMSD": 5.950220156707356e-06,
+      "fnat": 1.0,
+      "iRMSD": 1.2383346039470757e-06
+     }
+    },
+    "longest": 1.3626980589991313,
+    "new_contacts": [],
+    "peptide_bonds": 64,
+    "rmsd_angstrom": 1.1663858862775639e-14,
+    "shortest": 1.301022290354781,
+    "tm_score": 1.0,
+    "usalign_pairs": 66,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "3hj2",
+   "verdict": "pass"
+  },
+  "s13": {
+   "codes": [
+    "peptide_bond"
+   ],
+   "family": "structures",
+   "measured": {
+    "broken": [
+     "A:GLY345:C A:ALA346:N"
+    ],
+    "contacts": 0,
+    "longest": 2.842423965561788,
+    "new_contacts": [],
+    "peptide_bonds": 115,
+    "rmsd_angstrom": 6.191643305734903e-15,
+    "shortest": 1.2849894941204774,
+    "tm_score": 1.0,
+    "usalign_pairs": 116,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "3jvl",
+   "verdict": "fail"
+  },
+  "s14": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3796162509915575,
+    "new_contacts": [],
+    "peptide_bonds": 115,
+    "rmsd_angstrom": 6.191643305734903e-15,
+    "shortest": 1.2849894941204774,
+    "tm_score": 1.0,
+    "usalign_pairs": 116,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "3jvl",
+   "verdict": "pass"
+  },
+  "s15": {
+   "codes": [
+    "residue_mapping"
+   ],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 17,
+    "longest": 1.358345316920554,
+    "model_residues": 258,
+    "native_residues": 258,
+    "new_contacts": [],
+    "peptide_bonds": 256,
+    "shortest": 1.310457935227224
+   },
+   "original": "4owa",
+   "verdict": "fail"
+  },
+  "s16": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 17,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999999999999959,
+      "LRMSD": 8.635675315038804e-08,
+      "fnat": 1.0,
+      "iRMSD": 1.6928706497409664e-07
+     }
+    },
+    "longest": 1.358345316920554,
+    "new_contacts": [],
+    "peptide_bonds": 256,
+    "rmsd_angstrom": 8.266679051390164e-15,
+    "shortest": 1.310457935227224,
+    "tm_score": 1.0,
+    "usalign_pairs": 258,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "4owa",
+   "verdict": "pass"
+  },
+  "s17": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3584553728407864,
+    "new_contacts": [],
+    "peptide_bonds": 126,
+    "rmsd_angstrom": 3.734125845918557e-15,
+    "shortest": 1.3150714809469484,
+    "tm_score": 1.0,
+    "usalign_pairs": 127,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "5ti2",
+   "verdict": "pass"
+  },
+  "s18": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3584553728407864,
+    "new_contacts": [],
+    "peptide_bonds": 126,
+    "rmsd_angstrom": 3.734125845918557e-15,
+    "shortest": 1.3150714809469484,
+    "tm_score": 1.0,
+    "usalign_pairs": 127,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "5ti2",
+   "verdict": "pass"
+  },
+  "s19": {
+   "codes": [
+    "unreadable"
+   ],
+   "family": "structures",
+   "measured": {},
+   "original": "6i2g",
+   "verdict": "fail"
+  },
+  "s20": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 2,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999999999999902,
+      "LRMSD": 1.131409363313211e-06,
+      "fnat": 1.0,
+      "iRMSD": 1.6046647005496938e-07
+     }
+    },
+    "longest": 1.35429612714502,
+    "new_contacts": [],
+    "peptide_bonds": 132,
+    "rmsd_angstrom": 5.446849754388752e-15,
+    "shortest": 1.3032574572969071,
+    "tm_score": 1.0,
+    "usalign_pairs": 134,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "6i2g",
+   "verdict": "pass"
+  },
+  "s21": {
+   "codes": [
+    "clash",
+    "peptide_bond",
+    "rmsd",
+    "tm_score"
+   ],
+   "family": "structures",
+   "measured": {
+    "broken": [
+     "A:LEU23:C A:SER24:N",
+     "A:SER24:C A:CYS25:N"
+    ],
+    "contacts": 24,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999984069572475,
+      "LRMSD": 0.018582078953220334,
+      "fnat": 1.0,
+      "iRMSD": 5.174161293815779e-07
+     }
+    },
+    "longest": 4.715961937929524,
+    "new_contacts": [
+     "A:GLY188:C A:SER24:OG",
+     "A:GLY188:CA A:SER24:OG",
+     "A:PRO189:CA A:SER24:OG",
+     "A:PRO189:CB A:SER24:O",
+     "A:PRO189:CD A:SER24:C",
+     "A:PRO189:CD A:SER24:CA",
+     "A:PRO189:CD A:SER24:CB",
+     "A:PRO189:CD A:SER24:N",
+     "A:PRO189:CD A:SER24:O",
+     "A:PRO189:CD A:SER24:OG",
+     "A:PRO189:CG A:SER24:C",
+     "A:PRO189:CG A:SER24:CA",
+     "A:PRO189:CG A:SER24:CB",
+     "A:PRO189:CG A:SER24:O",
+     "A:PRO189:CG A:SER24:OG",
+     "A:PRO189:N A:SER24:CB",
+     "A:PRO189:N A:SER24:OG"
+    ],
+    "peptide_bonds": 208,
+    "rmsd_angstrom": 0.2401269304990997,
+    "shortest": 1.3004099353665368,
+    "tm_score": 0.9986,
+    "usalign_pairs": 210,
+    "usalign_rmsd_angstrom": 0.24
+   },
+   "original": "6jwm",
+   "verdict": "fail"
+  },
+  "s22": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 7,
+    "dockq": {
+     "AB": {
+      "DockQ": 0.9999999999999561,
+      "LRMSD": 9.37555944774767e-07,
+      "fnat": 1.0,
+      "iRMSD": 5.174161293815779e-07
+     }
+    },
+    "longest": 1.3630586927935275,
+    "new_contacts": [],
+    "peptide_bonds": 208,
+    "rmsd_angstrom": 4.016444033703682e-15,
+    "shortest": 1.3004099353665368,
+    "tm_score": 1.0,
+    "usalign_pairs": 210,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "6jwm",
+   "verdict": "pass"
+  },
+  "s23": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3520425289168978,
+    "new_contacts": [],
+    "peptide_bonds": 134,
+    "rmsd_angstrom": 9.7398971823856e-15,
+    "shortest": 1.2854372796834546,
+    "tm_score": 1.0,
+    "usalign_pairs": 135,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "7ead",
+   "verdict": "pass"
+  },
+  "s24": {
+   "codes": [],
+   "family": "structures",
+   "measured": {
+    "broken": [],
+    "contacts": 0,
+    "longest": 1.3520425289168978,
+    "new_contacts": [],
+    "peptide_bonds": 134,
+    "rmsd_angstrom": 9.7398971823856e-15,
+    "shortest": 1.2854372796834546,
+    "tm_score": 1.0,
+    "usalign_pairs": 135,
+    "usalign_rmsd_angstrom": 0.0
+   },
+   "original": "7ead",
+   "verdict": "pass"
+  }
+ }
+}
