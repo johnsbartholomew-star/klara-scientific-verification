@@ -290,6 +290,9 @@ class Molecules(unittest.TestCase):
         from rdkit.Chem import Descriptors
         mol = Chem.MolFromSmiles(json.loads(row)["smiles"])
         mass = Descriptors.ExactMolWt(mol)+Chem.GetFormalCharge(mol)*m.ELECTRON
+        # A wrong formula must not excuse a mass that is wrong with it.
+        self.assertEqual(self.look("x.json", json.dumps(dict(smiles="CCO", formula="C2H4O", mass="44.026214749"))),
+                         [("fail", {"formula", "mass"})])
         for shift, want in ((0, "pass"), (0.001, "fail")):
             self.assertEqual(self.look("x.json", json.dumps(dict(smiles=json.loads(row)["smiles"], mass=f"{mass+shift:.9f}")))[0][0], want)
 
