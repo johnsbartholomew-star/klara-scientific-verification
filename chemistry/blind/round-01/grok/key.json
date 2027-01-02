@@ -1,0 +1,362 @@
+{
+  "m01": {
+    "label": "fault",
+    "change": "Inverted the configured stereocenter in the SMILES only: the first [C@@H] was rewritten as [C@H].",
+    "why": "The SMILES is now the opposite enantiomer. The InChI, InChIKey, formula, mass and SDF still describe the original configuration, so the record contradicts itself."
+  },
+  "m02": {
+    "label": "harmless",
+    "change": "Rewrote the SMILES in a Kekule form with explicit single and double bonds.",
+    "why": "The Kekule SMILES is the same aromatic structure. InChI, InChIKey, formula, monoisotopic mass and the SDF are unchanged and still agree with it."
+  },
+  "m03": {
+    "label": "fault",
+    "change": "Lowered the hydrogen count in the molecular formula from H24 to H23.",
+    "why": "The SMILES, InChI and SDF are still C19H24N4O6. The formula is short one hydrogen, which is a common off-by-one when counting implicit hydrogens."
+  },
+  "m04": {
+    "label": "fault",
+    "change": "Assigned a clockwise tetrahedral configuration at an undefined stereocenter (RDKit atom 7) in the SMILES.",
+    "why": "The original record leaves that center unspecified in the InChI and the SDF. The new SMILES claims one stereoisomer, so the fields no longer describe the same substance."
+  },
+  "m05": {
+    "label": "harmless",
+    "change": "Replaced the SMILES with a non-canonical spelling of the same structure.",
+    "why": "Parsing the new SMILES gives the same InChI as the InChI field, the same InChIKey, formula and mass. The SDF is untouched and matches that structure."
+  },
+  "m06": {
+    "label": "fault",
+    "change": "Replaced the InChIKey with the InChIKey of the opposite enantiomer.",
+    "why": "SMILES, InChI, formula, mass and SDF still describe the original enantiomer. The key is a real InChIKey, but it is the other enantiomer, so a lookup would fetch the wrong compound."
+  },
+  "m07": {
+    "label": "harmless",
+    "change": "Translated every SDF atom by +2.5 \u00c5 in x and -1.25 \u00c5 in y.",
+    "why": "Only the 2D drawing origin moved. Atom elements, bond orders, stereo and every other field are the same, and the SDF still parses to the same InChI."
+  },
+  "m08": {
+    "label": "fault",
+    "change": "Flipped the sign of the first tetrahedral center in the InChI /t layer from 24-,25-,27+ to 24+,25-,27+.",
+    "why": "That sign change inverts one stereocenter. The SMILES, InChIKey and SDF still carry the original configuration, so the stereochemistry disagrees."
+  },
+  "m09": {
+    "label": "fault",
+    "change": "Deprotonated the carboxylic acid in the SMILES to a carboxylate, leaving every other field neutral.",
+    "why": "The SMILES is now the anion (InChI protonation layer /p-1). The formula, monoisotopic mass, InChI and SDF are still the neutral acid."
+  },
+  "m10": {
+    "label": "harmless",
+    "change": "Wrote the nitro group as the neutral pentavalent form N(=O)=O instead of [N+](=O)[O-].",
+    "why": "Both SMILES are the standard equivalent drawings of a nitro group. They produce the same InChI, InChIKey, formula and mass, and the SDF is unchanged."
+  },
+  "m11": {
+    "label": "fault",
+    "change": "Increased the recorded monoisotopic mass by 0.002 u.",
+    "why": "The structure is unchanged, so the mass is 0.002 u above the monoisotopic mass. That is well outside a 0.00001 u rounding tolerance and is the sort of mistyped last digits that survive a quick look at 282.16."
+  },
+  "m12": {
+    "label": "harmless",
+    "change": "Expanded implicit hydrogens in the SMILES into explicit [CH], [CH2] and [CH3] atoms.",
+    "why": "The explicit-hydrogen SMILES is the same molecule. Its InChI matches the InChI field, and the formula, mass, InChIKey and SDF are unchanged."
+  },
+  "m13": {
+    "label": "fault",
+    "change": "Reversed the first stereo slash in the SMILES, which inverts one carbon-carbon double bond from cis to trans.",
+    "why": "The lipid InChI, InChIKey and SDF still encode the original cis double bond. A single slash error is a common SMILES editing mistake and it changes the isomer."
+  },
+  "m14": {
+    "label": "fault",
+    "change": "Flipped one wedge bond in the SDF from up to down (stereo flag 6 to 1).",
+    "why": "The SMILES and InChI keep the original configuration. The edited SDF now reads as a different stereoisomer, so the connection table and the line notations disagree."
+  },
+  "m15": {
+    "label": "fault",
+    "change": "Inserted one methylene into the pyrrolidine ring in the SMILES, turning it into a piperidine.",
+    "why": "The SMILES is now C11H20N4. The formula, mass, InChI and SDF are still the original pyrrolidine C10H18N4."
+  },
+  "m16": {
+    "label": "fault",
+    "change": "Changed the aldehyde in the SMILES from CC=O to the primary alcohol CCO.",
+    "why": "The SMILES is now the alcohol C7H9NO. The InChI, formula, mass and SDF still describe the aldehyde C7H7NO."
+  },
+  "m17": {
+    "label": "harmless",
+    "change": "Rotated the SDF bond block so the first bond line is now last.",
+    "why": "The bond list is the same set of atom pairs, orders and stereo flags. The parsed molecule, and every other field, is unchanged."
+  },
+  "m18": {
+    "label": "fault",
+    "change": "Changed one bond in the InChI connection layer from 9-10-16 to 8-10-16.",
+    "why": "The edited InChI does not describe the same connectivity as the SMILES, InChIKey, formula, mass and SDF. A single wrong digit in the connection layer is a typical transcription error."
+  },
+  "m19": {
+    "label": "fault",
+    "change": "Lengthened the ethoxy group in the SMILES by one methylene, making it a propoxy group.",
+    "why": "The SMILES has an extra carbon and two extra hydrogens. The formula, mass, InChI and SDF still describe the original ethoxy compound."
+  },
+  "m20": {
+    "label": "fault",
+    "change": "Marked the chlorine in the SMILES as the chlorine-37 isotope.",
+    "why": "Chlorine-37 is not the monoisotopic isotope. The mass, formula and InChI still describe natural monoisotopic chlorine-35, so the isotope label disagrees with the rest of the record."
+  },
+  "m21": {
+    "label": "harmless",
+    "change": "Appended a trailing zero to the monoisotopic mass string.",
+    "why": "The numeric mass is unchanged, and it still matches the molecule within 0.00001 u. No structural field was edited."
+  },
+  "m22": {
+    "label": "fault",
+    "change": "Removed one single bond between heavy atoms 1 and 17 from the SDF and decreased the bond count to match.",
+    "why": "The SDF now parses as a different connectivity. The SMILES, InChI, InChIKey, formula and mass still describe the original intact molecule."
+  },
+  "m23": {
+    "label": "fault",
+    "change": "Replaced the ester oxygen that links the trimethoxybenzoyl group with sulfur in the SMILES.",
+    "why": "The SMILES is a thioester-like analogue with one S in place of one O. The formula, mass, InChI and SDF still describe the original oxygen compound."
+  },
+  "m24": {
+    "label": "harmless",
+    "change": "Rewrote the isomeric SMILES from a different root atom, keeping the same stereochemistry.",
+    "why": "The new SMILES parses to the same InChI as the InChI, InChIKey, formula, mass and SDF. Only the SMILES atom order changed."
+  },
+  "m25": {
+    "label": "fault",
+    "change": "Changed the formula layer of the InChI from C11H16N6 to C11H15N6.",
+    "why": "The InChI formula layer no longer matches the molecular formula, the SMILES or the SDF. The resulting InChI does not describe the original valid molecule."
+  },
+  "m26": {
+    "label": "harmless",
+    "change": "Rotated the SDF 2D coordinates 90 degrees about the origin.",
+    "why": "A rigid rotation of the drawing preserves connectivity, double-bond stereo and atom identity. The line notations and the mass are untouched, and the SDF still parses to the same InChI."
+  },
+  "m27": {
+    "label": "fault",
+    "change": "Changed one letter in the first block of the InChIKey.",
+    "why": "The connectivity hash no longer matches the InChI. SMILES, InChI, formula, mass and SDF are still mutually consistent, but the key would retrieve a different or nonexistent record."
+  },
+  "m28": {
+    "label": "fault",
+    "change": "Replaced the monoisotopic mass with the average molecular weight.",
+    "why": "Average atomic weights differ from the monoisotopic mass by several tenths of a u. The field is supposed to be the monoisotopic mass, and the structure fields still describe the monoisotopic composition."
+  },
+  "m29": {
+    "label": "harmless",
+    "change": "Swapped the first two SDF property blocks, the CID and the canonicalization flag.",
+    "why": "Property order does not change the connection table. The parsed structure still matches the SMILES, InChI, InChIKey, formula and mass."
+  },
+  "m30": {
+    "label": "fault",
+    "change": "Changed SDF atom 13 from carbon to nitrogen.",
+    "why": "The SDF now has a different elemental composition than the formula, SMILES, InChI and mass. Mis-typed element symbols are a common molfile edit."
+  },
+  "q01": {
+    "label": "fault",
+    "change": "Added 1.5e-6 hartree to the Hartree-Fock energy.",
+    "why": "The geometry, charge, basis, FCI energy and nuclear gradients are the original ones. The RHF energy is wrong by 1.5e-6 hartree, which is far above a 1e-8 hartree tolerance."
+  },
+  "q02": {
+    "label": "harmless",
+    "change": "Translated both nuclei by (0.35, -0.22, 0.48) \u00c5 and left the gradients and energies as they were.",
+    "why": "A rigid translation does not change the Born-Oppenheimer energy or the Cartesian nuclear gradients. The translated geometry is the same molecule, and the stored energies and gradients remain right for it."
+  },
+  "q03": {
+    "label": "fault",
+    "change": "Subtracted 2.5e-6 hartree from the full-CI energy.",
+    "why": "The RHF energy and the gradients still match this geometry. The FCI energy does not: it is low by 2.5e-6 hartree, outside a 1e-8 hartree tolerance."
+  },
+  "q04": {
+    "label": "fault",
+    "change": "Flipped the sign of every nuclear gradient component.",
+    "why": "The sign error swaps gradients with forces. The energies still match the geometry, but the gradients point the wrong way by twice their true magnitude."
+  },
+  "q05": {
+    "label": "harmless",
+    "change": "Rotated nuclei and nuclear gradients by 90 degrees about the x axis.",
+    "why": "The rotation is the same molecule in a new orientation. Energies are invariant, and the Cartesian gradients were rotated with the coordinates, so they stay correct."
+  },
+  "q06": {
+    "label": "fault",
+    "change": "Moved the hydrogen at negative z outward by 0.04 \u00c5 without updating energies or gradients.",
+    "why": "A 0.04 \u00c5 bond-length change shifts the energy by about a millihartree and changes the gradient. The stored energies and gradients belong to the original geometry, not this one."
+  },
+  "q07": {
+    "label": "fault",
+    "change": "Swapped the Hartree-Fock and full-CI energies.",
+    "why": "Full CI of this molecule is below Hartree-Fock by the correlation energy, about 0.17 hartree. After the swap both numbers are wrong, and the FCI value is above the RHF value."
+  },
+  "q08": {
+    "label": "harmless",
+    "change": "Swapped the order of the two lithium atoms, taking each gradient with its nucleus.",
+    "why": "The atoms are identical and the geometry is the same set of positions. Energies do not depend on list order, and each gradient still belongs to the nucleus it is stored with."
+  },
+  "q09": {
+    "label": "fault",
+    "change": "Changed the charge from -1 to +1 and left the energies and gradients of the anion in place.",
+    "why": "OH+ and OH- are closed-shell but they are different electronic problems. The stored RHF energy, FCI energy and gradients were computed for the anion, so they are not right for charge +1."
+  },
+  "q10": {
+    "label": "fault",
+    "change": "Multiplied every gradient component by the bohr-per-angstrom factor, storing hartree/angstrom values in the hartree/bohr field.",
+    "why": "The nuclear gradient was requested in hartree/bohr. These numbers are dE/dR in hartree/angstrom, larger by about 1.89, which is far outside a 0.00001 hartree/bohr tolerance on the hydrogen components."
+  },
+  "q11": {
+    "label": "harmless",
+    "change": "Added 4e-9 hartree to the Hartree-Fock energy.",
+    "why": "The difference is below 0.00000001 hartree, which is not treated as a wrong energy. Geometry, charge, FCI energy and gradients are unchanged."
+  },
+  "q12": {
+    "label": "fault",
+    "change": "Reversed the sign of the correlation energy, placing full CI above Hartree-Fock by the same amount.",
+    "why": "Variational full CI of the ground state cannot lie above Hartree-Fock. The stored FCI energy is high by twice the correlation energy, about 0.036 hartree."
+  },
+  "q13": {
+    "label": "fault",
+    "change": "Added 3e-4 hartree/bohr to the z gradient on boron.",
+    "why": "The true boron and hydrogen z gradients are equal and opposite. This component is off by 3e-4 hartree/bohr, above a 0.00001 hartree/bohr tolerance, and the gradients no longer sum to zero."
+  },
+  "q14": {
+    "label": "fault",
+    "change": "Stored a full-CI energy with the correlation energy counted twice.",
+    "why": "The stored FCI energy is below the true full-CI energy by the whole correlation energy, about 0.026 hartree. The RHF energy and gradients are still the right ones for this geometry."
+  },
+  "q15": {
+    "label": "fault",
+    "change": "Multiplied every nuclear gradient component by one half.",
+    "why": "A missed factor of two in a finite-difference gradient leaves the z components wrong by about 0.004 hartree/bohr, far above 0.00001. The energies were not scaled and still match the geometry."
+  },
+  "q16": {
+    "label": "fault",
+    "change": "Set the full-CI energy equal to the Hartree-Fock energy.",
+    "why": "That drops the correlation energy, about 0.071 hartree. The two methods do not agree for this molecule, so the FCI number is wrong."
+  },
+  "q17": {
+    "label": "harmless",
+    "change": "Added 1e-9 hartree/bohr to the z gradient on the first nitrogen.",
+    "why": "The perturbation is far below a 0.00001 hartree/bohr tolerance. The energies and the geometry are unchanged, so the file is still a correct STO-3G result for these atoms."
+  },
+  "q18": {
+    "label": "harmless",
+    "change": "Swapped two hydrogen atoms, taking each hydrogen's gradient with it.",
+    "why": "The two entries are both hydrogens. The set of nuclear positions is identical, so both energies are unchanged, and each gradient still matches the nucleus it is attached to."
+  },
+  "s01": {
+    "label": "fault",
+    "change": "Reflected CB of ALA A3 through the N-CA-C plane.",
+    "why": "The CA-CB distance is unchanged, but the improper torsion at CA has the opposite sign. That is the other enantiomer at that alpha carbon, so the geometry is no longer the original L-alanine."
+  },
+  "s02": {
+    "label": "harmless",
+    "change": "Rewrote temperature factors that fit in six columns from two decimal places to three.",
+    "why": "Every rewritten B-factor is the same number (89.86 and 89.860 are equal). Coordinates, occupancy, atom identity, residue numbers and chain IDs are untouched. Values such as 100.00 were left as they were because three decimal places would not fit."
+  },
+  "s03": {
+    "label": "fault",
+    "change": "Stretched OG of the major alternate conformer (altLoc A, occupancy 0.60) of SER A 50 from about 1.4 \u00c5 to 3.0 \u00c5 from CB.",
+    "why": "A carbon-oxygen single bond of 3.0 \u00c5 is not a real bond. The rest of the residue, including altLoc B, is unchanged, so this is a broken side chain in the major conformer."
+  },
+  "s04": {
+    "label": "harmless",
+    "change": "Wrapped the existing coordinate records in MODEL 1 / ENDMDL.",
+    "why": "The file had a single model and no MODEL record. Naming that model 1 does not add, remove or move any atom. Chain IDs, residue numbers and geometry are the same."
+  },
+  "s05": {
+    "label": "fault",
+    "change": "Changed the element column of backbone atom N of MET A1 from N to C, leaving the atom name as N.",
+    "why": "The atom name says amide nitrogen and the element column says carbon. Those cannot both be right, and a carbon at that position is not the original structure."
+  },
+  "s06": {
+    "label": "harmless",
+    "change": "Translated every atom by (6.5, -2.25, 3.8) \u00c5.",
+    "why": "The shift is a rigid motion of the whole model, including solvent. Internal distances, chemistry, chain IDs and residue numbers are unchanged, so it is the same structure."
+  },
+  "s07": {
+    "label": "fault",
+    "change": "Moved water A627 from 5.61 \u00c5 away from OE1 GLU 397 to 0.85 \u00c5 from it.",
+    "why": "0.85 \u00c5 is a severe steric clash, not a hydrogen bond or a covalent distance for that pair. The geometry is no longer sound."
+  },
+  "s08": {
+    "label": "harmless",
+    "change": "Added 20 to every atom, TER and CONECT serial number.",
+    "why": "Serial numbers are not part of the structure's identity. Chain IDs, residue numbers, coordinates and the CONECT bonds, after the same shift, describe the same atoms and the same bonds."
+  },
+  "s09": {
+    "label": "fault",
+    "change": "Changed the first ALA in SEQRES to SER.",
+    "why": "The coordinate records still contain alanine at that place in the sequence. The sequence record and the atomic model no longer describe the same protein, which is a routine annotation mismatch."
+  },
+  "s10": {
+    "label": "fault",
+    "change": "Deleted CB of LYS A1 (serial 5).",
+    "why": "The residue is missing its beta carbon, so the atomic model is not the original residue and not a complete amino acid. Nothing else was edited."
+  },
+  "s11": {
+    "label": "fault",
+    "change": "Swapped chain IDs A and B on ATOM, HETATM, ANISOU and TER records.",
+    "why": "Chain letters are part of this structure's identity. The coordinates are intact, but the chain that was A is now labeled B and the chain that was B is now labeled A."
+  },
+  "s12": {
+    "label": "harmless",
+    "change": "Translated every atom by (4.25, 7.1, -3.4) \u00c5 and left the ANISOU records in place.",
+    "why": "Translation does not change internal geometry or residue identity. Anisotropic displacement parameters are not positions, so leaving them unchanged keeps the same local displacement model on the same atoms."
+  },
+  "s13": {
+    "label": "fault",
+    "change": "Moved carbonyl C of residue A345 1.34 \u00c5 from the next amide N to 2.84 \u00c5.",
+    "why": "A peptide C-N distance near 2.8 \u00c5 is not a bonded contact. The chain is broken at that residue and the carbonyl geometry is no longer sound."
+  },
+  "s14": {
+    "label": "fault",
+    "change": "Set the occupancy of backbone CA of GLY A345 from 1.00 to 0.00.",
+    "why": "Zero occupancy means the atom is not in the model, while the coordinates still show a fully present alpha carbon. Anyone using occupancy will drop a backbone atom that is part of the original structure."
+  },
+  "s15": {
+    "label": "fault",
+    "change": "Renamed ALA A9 to GLY without removing its CB atom.",
+    "why": "Glycine has no beta carbon. The residue name and the atoms contradict each other, and the residue is no longer the original alanine."
+  },
+  "s16": {
+    "label": "fault",
+    "change": "Changed the element of iodide serial 2005 A201 from I to BR, leaving the residue name IOD and the atom name I.",
+    "why": "Bromine and iodine are different elements. The element column now disagrees with the residue and atom names, so the ligand is not the original iodide."
+  },
+  "s17": {
+    "label": "fault",
+    "change": "Moved HA of SER A42 out along the CA-HA vector until the distance was 1.75 \u00c5.",
+    "why": "An aliphatic carbon-hydrogen bond is about 1.1 \u00c5. At 1.75 \u00c5 the hydrogen is no longer bonded and the geometry is unsound."
+  },
+  "s18": {
+    "label": "harmless",
+    "change": "Moved the first CONECT record to the end of the CONECT block.",
+    "why": "CONECT order does not change which atoms are bonded. Coordinates, atom names, chain IDs and residue numbers are the same."
+  },
+  "s19": {
+    "label": "fault",
+    "change": "Renumbered residue A4 to 5, which is already the next residue's number.",
+    "why": "Residue numbers are part of the structure's identity. Two residues now share one number and one residue number has disappeared, so atom names such as CA are duplicated inside a single residue id."
+  },
+  "s20": {
+    "label": "harmless",
+    "change": "Rewrote occupancies from two decimal places to three, for example 1.00 as 1.000.",
+    "why": "The numeric occupancy of every atom is unchanged, and no coordinate or identity column was edited. 1.00 and 1.000 are the same occupancy."
+  },
+  "s21": {
+    "label": "fault",
+    "change": "Translated residue A24 by 3.5 \u00c5 along x.",
+    "why": "The peptide bond into that residue was 1.35 \u00c5 and is now 4.72 \u00c5. The chain is broken and the residue is no longer in its original conformation."
+  },
+  "s22": {
+    "label": "harmless",
+    "change": "Wrapped the coordinate records in a single MODEL 1 / ENDMDL pair.",
+    "why": "There is still exactly one model. No atom coordinate, name, chain ID or residue number changed."
+  },
+  "s23": {
+    "label": "fault",
+    "change": "Moved heme iron 2.0 \u00c5 along the porphyrin normal.",
+    "why": "The shortest Fe-N distance was 2.01 \u00c5 and is now 2.96 \u00c5. That is no longer a sound heme coordination geometry."
+  },
+  "s24": {
+    "label": "fault",
+    "change": "Changed CONECT 910 so it bonds to serial 1 instead of serial 1082.",
+    "why": "The connection table now links the wrong atoms. The coordinates are unchanged, but the explicit bond is not the original bond."
+  }
+}

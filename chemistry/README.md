@@ -2,7 +2,7 @@
 
 Checks small molecules, small quantum chemistry calculations and protein structure files. Then it damages them on purpose and confirms each fault is caught for the right reason. CPU only. Tests run offline.
 
-**Status:** version 0.1.0, an add-on to the [Scientific Verification Suite](../README.md). [Recorded run 01](records/run-01/POST_TEST.md) passed under a [plan fixed beforehand](PRE_TEST.md). It is not a blind test, and nobody outside the project has reviewed it.
+**Status:** version 0.1.0, an add-on to the [Scientific Verification Suite](../README.md). [Recorded run 01](records/run-01/POST_TEST.md) passed under a [plan fixed beforehand](PRE_TEST.md). It is not a blind test. In a later [blind test](blind/round-01/RESULT.md), with faults planted by others, **the lab did not pass**: it caught 76 of 96, and its protein checks were the weak part. Nobody outside the project has reviewed it.
 
 ## Run it
 

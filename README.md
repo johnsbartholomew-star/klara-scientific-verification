@@ -53,7 +53,9 @@ The [limits and timings](docs/report.md) matter. Only one of 256 weight settings
 
 The [add-on](chemistry/README.md) checks public molecule records, small quantum chemistry calculations and protein structure files. Then it plants faults, such as a mirror-image molecule or a broken peptide bond, and requires each one to be caught for the right reason. In its [recorded run](chemistry/records/run-01/POST_TEST.md) it caught **58 of 58 planted faults** and accepted **21 of 21 harmless edits**.
 
-These are software checks on 32 molecules, five small calculations and two protein structures. They do not show experimental accuracy. The add-on uses third-party tools such as RDKit and PySCF, has its own setup, and is not part of the v0.1.1 download. Its README lists [what is ours and what is not](chemistry/README.md#what-is-ours-and-what-is-not).
+Those faults were our own. When two other AI agents, Grok and a separate Claude, hid faults in files the lab had never seen, it caught **76 of 96** and [did not pass](chemistry/blind/round-01/RESULT.md). Molecule and energy checks held up. Protein checks caught only 13 of 32.
+
+These are software checks. They do not show experimental accuracy. The add-on uses third-party tools such as RDKit and PySCF, has its own setup, and is not part of the v0.1.1 download. Its README lists [what is ours and what is not](chemistry/README.md#what-is-ours-and-what-is-not).
 
 ## Reproduce the checks
 
