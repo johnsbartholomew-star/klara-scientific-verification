@@ -3,3 +3,5 @@ build/
 wheels/
 runs/
 __pycache__/
+blind/*/originals/
+blind/*/pdb-list.txt
