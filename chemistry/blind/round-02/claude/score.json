@@ -1,0 +1,41 @@
+{
+ "bar": {
+  "accepted": true,
+  "caught": true,
+  "false_alarms": true,
+  "missed_faults": true
+ },
+ "could_not_check": [],
+ "false_alarms": [],
+ "missed_faults": [
+  "m05"
+ ],
+ "table": {
+  "all fault": {
+   "fail": 47,
+   "pass": 1
+  },
+  "all harmless": {
+   "pass": 24
+  },
+  "molecules fault": {
+   "fail": 19,
+   "pass": 1
+  },
+  "molecules harmless": {
+   "pass": 10
+  },
+  "quantum fault": {
+   "fail": 12
+  },
+  "quantum harmless": {
+   "pass": 6
+  },
+  "structures fault": {
+   "fail": 16
+  },
+  "structures harmless": {
+   "pass": 8
+  }
+ }
+}

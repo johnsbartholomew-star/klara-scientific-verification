@@ -1,0 +1,362 @@
+{
+ "m01": {
+  "label": "fault",
+  "change": "In the sdf bond block, changed the wedge bond 9-13 (stereo code 1) to a hashed bond (code 6).",
+  "why": "The drawing now shows the R enantiomer while every other field says S."
+ },
+ "m02": {
+  "label": "harmless",
+  "change": "Rounded the mass from 294.09391764 to 294.093918.",
+  "why": "The difference is below 0.000001 u."
+ },
+ "m03": {
+  "label": "harmless",
+  "change": "Renumbered the atoms in the sdf: shuffled the atom block and the bond block, and updated all bond and annotation indices to match.",
+  "why": "Atom order in a molfile carries no chemistry; connectivity, wedge and double-bond geometry are the same."
+ },
+ "m04": {
+  "label": "harmless",
+  "change": "Turned the 2D drawing over: mirrored the x coordinates and changed the wedge bond to a hashed bond (also in the bond annotation list).",
+  "why": "This is the same molecule seen from behind; mirroring and exchanging wedge and hash cancel, so the centre is still S."
+ },
+ "m05": {
+  "label": "fault",
+  "change": "In the sdf data block, changed the first locant of PUBCHEM_IUPAC_NAME from 3- to 4-.",
+  "why": "The name now describes the para-substituted benzamide, while the structure (and the other names) is meta-substituted; anyone ordering or searching by name gets the wrong compound."
+ },
+ "m06": {
+  "label": "fault",
+  "change": "In smiles, swapped the two ring-closure digits near the end (NC3C2 to NC2C3).",
+  "why": "Still valid, same formula, but the ring bonds now join other atoms, giving a different tricyclic skeleton from the InChI and sdf."
+ },
+ "m07": {
+  "label": "fault",
+  "change": "In smiles, wrote the side chain -O-CH2-O-CH2CH2-O-CH3 as -O-CH2CH2-O-CH2-O-CH3.",
+  "why": "The acetal position moved, giving a constitutional isomer: same formula and mass, different molecule from the InChI and sdf."
+ },
+ "m08": {
+  "label": "fault",
+  "change": "Transposed two digits in the mass: 318.18310931 became 318.18130931.",
+  "why": "The mass is 0.0018 u too low (5.7 ppm), outside normal high-resolution matching, and does not follow from the formula."
+ },
+ "m09": {
+  "label": "fault",
+  "change": "Changed the case of one letter in the formula: C9H15NO2 became C9H15No2.",
+  "why": "No is nobelium, so the formula now reads C9H15 plus two nobelium atoms, not a nitrogen and two oxygens."
+ },
+ "m10": {
+  "label": "fault",
+  "change": "In smiles, flipped one of the two ring stereocentres (C4, the carbon carrying the aryl ester) from @@ to @.",
+  "why": "The SMILES is now the other diastereomer (cis/trans changed); InChI, InChIKey and the 2D record still describe the (2S,4S) compound."
+ },
+ "m11": {
+  "label": "harmless",
+  "change": "Removed the explicit hydrogen atoms and their bonds from the sdf and corrected the counts line.",
+  "why": "Hydrogens are implied by normal valence in a molfile, so the structure is unchanged."
+ },
+ "m12": {
+  "label": "fault",
+  "change": "In the sdf atom block, set the mass-difference column of atom 16 (the ethyl CH3 carbon) to 1.",
+  "why": "A mass difference of +1 makes that carbon 13C, so the record describes an isotopically labelled compound about 1.003 u heavier than the mass, formula, SMILES and InChI."
+ },
+ "m13": {
+  "label": "fault",
+  "change": "In the InChI, changed the double-bond layer /b13-5- to /b13-5+.",
+  "why": "The InChI now names the E alkene; the SMILES, InChIKey and sdf all describe the Z alkene."
+ },
+ "m14": {
+  "label": "harmless",
+  "change": "In the sdf, exchanged the single and double bonds around all three benzene rings.",
+  "why": "The two Kekule drawings of a benzene ring are the same molecule."
+ },
+ "m15": {
+  "label": "harmless",
+  "change": "Rewrote the smiles starting from another atom and in another atom order.",
+  "why": "A SMILES may be written in any order; the chirality marks were adjusted to the new order, and it gives the same InChI with the same (2S,4S) stereochemistry."
+ },
+ "m16": {
+  "label": "fault",
+  "change": "In smiles, wrote the 1,3,4-oxadiazole ring as a 1,2,4-oxadiazole.",
+  "why": "Different heterocycle with the same formula and mass; the InChI, InChIKey and sdf describe the 1,3,4-oxadiazole."
+ },
+ "m17": {
+  "label": "fault",
+  "change": "Replaced the second block of the InChIKey (SFHVURJKSA) with the no-stereo block UHFFFAOYSA.",
+  "why": "That key belongs to the compound with undefined stereochemistry, not to the S enantiomer given by the InChI, SMILES and sdf."
+ },
+ "m18": {
+  "label": "fault",
+  "change": "In the sdf, redrew the chain on one side of the C6=C7 double bond (atoms 8=12) mirrored across the bond axis, so the 2D picture shows E instead of Z.",
+  "why": "2D coordinates carry double-bond geometry in a molfile; the record now encodes the (6E,8E) isomer while the other fields say (6Z,8E)."
+ },
+ "m19": {
+  "label": "harmless",
+  "change": "In smiles, wrote the nitro group as N(=O)=O instead of [N+](=O)[O-].",
+  "why": "Both are accepted notations for the same nitro group; formula, mass and InChI are unchanged."
+ },
+ "m20": {
+  "label": "fault",
+  "change": "In the sdf bond block, changed the C4-NH bond (8-22) from single to double.",
+  "why": "The ring carbon already has a double bond to N3, so it now has five bonds, and the nitrogen four: an impossible structure."
+ },
+ "m21": {
+  "label": "harmless",
+  "change": "Wrote the formula as C8H15SiF instead of C8H15FSi.",
+  "why": "Only the order of the element symbols changed; the atom counts are the same."
+ },
+ "m22": {
+  "label": "fault",
+  "change": "In the sdf atom block, swapped the element symbols of atoms 1 (S) and 2 (O).",
+  "why": "The record now describes an aryl ether on a thiane ring instead of an aryl thioether on an oxane ring: an isomer with the same formula and mass."
+ },
+ "m23": {
+  "label": "fault",
+  "change": "Transposed two adjacent letters in the InChIKey (AR became RA).",
+  "why": "An InChIKey is a hash, so the changed key points to no compound or to an unrelated one."
+ },
+ "m24": {
+  "label": "fault",
+  "change": "In the InChI hydrogen layer, changed 1-4H3 to 1-3H3.",
+  "why": "Carbon 4 (the acetamide methyl) loses its three hydrogens, so the InChI contradicts its own formula layer and no longer matches the InChIKey, SMILES or sdf."
+ },
+ "m25": {
+  "label": "fault",
+  "change": "In smiles, dropped the H from the stereocentre: [C@@H] became [C@@].",
+  "why": "Bracket atoms have only the hydrogens written, so this carbon is now a three-bonded radical and the SMILES has one hydrogen fewer (C18H20BrN6O3) than the formula, mass, InChI and sdf."
+ },
+ "m26": {
+  "label": "fault",
+  "change": "In smiles, moved the aryl chlorine from the ortho to the meta position.",
+  "why": "A positional isomer: formula and mass agree, but InChI, InChIKey and sdf describe the 2-chlorophenyl compound."
+ },
+ "m27": {
+  "label": "fault",
+  "change": "Replaced the InChI with the valid InChI of the regioisomer that has the chlorine para to the amide nitrogen instead of meta.",
+  "why": "Same formula and a well-formed InChI, but a different compound from the SMILES, InChIKey and sdf."
+ },
+ "m28": {
+  "label": "harmless",
+  "change": "Converted the structure block of the sdf from V2000 to V3000 format.",
+  "why": "Same atoms, coordinates, bonds and wedge, written in the newer version of the same file format."
+ },
+ "m29": {
+  "label": "fault",
+  "change": "Put the average molecular weight in the monoisotopic mass field.",
+  "why": "Monoisotopic mass is 380.0220 u; the average weight is about 0.88 u higher, so a mass-spectrometry search with it would fail."
+ },
+ "m30": {
+  "label": "harmless",
+  "change": "Rewrote the smiles in aromatic (lower-case) form.",
+  "why": "Aromatic and Kekule SMILES are two notations for the same molecule; the InChI is identical."
+ },
+ "s01": {
+  "label": "fault",
+  "change": "Changed the sign of every x coordinate (protein and waters).",
+  "why": "All distances and angles survive, but the model is now the mirror image: every residue is a D-amino acid and the helix is left-handed. It is not the protein in the crystal."
+ },
+ "s02": {
+  "label": "fault",
+  "change": "Exchanged the occupancies of the two conformers of Gln 248: A 0.70 to 0.30, B 0.30 to 0.70.",
+  "why": "They still add up to 1, but the minor side-chain position is now reported as the major one."
+ },
+ "s03": {
+  "label": "fault",
+  "change": "Transposed two digits in the z coordinate of Leu 129 CD2: 3.145 became 3.415.",
+  "why": "The atom moved 0.27 A and the CG-CD2 bond shrank from 1.52 to 1.36 A, which is not a C-C single bond."
+ },
+ "s04": {
+  "label": "fault",
+  "change": "Renamed the second active-site metal (A 3001) from manganese to magnesium on its atom record.",
+  "why": "The crystal contains Mn(II) at this site, as the HET, HETNAM, LINK and FORMUL records still say; Mg has 10 electrons instead of 23 and different chemistry."
+ },
+ "s05": {
+  "label": "fault",
+  "change": "In the SSBOND records, exchanged the partners of two disulfides: 64-80 and 76-94 became 64-94 and 76-80.",
+  "why": "The coordinates put SG 64 at 2.04 A from SG 80 and SG 76 at 2.02 A from SG 94; the listed pairs are more than 6 A apart. Simulation set-up tools that read SSBOND would build wrong bonds."
+ },
+ "s06": {
+  "label": "fault",
+  "change": "Set the B-factor of all 55 atoms of the inhibitor (9MW A 1101) to 20.00.",
+  "why": "The refined values run from 17 to 48 with most above 30; the file now makes the ligand look uniformly well ordered."
+ },
+ "s07": {
+  "label": "fault",
+  "change": "Renumbered protein residues 216-423 to 165-372 on the ATOM and TER records, closing the numbering gap after residue 164.",
+  "why": "Residue numbers no longer match the receptor sequence: for example the ligand contact His 397 is now 346. The gap marked a deleted loop, which the file now hides."
+ },
+ "s08": {
+  "label": "harmless",
+  "change": "Exchanged the alternate-location letters A and B on every atom that has them, throughout the file.",
+  "why": "The letters are arbitrary names for the conformers; each conformer keeps its atoms, positions, occupancies and B-factors, and the sets stay together across residues."
+ },
+ "s09": {
+  "label": "harmless",
+  "change": "Rounded all coordinates to two decimals.",
+  "why": "No coordinate changes by more than 0.005 A, far below the precision of a 1.95 A structure."
+ },
+ "s10": {
+  "label": "fault",
+  "change": "Rotated the side chain of Leu 60 by 240 degrees about CA-CB (chi1), keeping all bond lengths and angles.",
+  "why": "Bond geometry is clean and nothing clashes inside the molecule, but CG and both methyls are 2.5 to 4.3 A from where the crystal shows them; this is a well-ordered residue (B about 9)."
+ },
+ "s11": {
+  "label": "fault",
+  "change": "On the calcium ion record (A 201), shifted the atom name one column (CA to alpha-carbon position) and changed the element column from CA to C.",
+  "why": "The metal ion is now read as a lone carbon atom; the element, electron count and charge are wrong."
+ },
+ "s12": {
+  "label": "fault",
+  "change": "In Ile 359, exchanged the CD1 positions of conformers A and B, leaving all other atoms in place.",
+  "why": "Each conformer now carries the other one's terminal methyl: the CG1-CD1 bonds become 1.35 and 1.12 A instead of about 1.5 A."
+ },
+ "s13": {
+  "label": "harmless",
+  "change": "Saved the file with Windows line endings and without the padding blanks at line ends.",
+  "why": "Only invisible characters changed; every record has the same content."
+ },
+ "s14": {
+  "label": "fault",
+  "change": "Exchanged the positions (with B-factors and ANISOU values) of OG1 and CG2 in Thr 282.",
+  "why": "The hydroxyl oxygen and the methyl carbon are in each other's place: the CB centre is inverted (allo-threonine) and the C-O and C-C bond lengths are exchanged."
+ },
+ "s15": {
+  "label": "harmless",
+  "change": "Added 1000 to all atom serial numbers, on ATOM, HETATM, TER and CONECT records alike.",
+  "why": "Serial numbers are only labels inside the file; residue numbers, chains, bonds and coordinates are unchanged."
+ },
+ "s16": {
+  "label": "harmless",
+  "change": "In residues with alternate conformers, listed all atoms of conformer A first and then those of B, instead of alternating atom by atom, and renumbered the serials.",
+  "why": "Only the order of the lines changed; each atom keeps its conformer letter, position, occupancy and B-factors."
+ },
+ "s17": {
+  "label": "fault",
+  "change": "Exchanged the positions (with B-factors) of OE1 and NE2 in Gln 108, flipping the side-chain amide.",
+  "why": "In the original NE2 donates hydrogen bonds to the carbonyl oxygens of Cys 88 and Cys 200 (3.02 and 2.87 A). After the swap an oxygen faces both carbonyl oxygens."
+ },
+ "s18": {
+  "label": "harmless",
+  "change": "Reordered the atoms in every protein residue so that C and O come after the side chain, as some simulation programs write them, and renumbered the serials.",
+  "why": "The order of atoms inside a residue means nothing; every atom keeps its name, residue, position, occupancy and B-factor."
+ },
+ "s19": {
+  "label": "harmless",
+  "change": "Moved all atoms, waters included, to a symmetry-equivalent position with the P 21 21 2 operator -x+1/2, y+1/2, -z.",
+  "why": "The space group makes the two positions the same crystal; the molecule, its handedness and its contacts are unchanged."
+ },
+ "s20": {
+  "label": "harmless",
+  "change": "In Phe 153, exchanged the names CD1 with CD2 and CE1 with CE2 (positions and B-factors stay with each atom).",
+  "why": "A phenyl ring has two identical sides, so the atoms in space are the same; the new naming even follows the convention that chi2 lies between -90 and 90 degrees."
+ },
+ "s21": {
+  "label": "fault",
+  "change": "Deleted the side-chain atoms of Arg A 202 beyond CB (CG, CD, NE, CZ, NH1, NH2).",
+  "why": "The crystal structure has these atoms with good order (B about 17); without them the residue is an alanine labelled Arg and its charge is missing. The missing-atom remark does not mention it."
+ },
+ "s22": {
+  "label": "fault",
+  "change": "Changed the space group in CRYST1 from P 65 to P 61.",
+  "why": "P 61 has the opposite screw axis; symmetry copies generated from it land in wrong places and run into each other."
+ },
+ "s23": {
+  "label": "fault",
+  "change": "Renamed residue A 150 from Asn to Asp on its ATOM records (ND2 became OD2, element N became O).",
+  "why": "The protein has asparagine here, as SEQRES says (and no mutation is listed); the change turns a neutral amide into a charged acid."
+ },
+ "s24": {
+  "label": "fault",
+  "change": "Recomputed all coordinates from fractional ones with the cell edge a mistyped as 36.823 instead of 36.283 (CRYST1 left unchanged).",
+  "why": "The whole model is stretched 1.5 percent along a; atoms move by up to about 0.3 A, and bonds along that axis are systematically too long."
+ },
+ "q01": {
+  "label": "fault",
+  "change": "Exchanged the gradient vectors of the last two hydrogen atoms.",
+  "why": "The vectors still add up to zero, but each one now belongs to the other atom: the x components have the wrong sign."
+ },
+ "q02": {
+  "label": "fault",
+  "change": "Exchanged the Hartree-Fock and full CI energies.",
+  "why": "Full CI can never lie above Hartree-Fock in the same basis; each number is under the wrong name."
+ },
+ "q03": {
+  "label": "harmless",
+  "change": "Rounded the gradients to six decimals, so values like 6e-17 became 0.",
+  "why": "The changes are below 0.000001 hartree/bohr."
+ },
+ "q04": {
+  "label": "fault",
+  "change": "Gave the bond length in bohr (1.336715) in the field that is in angstrom (0.707359).",
+  "why": "Read as angstrom, the bond is 89 percent too long, and the energies and gradients no longer belong to it."
+ },
+ "q05": {
+  "label": "harmless",
+  "change": "Turned the molecule to point along -z: reversed the sign of the coordinates and of the gradients.",
+  "why": "This is the same molecule in another orientation, with the gradients turned the same way."
+ },
+ "q06": {
+  "label": "fault",
+  "change": "Put the STO-6G Hartree-Fock energy (-25.00129566) in the rhf field; the basis still says sto-3g.",
+  "why": "In STO-3G the value is -24.75203314 hartree. The listed number belongs to another basis set and even lies below the listed full CI energy."
+ },
+ "q07": {
+  "label": "fault",
+  "change": "Put the CCSD(T) energy (-111.36442438) in the full CI field.",
+  "why": "CCSD(T) is an approximation to full CI; here it differs from the exact value by 8.6e-04 hartree."
+ },
+ "q08": {
+  "label": "harmless",
+  "change": "Listed the atoms in another order, each with its own position and gradient.",
+  "why": "The order of atoms has no physical meaning."
+ },
+ "q09": {
+  "label": "fault",
+  "change": "Exchanged two digits in the bond length: 0.761674 became 0.716674 angstrom.",
+  "why": "The energies and gradient belong to the longer bond; at the stated positions both differ far beyond the tolerance."
+ },
+ "q10": {
+  "label": "harmless",
+  "change": "Moved the origin: shifted both atoms by the same vector (1.25, -0.8, -0.567271) angstrom.",
+  "why": "Energies and gradients depend only on relative positions."
+ },
+ "q11": {
+  "label": "harmless",
+  "change": "Exchanged the two element symbols, so hydrogen sits at the origin and helium at z = 0.707359; positions and gradients stay where they were.",
+  "why": "For two atoms this is the same molecule turned end for end. The lower atom is pushed the same way whichever element it is, so recalculating gives the same energies and the same gradients."
+ },
+ "q12": {
+  "label": "fault",
+  "change": "Transposed two digits in the full CI energy: -14.667254 became -14.667245.",
+  "why": "The energy is 9e-6 hartree too high, hundreds of times the stated tolerance."
+ },
+ "q13": {
+  "label": "fault",
+  "change": "Put the frozen-core full CI energy (-39.80525283) in the full CI field.",
+  "why": "The carbon 1s electrons were left uncorrelated, a common program default; the all-electron full CI energy is 4.2e-04 hartree lower."
+ },
+ "q14": {
+  "label": "fault",
+  "change": "Lost the minus sign of the charge: -1 became +1.",
+  "why": "With charge +1 the molecule has two electrons fewer; the energies and gradients listed are those of the anion."
+ },
+ "q15": {
+  "label": "harmless",
+  "change": "Rotated the whole molecule to an arbitrary orientation and rotated the gradient vectors with it.",
+  "why": "Energies do not depend on orientation, and the gradients were turned by the same rotation."
+ },
+ "q16": {
+  "label": "fault",
+  "change": "Reversed the sign of every gradient component, as if forces had been stored.",
+  "why": "A force is minus the gradient; an optimiser using these numbers would walk uphill."
+ },
+ "q17": {
+  "label": "fault",
+  "change": "Multiplied the gradients by 1.8897, giving hartree per angstrom instead of hartree per bohr.",
+  "why": "The field is in hartree/bohr, so the stated slope along the bond is 89 percent too large (0.148 instead of 0.078)."
+ },
+ "q18": {
+  "label": "fault",
+  "change": "Lost the exponent of one gradient component on the third atom: -1.53e-16 became -1.53.",
+  "why": "The component is zero by symmetry; the file now claims a huge force, and the gradients no longer add up to zero."
+ }
+}

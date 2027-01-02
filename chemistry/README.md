@@ -2,7 +2,7 @@
 
 Checks small molecules, small quantum chemistry calculations and protein structure files. Then it damages them on purpose and confirms each fault is caught for the right reason. CPU only. Tests run offline.
 
-**Status:** version 0.2.0, an add-on to the [Scientific Verification Suite](../README.md). The first version **did not pass** its [blind test](blind/round-01/RESULT.md), catching 76 of 96 faults planted by others. This version fixes what that showed. A [second blind test](blind/PRE_TEST-02.md) is under way. Nobody outside the project has reviewed it.
+**Status:** version 0.2.0, an add-on to the [Scientific Verification Suite](../README.md). The first version **did not pass** its [blind test](blind/round-01/RESULT.md), catching 76 of 96 faults planted by others. This version fixed what that showed and **passed** a [second blind test](blind/round-02/RESULT.md) on new files and new faults, catching 95 of 96 with no false alarms on 48 harmless changes. Proteins there were compared with a trusted original. Nobody outside the project has reviewed it.
 
 ## Check your own file
 
