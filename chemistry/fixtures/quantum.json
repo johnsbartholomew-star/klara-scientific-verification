@@ -1,0 +1,217 @@
+{
+ "molecules": [
+  {
+   "atoms": [
+    {
+     "element": "H",
+     "gradient": [
+      0.0,
+      0.0,
+      -0.028592355765342692
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "element": "H",
+     "gradient": [
+      0.0,
+      0.0,
+      0.02859235576534247
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.741
+     ]
+    }
+   ],
+   "basis": "sto-3g",
+   "charge": 0,
+   "max_cycle": 100,
+   "name": "H2",
+   "reference": {
+    "fci_hartree": -1.1372744055291948,
+    "rhf_hartree": -1.1167061372348184
+   },
+   "seed": 7
+  },
+  {
+   "atoms": [
+    {
+     "element": "H",
+     "gradient": [
+      0.0,
+      0.0,
+      -0.15839768256779135
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "element": "H",
+     "gradient": [
+      0.0,
+      0.0,
+      0.15839768256779135
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      1.5
+     ]
+    }
+   ],
+   "basis": "sto-3g",
+   "charge": 0,
+   "max_cycle": 100,
+   "name": "H2 stretched",
+   "reference": {
+    "fci_hartree": -0.9981493534636925,
+    "rhf_hartree": -0.9108735545799624
+   },
+   "seed": 7
+  },
+  {
+   "atoms": [
+    {
+     "element": "He",
+     "gradient": [
+      0.0,
+      0.0,
+      0.10388994760413817
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "element": "H",
+     "gradient": [
+      0.0,
+      0.0,
+      -0.10388994760413817
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.774
+     ]
+    }
+   ],
+   "basis": "sto-3g",
+   "charge": 1,
+   "max_cycle": 100,
+   "name": "HeH+",
+   "reference": {
+    "fci_hartree": -2.8514104494778882,
+    "rhf_hartree": -2.841779241262862
+   },
+   "seed": 7
+  },
+  {
+   "atoms": [
+    {
+     "element": "Li",
+     "gradient": [
+      3.578622500657905e-17,
+      2.5339407724049163e-17,
+      -0.01658107039532708
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "element": "H",
+     "gradient": [
+      -3.5786225006579094e-17,
+      -2.533940772404916e-17,
+      0.016581070395327024
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      1.596
+     ]
+    }
+   ],
+   "basis": "sto-3g",
+   "charge": 0,
+   "max_cycle": 100,
+   "name": "LiH",
+   "reference": {
+    "fci_hartree": -7.88238699363818,
+    "rhf_hartree": -7.861992688739191
+   },
+   "seed": 7
+  },
+  {
+   "atoms": [
+    {
+     "element": "O",
+     "gradient": [
+      -2.1637800192268432e-16,
+      5.93275428784068e-16,
+      0.06113232791946288
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "element": "H",
+     "gradient": [
+      1.9086592402354373e-16,
+      -0.023345154278628932,
+      -0.030566163959733217
+     ],
+     "xyz_angstrom": [
+      0.0,
+      0.7574806116466019,
+      0.5865041542730024
+     ]
+    },
+    {
+     "element": "H",
+     "gradient": [
+      2.5512077899134784e-17,
+      0.023345154278628488,
+      -0.030566163959733217
+     ],
+     "xyz_angstrom": [
+      0.0,
+      -0.7574806116466019,
+      0.5865041542730024
+     ]
+    }
+   ],
+   "basis": "sto-3g",
+   "charge": 0,
+   "max_cycle": 100,
+   "name": "water",
+   "reference": {
+    "fci_hartree": -75.01262894493796,
+    "rhf_hartree": -74.96304853547163
+   },
+   "seed": 7
+  }
+ ],
+ "tolerances": {
+  "ccsd_fci_hartree": 1e-07,
+  "energy_hartree": 1e-08,
+  "gradient_hartree_per_bohr": 1e-05
+ }
+}

@@ -1,0 +1,409 @@
+{
+ "inputs": {
+  "fixtures/quantum.json": "77ad87f551ee4f6fb8689781ff703d72eaa536069107684d16c5dc78591195fa"
+ },
+ "parameters": {
+  "environment": "chem",
+  "plan_sha256": "6f114515c14f8928bb7e26696fc2996c08f919d09cf0b3a1fd407af15d841156",
+  "trial": false
+ },
+ "receipt_sha256": "184e020a9f908851c3b8a6e431fe43ae56c5f8d2df9c6f1e50d089d56ca919ee",
+ "results": {
+  "cases": [
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "ccsd_fci_gap_hartree": 5.852207607404125e-12,
+      "claimed_gradient_gap": 2.5623468724589316e-07,
+      "fci_hartree": -1.1372744055291948,
+      "gradient_gap": 2.5623468724589316e-07,
+      "rhf_hartree": -1.1167061372348184,
+      "rotation_gap_hartree": 0.0,
+      "separate_rhf_gap_hartree": 1.8207657603852567e-14
+     },
+     "packet_sha256": "4d250eed2d9d389c1970233575e6672cacc83aac4691309f9c7379c9249acb1c",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 5,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "eac9b51d48220931c3f8eae54b7fb97e36f5d0fcf41307ad48130a3566691716",
+       "expected": "energy_reference+fci_reference+gradient",
+       "name": "Atom moved 0.01 angstrom",
+       "observed": "energy_reference+fci_reference+gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "2efb014a93a5d6fb98764b1993b96e994cbef9f179c48b184b12600979fea2bf",
+       "expected": "gradient",
+       "name": "Force sign flipped",
+       "observed": "gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "1fd2f97174322117fdc7d3d7de2dcc059d1337c67c79103a4dfc2e033427526a",
+       "expected": "energy_reference",
+       "name": "Energy changed by a millionth",
+       "observed": "energy_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "098dffefeaf7f6d757a4faf3ea22179c2a5b93d052210fed1fab9b68ce80e425",
+       "expected": "fci_reference",
+       "name": "Correlation left out",
+       "observed": "fci_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "b846607c9a6847dc86477020f81895a272be45929715907693a31185c3745077",
+       "expected": "unverified_not_converged",
+       "name": "Calculation stopped early",
+       "observed": "unverified_not_converged",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "19ced84a025dc0bff6af7506d20222b550edcd3b84a53431a17106ddfe3c8dd6",
+       "expected": "verified",
+       "name": "Molecule rotated",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "b082408b20bb1553928e89a6c3142008617a6aaea2fc79ab633d717405bdf458",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "H2",
+    "status": "pass"
+   },
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "ccsd_fci_gap_hartree": 2.1578294706614543e-12,
+      "claimed_gradient_gap": 8.644230942156383e-09,
+      "fci_hartree": -0.9981493534636925,
+      "gradient_gap": 8.644230942156383e-09,
+      "rhf_hartree": -0.9108735545799624,
+      "rotation_gap_hartree": 0.0,
+      "separate_rhf_gap_hartree": 6.661338147750939e-16
+     },
+     "packet_sha256": "1738ac6abec708274fbf3cf846fd4feabed2bcb169160c4c7634e42e8db750db",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 5,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "3d86eb48488a530a79bd30edb3136922371fbc1af518b7f3bda73f47abbd0697",
+       "expected": "energy_reference+fci_reference+gradient",
+       "name": "Atom moved 0.01 angstrom",
+       "observed": "energy_reference+fci_reference+gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "44a05dfa7715a4acd88ff4342d0bbc95f3283ad051372e8192b7abf5a419f3b8",
+       "expected": "gradient",
+       "name": "Force sign flipped",
+       "observed": "gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "5f5099787e084d497fce99eb12275a183a67b8343104c79f49afe6d4a4e83fc0",
+       "expected": "energy_reference",
+       "name": "Energy changed by a millionth",
+       "observed": "energy_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "ec4c4597a661be8814266c32bc4fb2849979a823e2299385eb79d765d60c9bfd",
+       "expected": "fci_reference",
+       "name": "Correlation left out",
+       "observed": "fci_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "5651355dc8aa45d2761442a22fe986138c33a770061a8a211e737b25cf934d8a",
+       "expected": "unverified_not_converged",
+       "name": "Calculation stopped early",
+       "observed": "unverified_not_converged",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "dee518fa5a78e3f9970bcd46a984fc74b4a7d4e5786a09432038cbbcefcfe6c8",
+       "expected": "verified",
+       "name": "Molecule rotated",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "17bda2edf5dfc494e7b46e0da8502d83a9e83a14ffbfaa97831d1ba771e339d3",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "H2 stretched",
+    "status": "pass"
+   },
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "ccsd_fci_gap_hartree": 2.4433788325950445e-12,
+      "claimed_gradient_gap": 3.353836015573819e-07,
+      "fci_hartree": -2.8514104494778882,
+      "gradient_gap": 3.353836015573819e-07,
+      "rhf_hartree": -2.841779241262862,
+      "rotation_gap_hartree": 1.3322676295501878e-15,
+      "separate_rhf_gap_hartree": 3.552713678800501e-15
+     },
+     "packet_sha256": "9e478415a2930b785ec19fa96102fc18dbdc7a1fe38a7a819b4d1c8153ed6f32",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 5,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "6110061226e437553e107f52a1f4d5177be479d895f2b3a7dcd3ac07ddeb721d",
+       "expected": "energy_reference+fci_reference+gradient",
+       "name": "Atom moved 0.01 angstrom",
+       "observed": "energy_reference+fci_reference+gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "e082ac7dba21383ea585da637bb978d905ce8b21d541d2d3590eebf1a67a2db4",
+       "expected": "gradient",
+       "name": "Force sign flipped",
+       "observed": "gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "71ff8d10ea2bf0544491fd32d97ef8ae131b7c68b701d621a33c6518c09e1ff9",
+       "expected": "energy_reference",
+       "name": "Energy changed by a millionth",
+       "observed": "energy_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "9b5252d387a90bce34eb2a9c31c83bec4dee4b92a1ba5ba7d864e1c9321ffd6e",
+       "expected": "fci_reference",
+       "name": "Correlation left out",
+       "observed": "fci_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "58fbf4bd9fbb0695ce9d6cf668ac33db5b82ebb49c812a05160d54a40b048980",
+       "expected": "unverified_not_converged",
+       "name": "Calculation stopped early",
+       "observed": "unverified_not_converged",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "bd61d9362c611c33eee2b0934b078cd84a8847f15acabec10be0783fe81640bf",
+       "expected": "verified",
+       "name": "Molecule rotated",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "527183db3564da5d51432fa50bee405df347f0b5eeed721c054c81db51c2d88c",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "HeH+",
+    "status": "pass"
+   },
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "claimed_gradient_gap": 2.290829720363874e-08,
+      "fci_hartree": -7.88238699363818,
+      "gradient_gap": 2.290829720363874e-08,
+      "rhf_hartree": -7.861992688739191,
+      "rotation_gap_hartree": 1.9539925233402755e-14
+     },
+     "packet_sha256": "a1f959e99f8aa98448a54cfe6cc371a7578d92f8c3b666bf4bb6421652f3a41a",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 5,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "6838105902f0c3b7ec2287b537da560169d1e8568782e7092182f3b5c3486050",
+       "expected": "energy_reference+fci_reference+gradient",
+       "name": "Atom moved 0.01 angstrom",
+       "observed": "energy_reference+fci_reference+gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "8e41a718260b0cc2e1323072c44bce7f0838d54d1be042f85573abfef54d7408",
+       "expected": "gradient",
+       "name": "Force sign flipped",
+       "observed": "gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "db48be0a6aa798587e6fae7f0f925c26e75f4b66ea9f62575d0de5e5ef0ea9c3",
+       "expected": "energy_reference",
+       "name": "Energy changed by a millionth",
+       "observed": "energy_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "26870826b94f4de9bc04e01c206c19cdf623f40f05fb27a83d7b3611008413e7",
+       "expected": "fci_reference",
+       "name": "Correlation left out",
+       "observed": "fci_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "df3061162df3eb317bffee2fce4f4e81949b155f293c3d1e117fd88665512744",
+       "expected": "unverified_not_converged",
+       "name": "Calculation stopped early",
+       "observed": "unverified_not_converged",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "44c70d191c1afe27d7aca096551bcee31b47ea680e7ee68b348789d5d36be729",
+       "expected": "verified",
+       "name": "Molecule rotated",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "04ae3231cc82b5d67553314b984cad7664687d058d213f2e655459bd256c15e4",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "LiH",
+    "status": "pass"
+   },
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "claimed_gradient_gap": 1.4729236985644434e-07,
+      "fci_hartree": -75.01262894493796,
+      "gradient_gap": 1.4729236985644434e-07,
+      "rhf_hartree": -74.96304853547163,
+      "rotation_gap_hartree": 8.526512829121202e-14
+     },
+     "packet_sha256": "0a3b9b8d6ce7e6eb145d5e1f0058718b41b0d5deaf37b848745826db2728837b",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 5,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "e2c3e1ec0704ca443def1af9b4ed2b932cae254a07422c98c96e7de3cd77ac15",
+       "expected": "energy_reference+fci_reference+gradient",
+       "name": "Atom moved 0.01 angstrom",
+       "observed": "energy_reference+fci_reference+gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "28f7cbe10add2325f660e14592cc3168285592e1ce58fbb673628b94f31ec091",
+       "expected": "gradient",
+       "name": "Force sign flipped",
+       "observed": "gradient",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "0f76d2ab26c4a4fbfa854e1d0782c18fd934c304f8cfb940e33c5d6f49e2a29f",
+       "expected": "energy_reference",
+       "name": "Energy changed by a millionth",
+       "observed": "energy_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "1b34f26b9b3bd2e6476fd957ab27a2dbbb4b396e121cbf438e91de3f67c69ff4",
+       "expected": "fci_reference",
+       "name": "Correlation left out",
+       "observed": "fci_reference",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "e642960e81b2623fd8077f39d36f45f09ebf69b934e7d6405b7bf14cf6210c50",
+       "expected": "unverified_not_converged",
+       "name": "Calculation stopped early",
+       "observed": "unverified_not_converged",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "b81c286ae15470ddeff75ff40f469d8ce291824f759f8848064e865827db71ee",
+       "expected": "verified",
+       "name": "Molecule rotated",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "ede664b10ef3657cbb7b90377dc9fb1266bcdad67ab9203627756e0c8d05914a",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "water",
+    "status": "pass"
+   }
+  ]
+ },
+ "schema": "klara-chem-receipt-1",
+ "status": "pass",
+ "test": "quantum",
+ "tolerances": {
+  "ccsd_fci_hartree": 1e-07,
+  "energy_hartree": 1e-08,
+  "gradient_hartree_per_bohr": 1e-05
+ },
+ "tools": {
+  "numpy": "2.3.5",
+  "pyscf": "2.15.1",
+  "scipy": "1.17.0"
+ }
+}

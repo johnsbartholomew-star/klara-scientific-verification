@@ -1,0 +1,170 @@
+{
+ "inputs": {
+  "fixtures/contract.json": "ed20106d368fcaad29635f5678f9471e24b00009eaeec4eb70ddf7ac30609a2c",
+  "fixtures/structures/1ay7.cif": "f6a712bc6b0d2e44d6c942d9dccb9fca8fbef7b7678ea4bf2f89da39e8c527ef",
+  "fixtures/structures/1ay7.pdb": "fe65209ef5e6393069aa003e8d1c045fbb0daed7bf53b4f8f8cddbaee0efbc0b",
+  "fixtures/structures/1ubq.cif": "056f98710cb2b36f633c45e41902a02eb446e82871da21ff2dd44f74a56ca0f6",
+  "fixtures/structures/1ubq.pdb": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161"
+ },
+ "parameters": {
+  "environment": "struct",
+  "plan_sha256": "6f114515c14f8928bb7e26696fc2996c08f919d09cf0b3a1fd407af15d841156",
+  "trial": false
+ },
+ "receipt_sha256": "116947d063c63530fda188e35460e9bc4b747a9169ba72c9e214dbe63f4e130e",
+ "results": {
+  "cases": [
+   {
+    "controls": {
+     "counts": {
+      "as_expected": 22,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "expected": "pass:files_match",
+       "name": "Good result",
+       "observed": "pass:files_match",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "duplicate",
+       "name": "Same job sent twice",
+       "observed": "duplicate",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "refused:job id already used for a different spec",
+       "name": "Same job ID, different request",
+       "observed": "refused:job id already used for a different spec",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "pass:duplicate_result new_events=0",
+       "name": "Same result delivered twice",
+       "observed": "pass:duplicate_result new_events=0",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "unverified:conflicting_results kept=2 refused:not verified",
+       "name": "Two different results",
+       "observed": "unverified:conflicting_results kept=2 refused:not verified",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "unverified:output_missing",
+       "name": "Output file missing",
+       "observed": "unverified:output_missing",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail:hash_mismatch",
+       "name": "Output file changed by one byte",
+       "observed": "fail:hash_mismatch",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail:invalid_result",
+       "name": "Output path outside the folder",
+       "observed": "fail:invalid_result",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "refused:linked path 'model.pdb'",
+       "name": "Output is a link",
+       "observed": "refused:linked path 'model.pdb'",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail:invalid_result",
+       "name": "Completed without hashes",
+       "observed": "fail:invalid_result",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail:invalid_result",
+       "name": "Result for another request",
+       "observed": "fail:invalid_result",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail:invalid_result",
+       "name": "Result for a job never sent",
+       "observed": "fail:invalid_result",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail:worker_failed may_send=False",
+       "name": "Worker reports failure",
+       "observed": "fail:worker_failed may_send=False",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "unverified may_send=False refused:not allowed to send after_reconcile=False",
+       "name": "Outcome unknown",
+       "observed": "unverified may_send=False refused:not allowed to send after_reconcile=False",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "unverified:late_result_needs_reconciling before=unverified after=pass",
+       "name": "Late result after unknown",
+       "observed": "unverified:late_result_needs_reconciling before=unverified after=pass",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "intact=False unverified",
+       "name": "Event history edited",
+       "observed": "intact=False unverified",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "refused:not verified",
+       "name": "Accepting before structure checks",
+       "observed": "refused:not verified",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "pass",
+       "name": "Receipt and inputs intact",
+       "observed": "pass",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "fail",
+       "name": "Receipt input changed",
+       "observed": "fail",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "unverified",
+       "name": "Receipt input missing",
+       "observed": "unverified",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "refused:receipt digest mismatch",
+       "name": "Receipt edited",
+       "observed": "refused:receipt digest mismatch",
+       "outcome": "as_expected"
+      },
+      {
+       "expected": "refused",
+       "name": "Receipt overwritten",
+       "observed": "refused",
+       "outcome": "as_expected"
+      }
+     ]
+    },
+    "name": "receipts-and-jobs",
+    "status": "pass"
+   }
+  ]
+ },
+ "schema": "klara-chem-receipt-1",
+ "status": "pass",
+ "test": "contract",
+ "tolerances": {},
+ "tools": {
+  "klara_chem": "0.1.0"
+ }
+}

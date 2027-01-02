@@ -1,6 +1,6 @@
 # Klara Foundry · Scientific Verification Suite
 
-Check a mathematical certificate, deliberately change it, and trace which conclusions depend on the evidence. The tools run offline with Python 3.10+ and the standard library.
+Check a mathematical certificate, deliberately change it, and trace which conclusions depend on the evidence. The core tools run offline with Python 3.10+ and the standard library. An optional [chemistry and protein-structure add-on](chemistry/README.md) applies the same approach to molecules, small quantum calculations and structure files.
 
 [Download the full suite](https://github.com/johnsbartholomew-star/klara-scientific-verification/releases/download/v0.1.1/Klara-Scientific-Verification-Suite-0.1.1.zip) · [Download the standalone lab](https://github.com/johnsbartholomew-star/klara-scientific-verification/releases/download/v0.1.1/index.html) · [Checksums](release/SHA256SUMS) · [MIT license](LICENSE)
 
@@ -48,6 +48,12 @@ python3 -m klara_verify map klara_verify/examples/map.json --without mix --witho
 On the two synthetic packets, seed 17, the checker caught **16 planted faults with zero escapes**, accepted **three equivalent edits**, and produced zero unexpected outcomes. With a deliberately permissive checker, all nine sensor faults escaped. The graph tests compare every one of the 128 withdrawal sets against a second calculation.
 
 The [limits and timings](docs/report.md) matter. Only one of 256 weight settings verified with the original witnesses. Failure of a supplied argument can leave the actual optimum open. This version handles two mathematical certificate families and explicit support graphs. It does not read a paper, discover proofs, establish novelty or certify a research field.
+
+## Chemistry and protein structures
+
+The [add-on](chemistry/README.md) checks public molecule records, small quantum chemistry calculations and protein structure files. Then it plants faults, such as a mirror-image molecule or a broken peptide bond, and requires each one to be caught for the right reason. In its [recorded run](chemistry/records/run-01/POST_TEST.md) it caught **58 of 58 planted faults** and accepted **21 of 21 harmless edits**.
+
+These are software checks on 32 molecules, five small calculations and two protein structures. They do not show experimental accuracy. The add-on uses third-party tools such as RDKit and PySCF, has its own setup, and is not part of the v0.1.1 download. Its README lists [what is ours and what is not](chemistry/README.md#what-is-ours-and-what-is-not).
 
 ## Reproduce the checks
 

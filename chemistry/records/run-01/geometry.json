@@ -1,0 +1,172 @@
+{
+ "inputs": {
+  "fixtures/geometry.json": "8ebaedfa743e68e468b00515ed4197f8ec132a2b2a499b4184edb6822b043c6f",
+  "fixtures/structures/1ay7.cif": "f6a712bc6b0d2e44d6c942d9dccb9fca8fbef7b7678ea4bf2f89da39e8c527ef",
+  "fixtures/structures/1ay7.pdb": "fe65209ef5e6393069aa003e8d1c045fbb0daed7bf53b4f8f8cddbaee0efbc0b",
+  "fixtures/structures/1ubq.cif": "056f98710cb2b36f633c45e41902a02eb446e82871da21ff2dd44f74a56ca0f6",
+  "fixtures/structures/1ubq.pdb": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161"
+ },
+ "parameters": {
+  "environment": "struct",
+  "plan_sha256": "6f114515c14f8928bb7e26696fc2996c08f919d09cf0b3a1fd407af15d841156",
+  "trial": false
+ },
+ "receipt_sha256": "2a890014214e9fe47bffe7aea7fe59fac7ab05cf782de1c17c53f78ba3059d00",
+ "results": {
+  "cases": [
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "broken": [],
+      "contacts": 0,
+      "longest": 1.3598047653983274,
+      "new_contacts": [],
+      "peptide_bonds": 75,
+      "shortest": 1.280322615593429
+     },
+     "packet_sha256": "c442fe5c25746711cd184261768d21eb21e546bd24fd24624159e79722e55c27",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 4,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "12bbd8f0a90e28bda668309918269021efff494a6346931d63477d7eab0e5388",
+       "expected": "peptide_bond",
+       "name": "Peptide bond pulled apart",
+       "observed": "peptide_bond",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "18a33f3cbe4d1cdc1b71e12c7c008197ab41b0ca9febb27993e406980fc53528",
+       "expected": "clash",
+       "name": "Side-chain atom pushed into another residue",
+       "observed": "clash",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "47da496a4088cc814d360c7e84c481d3ae2be27fe2de965f9676cc8fee2cd2ed",
+       "expected": "unverified_backbone_missing",
+       "name": "Backbone atom missing",
+       "observed": "unverified_backbone_missing",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "dae0d81c42e89ee02c14ee1e8935c3d13c9e4079f8efb1269adb50dc24ca8b73",
+       "expected": "unverified_chain_gap",
+       "name": "Residue missing",
+       "observed": "unverified_chain_gap",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "e85a4937234f172568f26c9f7c8f3ca1d98493ba789bc274deb34dbb01a39014",
+       "expected": "verified",
+       "name": "Rotated and moved",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "3bb642f079ea0d7cf4d229e8ab831e3a920fb39500fb44ecc321361e39a2223b",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "1ubq",
+    "status": "pass"
+   },
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "broken": [],
+      "contacts": 1,
+      "longest": 1.414280735921974,
+      "new_contacts": [],
+      "peptide_bonds": 183,
+      "shortest": 1.2698602285291085
+     },
+     "packet_sha256": "9ef1b16581d7d9480bca714d87ac9753f902caf1016532e75de7967d1d7d4cfd",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 4,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "14ddc2a7642f56cb70becaa108f437d81b4046793e079be7e5acc2ecf237526b",
+       "expected": "peptide_bond",
+       "name": "Peptide bond pulled apart",
+       "observed": "peptide_bond",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "56ffad02954c3d117de6061ce48ac3af69e5910480ce37f0bc6b50ce4e8448f9",
+       "expected": "clash",
+       "name": "Side-chain atom pushed into another residue",
+       "observed": "clash",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "e657fc2ae006da0fab6d0ea72e5d15663e86ae132c2142f93f005fa767de4b27",
+       "expected": "unverified_backbone_missing",
+       "name": "Backbone atom missing",
+       "observed": "unverified_backbone_missing",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "fc8e0abef4a8c11dfa524951fa0d7e270416674728eac88a3e859fae5d673cf7",
+       "expected": "unverified_chain_gap",
+       "name": "Residue missing",
+       "observed": "unverified_chain_gap",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "fa5a7bd08432b2e1a91f95dfb1c624ee7c1957d7bb8c150591cbb7e9ad3b38f6",
+       "expected": "verified",
+       "name": "Rotated and moved",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "21c090896fee43152055b4d3735e6f4bcba9bb3e85d380e0997918c609dfd4ec",
+       "expected": "verified",
+       "name": "Atoms listed backwards",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "1ay7",
+    "status": "pass"
+   }
+  ]
+ },
+ "schema": "klara-chem-receipt-1",
+ "status": "pass",
+ "test": "geometry",
+ "tolerances": {
+  "overlap_angstrom": 0.4,
+  "peptide_max_angstrom": 1.6,
+  "peptide_min_angstrom": 1.15,
+  "polar_overlap_angstrom": 0.8
+ },
+ "tools": {
+  "biopython": "1.89",
+  "dockq": "2.1.3",
+  "numpy": "1.26.4",
+  "usalign_sha256": "4ac238e663ccc26242eac3f739a13839fe6994b38d885ccb5a00eeb96196aa98"
+ }
+}

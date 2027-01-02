@@ -1,0 +1,4 @@
+{
+ "USalign": {"commit": "177cc8a2bbd3e2a6e9c5faaaa4ff5dfa1e6048f7", "release": "20260527", "url": "https://github.com/pylelab/USalign"},
+ "klara-verify": {"commit": "fc0fe3e4f919cec10b56aadd9d70a011354864f9", "file": "vendor/klara_verify-0.1.1-py3-none-any.whl", "sha256": "cbe2f0c85b72fa55b2a1f6f59344099124de5b283267be31561bebfebee5ebbe", "version": "0.1.1"}
+}

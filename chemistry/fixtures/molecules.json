@@ -1,0 +1,300 @@
+{
+ "molecules": [
+  {
+   "cid": 962,
+   "formula": "H2O",
+   "inchi": "InChI=1S/H2O/h1H2",
+   "inchikey": "XLYOFNOQVPJJNP-UHFFFAOYSA-N",
+   "mass": "18.010564683",
+   "name": "water",
+   "smiles": "O"
+  },
+  {
+   "cid": 222,
+   "formula": "H3N",
+   "inchi": "InChI=1S/H3N/h1H3",
+   "inchikey": "QGZKDVFQNNGYKY-UHFFFAOYSA-N",
+   "mass": "17.026549100",
+   "name": "ammonia",
+   "smiles": "N"
+  },
+  {
+   "cid": 297,
+   "formula": "CH4",
+   "inchi": "InChI=1S/CH4/h1H4",
+   "inchikey": "VNWKTOKETHGBQD-UHFFFAOYSA-N",
+   "mass": "16.0313001276",
+   "name": "methane",
+   "smiles": "C"
+  },
+  {
+   "cid": 280,
+   "formula": "CO2",
+   "inchi": "InChI=1S/CO2/c2-1-3",
+   "inchikey": "CURLTUGMZLYLDI-UHFFFAOYSA-N",
+   "mass": "43.989829238",
+   "name": "carbon dioxide",
+   "smiles": "C(=O)=O"
+  },
+  {
+   "cid": 702,
+   "formula": "C2H6O",
+   "inchi": "InChI=1S/C2H6O/c1-2-3/h3H,2H2,1H3",
+   "inchikey": "LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+   "mass": "46.041864810",
+   "name": "ethanol",
+   "smiles": "CCO"
+  },
+  {
+   "cid": 176,
+   "formula": "C2H4O2",
+   "inchi": "InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)",
+   "inchikey": "QTBSBXVTEAMEQO-UHFFFAOYSA-N",
+   "mass": "60.021129366",
+   "name": "acetic acid",
+   "smiles": "CC(=O)O"
+  },
+  {
+   "cid": 6342,
+   "formula": "C2H3N",
+   "inchi": "InChI=1S/C2H3N/c1-2-3/h1H3",
+   "inchikey": "WEVYAHXRMPXWCK-UHFFFAOYSA-N",
+   "mass": "41.026549100",
+   "name": "acetonitrile",
+   "smiles": "CC#N"
+  },
+  {
+   "cid": 679,
+   "formula": "C2H6OS",
+   "inchi": "InChI=1S/C2H6OS/c1-4(2)3/h1-2H3",
+   "inchikey": "IAZDPXIOMUYVGZ-UHFFFAOYSA-N",
+   "mass": "78.01393598",
+   "name": "dimethyl sulfoxide",
+   "smiles": "CS(=O)C"
+  },
+  {
+   "cid": 6212,
+   "formula": "CHCl3",
+   "inchi": "InChI=1S/CHCl3/c2-1(3)4/h1H",
+   "inchikey": "HEDRZPFGACZZDS-UHFFFAOYSA-N",
+   "mass": "117.914383",
+   "name": "chloroform",
+   "smiles": "C(Cl)(Cl)Cl"
+  },
+  {
+   "cid": 1176,
+   "formula": "CH4N2O",
+   "inchi": "InChI=1S/CH4N2O/c2-1(3)4/h(H4,2,3,4)",
+   "inchikey": "XSQUKJJJFZCRTK-UHFFFAOYSA-N",
+   "mass": "60.032362755",
+   "name": "urea",
+   "smiles": "C(=O)(N)N"
+  },
+  {
+   "cid": 241,
+   "formula": "C6H6",
+   "inchi": "InChI=1S/C6H6/c1-2-4-6-5-3-1/h1-6H",
+   "inchikey": "UHOVQNZJYSORNB-UHFFFAOYSA-N",
+   "mass": "78.0469501915",
+   "name": "benzene",
+   "smiles": "C1=CC=CC=C1"
+  },
+  {
+   "cid": 1140,
+   "formula": "C7H8",
+   "inchi": "InChI=1S/C7H8/c1-7-5-3-2-4-6-7/h2-6H,1H3",
+   "inchikey": "YXFVVABEGXRONW-UHFFFAOYSA-N",
+   "mass": "92.0626002553",
+   "name": "toluene",
+   "smiles": "CC1=CC=CC=C1"
+  },
+  {
+   "cid": 1049,
+   "formula": "C5H5N",
+   "inchi": "InChI=1S/C5H5N/c1-2-4-6-5-3-1/h1-5H",
+   "inchikey": "JUJWROOIHBZHMG-UHFFFAOYSA-N",
+   "mass": "79.042199164",
+   "name": "pyridine",
+   "smiles": "C1=CC=NC=C1"
+  },
+  {
+   "cid": 8029,
+   "formula": "C4H4O",
+   "inchi": "InChI=1S/C4H4O/c1-2-4-5-3-1/h1-4H",
+   "inchikey": "YLQBMQCUIZJEEH-UHFFFAOYSA-N",
+   "mass": "68.026214747",
+   "name": "furan",
+   "smiles": "C1=COC=C1"
+  },
+  {
+   "cid": 8030,
+   "formula": "C4H4S",
+   "inchi": "InChI=1S/C4H4S/c1-2-4-5-3-1/h1-4H",
+   "inchikey": "YTPLMLYBLZKORZ-UHFFFAOYSA-N",
+   "mass": "84.00337130",
+   "name": "thiophene",
+   "smiles": "C1=CSC=C1"
+  },
+  {
+   "cid": 795,
+   "formula": "C3H4N2",
+   "inchi": "InChI=1S/C3H4N2/c1-2-5-3-4-1/h1-3H,(H,4,5)",
+   "inchikey": "RAXXELZNTBOGNW-UHFFFAOYSA-N",
+   "mass": "68.037448136",
+   "name": "imidazole",
+   "smiles": "C1=CN=CN1"
+  },
+  {
+   "cid": 798,
+   "formula": "C8H7N",
+   "inchi": "InChI=1S/C8H7N/c1-2-4-8-7(3-1)5-6-9-8/h1-6,9H",
+   "inchikey": "SIKJAQJRHWYJAI-UHFFFAOYSA-N",
+   "mass": "117.057849228",
+   "name": "indole",
+   "smiles": "C1=CC=C2C(=C1)C=CN2"
+  },
+  {
+   "cid": 931,
+   "formula": "C10H8",
+   "inchi": "InChI=1S/C10H8/c1-2-6-10-8-4-3-7-9(10)5-1/h1-8H",
+   "inchikey": "UFWIBTONFRDIAS-UHFFFAOYSA-N",
+   "mass": "128.0626002553",
+   "name": "naphthalene",
+   "smiles": "C1=CC=C2C=CC=CC2=C1"
+  },
+  {
+   "cid": 7416,
+   "formula": "C6H5NO2",
+   "inchi": "InChI=1S/C6H5NO2/c8-7(9)6-4-2-1-3-5-6/h1-5H",
+   "inchikey": "LQNUZADURLCDLV-UHFFFAOYSA-N",
+   "mass": "123.032028402",
+   "name": "nitrobenzene",
+   "smiles": "C1=CC=C(C=C1)[N+](=O)[O-]"
+  },
+  {
+   "cid": 8078,
+   "formula": "C6H12",
+   "inchi": "InChI=1S/C6H12/c1-2-4-6-5-3-1/h1-6H2",
+   "inchikey": "XDTMQSROBMDMFD-UHFFFAOYSA-N",
+   "mass": "84.093900383",
+   "name": "cyclohexane",
+   "smiles": "C1CCCCC1"
+  },
+  {
+   "cid": 5287573,
+   "formula": "C4H8",
+   "inchi": "InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3-",
+   "inchikey": "IAQRGUVFOMOMEM-ARJAWSKDSA-N",
+   "mass": "56.0626002553",
+   "name": "cis-2-butene",
+   "smiles": "C/C=C\\C"
+  },
+  {
+   "cid": 62695,
+   "formula": "C4H8",
+   "inchi": "InChI=1S/C4H8/c1-3-4-2/h3-4H,1-2H3/b4-3+",
+   "inchikey": "IAQRGUVFOMOMEM-ONEGZZNKSA-N",
+   "mass": "56.0626002553",
+   "name": "trans-2-butene",
+   "smiles": "C/C=C/C"
+  },
+  {
+   "cid": 5950,
+   "formula": "C3H7NO2",
+   "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1",
+   "inchikey": "QNAYBMKLOCPYGJ-REOHCLBHSA-N",
+   "mass": "89.047678466",
+   "name": "L-alanine",
+   "smiles": "C[C@@H](C(=O)O)N"
+  },
+  {
+   "cid": 71080,
+   "formula": "C3H7NO2",
+   "inchi": "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1",
+   "inchikey": "QNAYBMKLOCPYGJ-UWTATZPHSA-N",
+   "mass": "89.047678466",
+   "name": "D-alanine",
+   "smiles": "C[C@H](C(=O)O)N"
+  },
+  {
+   "cid": 6305,
+   "formula": "C11H12N2O2",
+   "inchi": "InChI=1S/C11H12N2O2/c12-9(11(14)15)5-7-6-13-10-4-2-1-3-8(7)10/h1-4,6,9,13H,5,12H2,(H,14,15)/t9-/m0/s1",
+   "inchikey": "QIVBCDIJIAJPQS-VIFPVBQESA-N",
+   "mass": "204.08987763",
+   "name": "L-tryptophan",
+   "smiles": "C1=CC=C2C(=C1)C(=CN2)C[C@@H](C(=O)O)N"
+  },
+  {
+   "cid": 190,
+   "formula": "C5H5N5",
+   "inchi": "InChI=1S/C5H5N5/c6-4-3-5(9-1-7-3)10-2-8-4/h1-2H,(H3,6,7,8,9,10)",
+   "inchikey": "GFFGJBXGBJISGV-UHFFFAOYSA-N",
+   "mass": "135.05449518",
+   "name": "adenine",
+   "smiles": "C1=NC2=NC=NC(=C2N1)N"
+  },
+  {
+   "cid": 597,
+   "formula": "C4H5N3O",
+   "inchi": "InChI=1S/C4H5N3O/c5-3-1-2-6-4(8)7-3/h1-2H,(H3,5,6,7,8)",
+   "inchikey": "OPTASPLRGRRNAP-UHFFFAOYSA-N",
+   "mass": "111.043261791",
+   "name": "cytosine",
+   "smiles": "C1=C(NC(=O)N=C1)N"
+  },
+  {
+   "cid": 2519,
+   "formula": "C8H10N4O2",
+   "inchi": "InChI=1S/C8H10N4O2/c1-10-4-9-6-5(10)7(13)12(3)8(14)11(6)2/h4H,1-3H3",
+   "inchikey": "RYYVLZVUVIJVGH-UHFFFAOYSA-N",
+   "mass": "194.08037557",
+   "name": "caffeine",
+   "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"
+  },
+  {
+   "cid": 2244,
+   "formula": "C9H8O4",
+   "inchi": "InChI=1S/C9H8O4/c1-6(10)13-8-5-3-2-4-7(8)9(11)12/h2-5H,1H3,(H,11,12)",
+   "inchikey": "BSYNRYMUTXBXSQ-UHFFFAOYSA-N",
+   "mass": "180.04225873",
+   "name": "aspirin",
+   "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O"
+  },
+  {
+   "cid": 1983,
+   "formula": "C8H9NO2",
+   "inchi": "InChI=1S/C8H9NO2/c1-6(10)9-7-2-4-8(11)5-3-7/h2-5,11H,1H3,(H,9,10)",
+   "inchikey": "RZVAJINKPMORJF-UHFFFAOYSA-N",
+   "mass": "151.063328529",
+   "name": "acetaminophen",
+   "smiles": "CC(=O)NC1=CC=C(C=C1)O"
+  },
+  {
+   "cid": 3672,
+   "formula": "C13H18O2",
+   "inchi": "InChI=1S/C13H18O2/c1-9(2)8-11-4-6-12(7-5-11)10(3)13(14)15/h4-7,9-10H,8H2,1-3H3,(H,14,15)",
+   "inchikey": "HEFNNWSXXWATRW-UHFFFAOYSA-N",
+   "mass": "206.130679812",
+   "name": "ibuprofen",
+   "smiles": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"
+  },
+  {
+   "cid": 31372,
+   "formula": "C2H3NaO2",
+   "inchi": "InChI=1S/C2H4O2.Na/c1-2(3)4;/h1H3,(H,3,4);/q;+1/p-1",
+   "inchikey": "VMHLLURERBWHNL-UHFFFAOYSA-M",
+   "mass": "82.00307362",
+   "name": "sodium acetate",
+   "smiles": "CC(=O)[O-].[Na+]"
+  }
+ ],
+ "sdf": {
+  "block": "\n     RDKit          2D\n\n 14 15  0  0  0  0  0  0  0  0999 V2000\n    3.3789   -1.3434    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4408   -0.1729    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8364    1.2740    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5825    2.0973    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4120    1.1592    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9425   -0.2439    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.0074   -1.4048    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.5231   -2.8079    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4877   -1.1627    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.0182    0.2404    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.4985    0.4825    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.0683    1.4013    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5988    2.8044    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.4375   -2.3236    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  7  9  1  0\n  9 10  1  0\n 10 11  2  0\n 10 12  1  0\n 12 13  1  0\n  9 14  1  0\n  6  2  1  0\n 12  5  1  0\nM  END\n",
+  "inchi": "InChI=1S/C8H10N4O2/c1-10-4-9-6-5(10)7(13)12(3)8(14)11(6)2/h4H,1-3H3"
+ },
+ "seed": 20270101,
+ "tolerances": {
+  "mass_u": 1e-05
+ }
+}

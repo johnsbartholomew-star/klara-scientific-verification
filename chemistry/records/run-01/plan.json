@@ -1,0 +1,38 @@
+{
+ "files": {
+  "PRE_TEST.md": "e0bf9738c1e5a49f49fb85758c6d17ece55223b403ac42a176dc917b674526a8",
+  "fixtures/contract.json": "ed20106d368fcaad29635f5678f9471e24b00009eaeec4eb70ddf7ac30609a2c",
+  "fixtures/geometry.json": "8ebaedfa743e68e468b00515ed4197f8ec132a2b2a499b4184edb6822b043c6f",
+  "fixtures/molecules.json": "ce6622ac76f89b1c6bfecaa7847ff9165411db9f79b80434413e907b16cab5c5",
+  "fixtures/pubchem.json": "b87065eb61b6574a23e1ddb6e07b808be5d3e1d6bf67d790b709bfdba91314b8",
+  "fixtures/quantum.json": "77ad87f551ee4f6fb8689781ff703d72eaa536069107684d16c5dc78591195fa",
+  "fixtures/scores.json": "3fcbdfb53498d9c114feb2c65537c41b671fcd9abb2321e0a226185a9ddd0889",
+  "fixtures/structures/1ay7.cif": "f6a712bc6b0d2e44d6c942d9dccb9fca8fbef7b7678ea4bf2f89da39e8c527ef",
+  "fixtures/structures/1ay7.pdb": "fe65209ef5e6393069aa003e8d1c045fbb0daed7bf53b4f8f8cddbaee0efbc0b",
+  "fixtures/structures/1ubq.cif": "056f98710cb2b36f633c45e41902a02eb446e82871da21ff2dd44f74a56ca0f6",
+  "fixtures/structures/1ubq.pdb": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+  "klara_chem/__init__.py": "3c4d714e748cf72df2acb73b2b90e39f6fc99e99aad1f0d9df1ca0c15b9dea7c",
+  "klara_chem/__main__.py": "7c97b63613e314367c80ab1311396f07b979757c68bc7c49073a45cc552576b9",
+  "klara_chem/adapter.py": "7a5f0205dff5284a0a9e0ec82e338ba8aa562d2eb02bee6e16361545ee4d3200",
+  "klara_chem/contract.py": "ce2cb354e3d81cea419483c4162715b17903dadd040ac0c15576c574c3313faf",
+  "klara_chem/jobs.py": "64ffd4e50b9fe7e2eb9e53086a471eda8db704ad06ffd6eb2ef9757a05512b01",
+  "klara_chem/molecules.py": "0fc78c15abdba8d77bfe9db8738fa6eb2af5cbd0dac694019a4a160c47ce2995",
+  "klara_chem/quantum.py": "87fd991da3d9b0d4fbddf43c75ccbaf06f9fe95b1ccefcaaefd02e36fa66623f",
+  "klara_chem/receipts.py": "214789a679b9fa017149e266296afd02a0a8957d80646c694b641639231eb5f8",
+  "klara_chem/structures.py": "f5970c49d6ebaa0f2bc34dfdca5934a259c7415cd8419c46f001d0bdec20bf83",
+  "klara_chem/worker.py": "bf76472247df265345b5f21cb2b4884bf0dc043f01a575450da6470936befd3b",
+  "locks/chem.txt": "27e7f40d59a385329e831120fade9fbd1e025b4e6d34574e85683ac92794cd74",
+  "locks/dockq-source.sha256": "ca46484af265e081bb8128b09186e729720f918aaceae3cd265bd1406c354e0a",
+  "locks/sources.json": "b628c8512649bab8339b5213aff56dc2db2d40f596e7474a5237c5616e345a0e",
+  "locks/struct.txt": "7e369ddf120fd552e6a48e1c40f81085dfbfe550b24f8d0c7ddaedcbab291b91"
+ },
+ "replay_tolerance": 1e-07,
+ "schema": "klara-chem-plan-1",
+ "tests": {
+  "contract": "fixtures/contract.json",
+  "geometry": "fixtures/geometry.json",
+  "molecules": "fixtures/molecules.json",
+  "quantum": "fixtures/quantum.json",
+  "scores": "fixtures/scores.json"
+ }
+}

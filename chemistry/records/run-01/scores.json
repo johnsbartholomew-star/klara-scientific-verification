@@ -1,0 +1,204 @@
+{
+ "inputs": {
+  "fixtures/scores.json": "3fcbdfb53498d9c114feb2c65537c41b671fcd9abb2321e0a226185a9ddd0889",
+  "fixtures/structures/1ay7.cif": "f6a712bc6b0d2e44d6c942d9dccb9fca8fbef7b7678ea4bf2f89da39e8c527ef",
+  "fixtures/structures/1ay7.pdb": "fe65209ef5e6393069aa003e8d1c045fbb0daed7bf53b4f8f8cddbaee0efbc0b",
+  "fixtures/structures/1ubq.cif": "056f98710cb2b36f633c45e41902a02eb446e82871da21ff2dd44f74a56ca0f6",
+  "fixtures/structures/1ubq.pdb": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161"
+ },
+ "parameters": {
+  "environment": "struct",
+  "plan_sha256": "6f114515c14f8928bb7e26696fc2996c08f919d09cf0b3a1fd407af15d841156",
+  "trial": false
+ },
+ "receipt_sha256": "3036fd27d97780b9fb29b5a969783c64072b0ef287fd50f6eb39707669ea72ea",
+ "results": {
+  "cases": [
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "rmsd_angstrom": 2.6841285986510415e-15,
+      "tm_score": 1.0,
+      "usalign_pairs": 76,
+      "usalign_rmsd_angstrom": 0.0
+     },
+     "packet_sha256": "ef7aacc8f9ab610cefdc4b6a06e21a924861b665c0374272acd9a42a3fe86de3",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 6,
+      "escape": 0,
+      "retained": 1,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "14e5075d352d56231fd655f458a679045ad042d90cd1f64ae550790eedd7a75f",
+       "expected": "rmsd+tm_score",
+       "name": "Half of a chain swung 60 degrees",
+       "observed": "rmsd+tm_score",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "c125ae7bbeb5c1a0aaf3133b6aedee3dd942925bf53ae447bcff671717945677",
+       "expected": "rmsd+tm_score",
+       "name": "Mirror image",
+       "observed": "rmsd+tm_score",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "8637a6cdca6c18fd4e0d2d0a9a52a86e075dfa3d750b944324a2c5582e42a53e",
+       "expected": "residue_mapping",
+       "name": "Two residue names swapped",
+       "observed": "residue_mapping",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "17dc712ee922833a462265d6d39f75e17a226883eccf515836e72600fea8b74f",
+       "expected": "residue_mapping",
+       "name": "Residue numbers off by one",
+       "observed": "residue_mapping",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "deb072b4482e37c1f20cad504cc299306a8f053afd2c9bd302e7b4ee9a5404a2",
+       "expected": "unverified_usalign_changed",
+       "name": "Scoring program differs from its pin",
+       "observed": "unverified_usalign_changed",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "02f969dc74c205bf11db5db0a9a513d423860cb676961da2386eb9c7d53c55f0",
+       "expected": "verified",
+       "name": "Rotated and moved",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "7f904a26a37cf3030cc1874449b458d5ad660ffd4558287687616aaf073a1c21",
+       "expected": "unverified_dockq_not_applicable",
+       "name": "Interface score asked of one chain",
+       "observed": "unverified_dockq_not_applicable",
+       "outcome": "detected"
+      }
+     ]
+    },
+    "name": "1ubq",
+    "status": "pass"
+   },
+   {
+    "baseline": {
+     "codes": [],
+     "measured": {
+      "dockq": {
+       "AB": {
+        "DockQ": 0.9999999999999054,
+        "LRMSD": 8.034095978924179e-07,
+        "fnat": 1.0,
+        "iRMSD": 7.863704912470202e-07
+       }
+      },
+      "rmsd_angstrom": 8.035261183051346e-15,
+      "tm_score": 1.0,
+      "usalign_pairs": 185,
+      "usalign_rmsd_angstrom": 0.0
+     },
+     "packet_sha256": "df105b6b21bc3785d8abb84bec6b8d5c3963d4ce6c9abaf8c5383b4ec4fa4c7e",
+     "status": "pass"
+    },
+    "controls": {
+     "counts": {
+      "detected": 7,
+      "escape": 0,
+      "retained": 2,
+      "unexpected": 0
+     },
+     "trials": [
+      {
+       "changed_packet_sha256": "c4e4b6f817053dce9966e797f25b11b21d5312b24fc686bdaf60f84f5c5f4fa2",
+       "expected": "dockq+rmsd+tm_score",
+       "name": "Half of a chain swung 60 degrees",
+       "observed": "dockq+rmsd+tm_score",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "35ea48a20bd5c9e6ad15bd07bd7725d2956a7ba4adc864241c402fc9e2f8ba36",
+       "expected": "dockq+rmsd+tm_score",
+       "name": "Mirror image",
+       "observed": "dockq+rmsd+tm_score",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "6b6b0b1060486b15525332a686625b1a76a4a325e91c44d262c15158e8b235fb",
+       "expected": "residue_mapping",
+       "name": "Two residue names swapped",
+       "observed": "residue_mapping",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "9c276ae9df5ad04386c304f4e2c31b0516c489c253571ab8372d24b628e8b293",
+       "expected": "residue_mapping",
+       "name": "Residue numbers off by one",
+       "observed": "residue_mapping",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "5ddb281991e52d08902cf4838cd7f52d8d2bec3d1acfecc6e28adb7c175b544d",
+       "expected": "unverified_usalign_changed",
+       "name": "Scoring program differs from its pin",
+       "observed": "unverified_usalign_changed",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "47eabf38c059d67dc83faa53b5cd64308c8145bb6e2843097d45cebb18c55ee4",
+       "expected": "verified",
+       "name": "Rotated and moved",
+       "observed": "verified",
+       "outcome": "retained"
+      },
+      {
+       "changed_packet_sha256": "5f492fd148676ffbe5645dc9b14cd938b601c29a6a856af07c81c95540a10f12",
+       "expected": "dockq+rmsd+tm_score",
+       "name": "One chain moved 10 angstrom",
+       "observed": "dockq+rmsd+tm_score",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "07d4912d8665438121ecd2524153b96965a4b39b1916344db73131c9c0f94b82",
+       "expected": "residue_mapping",
+       "name": "Chain names exchanged",
+       "observed": "residue_mapping",
+       "outcome": "detected"
+      },
+      {
+       "changed_packet_sha256": "04d25d0e999e9d42296b4b168b7aa97f197bedce598203722dd7a0889f12f259",
+       "expected": "verified",
+       "name": "Chains listed in the other order",
+       "observed": "verified",
+       "outcome": "retained"
+      }
+     ]
+    },
+    "name": "1ay7",
+    "status": "pass"
+   }
+  ]
+ },
+ "schema": "klara-chem-receipt-1",
+ "status": "pass",
+ "test": "scores",
+ "tolerances": {
+  "dockq": 0.99,
+  "rmsd_angstrom": 0.001,
+  "rmsd_methods_angstrom": 0.01,
+  "tm_score": 0.999
+ },
+ "tools": {
+  "biopython": "1.89",
+  "dockq": "2.1.3",
+  "numpy": "1.26.4",
+  "usalign_sha256": "4ac238e663ccc26242eac3f739a13839fe6994b38d885ccb5a00eeb96196aa98"
+ }
+}

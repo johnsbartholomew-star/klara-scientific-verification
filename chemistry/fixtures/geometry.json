@@ -1,0 +1,20 @@
+{
+ "entries": [
+  {
+   "id": "1ubq",
+   "known_contacts": []
+  },
+  {
+   "id": "1ay7",
+   "known_contacts": [
+    "B:ILE10:O B:LEU62:CD1"
+   ]
+  }
+ ],
+ "limits": {
+  "overlap_angstrom": 0.4,
+  "peptide_max_angstrom": 1.6,
+  "peptide_min_angstrom": 1.15,
+  "polar_overlap_angstrom": 0.8
+ }
+}

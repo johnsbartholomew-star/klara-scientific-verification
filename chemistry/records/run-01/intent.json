@@ -1,0 +1,8 @@
+{
+ "machine": "x86_64",
+ "plan_sha256": "6f114515c14f8928bb7e26696fc2996c08f919d09cf0b3a1fd407af15d841156",
+ "python": "3.12.3",
+ "started": "2027-01-02T00:38:35+00:00",
+ "system": "Linux",
+ "trial": false
+}
