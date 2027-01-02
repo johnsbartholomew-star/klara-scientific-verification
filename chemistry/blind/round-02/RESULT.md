@@ -47,6 +47,8 @@ We also read the reason given for every caught fault. Each one fits what the aut
 - 5HFF has an amino acid that exists only in the second of two arrangements. The lab measured its link to the first one and called the chain broken. The real link is a normal 1.34 angstrom.
 - 1O30 does have atoms whose stated shares add up to more than one.
 
+Version 0.2.1 fixes both mistakes. The scores on this page belong to version 0.2.0, at commit `7e9fd36`.
+
 For all 40 proteins, the mmCIF and PDB versions counted as the same structure.
 
 ## Did the authors follow the rules?

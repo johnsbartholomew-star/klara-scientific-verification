@@ -204,9 +204,29 @@ class Proteins(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             p = Path(t)/"x.pdb"
             p.write_text("\n".join(out))
-            self.assertEqual(self.s.read(p), self.s.read(self.path))
+            self.assertTrue(self.s.agree(self.s.read(p)[0], self.s.read(self.path)[0]))
         # Both copies claim to be fully present, which the record check must notice.
         self.assertIn("occupancy", self.look("\n".join(out))[1])
+
+    def test_residue_present_in_one_arrangement_only(self):
+        """As in 5HFF: residue 20 exists only in B, its neighbours in A and B, and the two lie far apart."""
+        out = []
+        for n in self.text.splitlines():
+            number = n[22:26].strip() if n[:4] == "ATOM" else ""
+            if number in ("19", "21"):
+                far = f"{float(n[30:38])+15:8.3f}"
+                out += [n[:16]+"A"+n[17:30]+far+n[38:54]+"  0.60"+n[60:], n[:16]+"B"+n[17:54]+"  0.40"+n[60:]]
+            elif number == "20":
+                out.append(n[:16]+"B"+n[17:54]+"  0.40"+n[60:])
+            else:
+                out.append(n)
+        verdict, codes = self.look("\n".join(out), False)
+        self.assertNotIn("clash", codes)
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t)/"x.pdb"
+            p.write_text("\n".join(out))
+            found = self.s.geometry(dict(model=self.s.read(p)[0], known_contacts=[], limits=packet("geometry")["limits"]))[1]
+        self.assertFalse([b for b in found["broken"] if "20" in b], found["broken"])
 
     def test_ring_shaped_chain_is_not_a_clash(self):
         s = self.s.read(self.path)[0]
@@ -262,6 +282,16 @@ class Molecules(unittest.TestCase):
         for a in ("", "water", "C6H7N.", "C2H6O junk"):
             self.assertIsNone(R.atoms_in(a), a)
         self.assertNotEqual(R.atoms_in("HO-"), R.atoms_in("HO"))
+
+    def test_heavy_element_where_mass_tables_differ(self):
+        row = json.dumps(dict(smiles="[CH2-]CC1CCC(C2CCC(C)C(C)C2)CC1.[Y+3]", mass="310.1302276"))
+        from klara_chem import molecules as m
+        from rdkit import Chem
+        from rdkit.Chem import Descriptors
+        mol = Chem.MolFromSmiles(json.loads(row)["smiles"])
+        mass = Descriptors.ExactMolWt(mol)+Chem.GetFormalCharge(mol)*m.ELECTRON
+        for shift, want in ((0, "pass"), (0.001, "fail")):
+            self.assertEqual(self.look("x.json", json.dumps(dict(smiles=json.loads(row)["smiles"], mass=f"{mass+shift:.9f}")))[0][0], want)
 
     def test_ions_and_both_mass_conventions(self):
         for mass, want in (("74.096974391", "pass"), ("74.096425811", "pass"), ("74.095877", "fail")):

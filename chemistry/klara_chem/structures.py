@@ -44,7 +44,15 @@ def heavy(chain):
         mine = best.setdefault(id(r), {})
         if a.id not in mine or order[a.get_altloc().upper()] < order[mine[a.id].get_altloc().upper()]:
             mine[a.id] = a
-    return [(r, list(best.get(id(r), {}).values())) for r in chain]
+    spare = {}  # Backbone ends in the other arrangements, for residues that are not present in all of them.
+    for r, a in every:
+        if a.id in ("C", "N") and best[id(r)][a.id] is not a:
+            spare.setdefault(id(r), []).append(a)
+    return [(r, list(best.get(id(r), {}).values()), spare.get(id(r), [])) for r in chain]
+
+
+def point(a):
+    return [a.id, a.element, *(int(round(float(x)*1000)) for x in a.coord)]
 
 
 def read(path):
@@ -59,11 +67,15 @@ def read(path):
         chains, other = [], []
         for chain in models[0]:
             protein, rest = [], []
-            for r, kept in heavy(chain):
-                atoms = [[a.id, a.element, *(int(round(float(x)*1000)) for x in a.coord)] for a in kept]
+            for r, kept, spare in heavy(chain):
+                atoms = [point(a) for a in kept]
                 # A modified residue inside the chain, such as MSE, is still protein.
                 inside = (r.id[0] == " " and r.resname.strip() not in NUCLEIC) or {"N", "CA", "C", "O"} <= {a[0] for a in atoms}
-                (protein if inside else rest).append(dict(number=r.id[1], insertion=r.id[2].strip(), name=r.resname, atoms=atoms))
+                row = dict(number=r.id[1], insertion=r.id[2].strip(), name=r.resname, atoms=atoms)
+                letters = {a.get_altloc().strip().upper() for a in kept if a.id in BACKBONE} - {""}
+                if inside and letters:
+                    row |= dict(letter=min(letters), spare=[[a.get_altloc().strip().upper(), *point(a)] for a in spare])
+                (protein if inside else rest).append(row)
             for group, found in ((chains, protein), (other, rest)):
                 if found:
                     group.append(dict(id=chain.id, residues=found))
@@ -187,6 +199,11 @@ def score(packet, root):
     return codes, got
 
 
+def apart(a, b):
+    """Two residues kept in different arrangements, which never exist at the same time."""
+    return bool(a.get("letter") and b.get("letter") and a["letter"] != b["letter"])
+
+
 def label(chain, r, atom):
     return f"{chain}:{r['name']}{r['number']}{r['insertion']}:{atom}"
 
@@ -206,7 +223,7 @@ def contacts(s, allow, polar):
         d = np.sqrt(np.sum((X[i+1:]-X[i])**2, axis=1))
         for j in np.flatnonzero(d < 3.6)+i+1:
             (c1, r1, n1, R1, A), (c2, r2, n2, R2, B), gap = atoms[i], atoms[j], float(d[j-i-1])
-            if (c1, r1) == (c2, r2) or A[1] in unknown or B[1] in unknown:
+            if (c1, r1) == (c2, r2) or A[1] in unknown or B[1] in unknown or apart(R1, R2):
                 continue
             if c1 == c2 and r2 == r1+1:
                 near = dict(TO_N, **(dict(CD=1, CG=2) if R2["name"] == "PRO" else {}))
@@ -239,6 +256,13 @@ def geometry(packet, _root=None):
                 continue
             p = [a[2:] for a in left["atoms"] if a[0] == "C"]
             q = [a[2:] for a in right["atoms"] if a[0] == "N"]
+            if apart(left, right):  # Measure both ends in one arrangement.
+                p2 = [a[3:] for a in left["spare"] if a[:2] == [right["letter"], "C"]]
+                q2 = [a[3:] for a in right["spare"] if a[:2] == [left["letter"], "N"]]
+                p, q = (p2, q) if p2 else (p, q2)
+                if not (p and q):
+                    codes.append("unverified_alternative_link")
+                    continue
             if p and q:
                 bonds.append(math.dist(p[0], q[0])/1000)
                 if not {left["name"], right["name"]} <= SIDE.keys() and bonds[-1] > lim["peptide_max_angstrom"]:
@@ -262,9 +286,9 @@ def transform(s, R, shift=(0, 0, 0), chains=None, start=0, atoms=None):
     for c in s["chains"] + (s.get("other", []) if chains is None and not start and atoms is None else []):
         if chains is None or c["id"] in chains:
             for r in c["residues"][start:]:
-                for a in r["atoms"]:
-                    if atoms is None or a[0] in atoms:
-                        a[2:] = [int(round(v)) for v in (R @ np.array(a[2:], dtype=float) + np.array(shift)*1000)]
+                for a, k in [(a, 2) for a in r["atoms"]] + [(a, 3) for a in r.get("spare", [])]:
+                    if atoms is None or a[k-2] in atoms:
+                        a[k:] = [int(round(v)) for v in (R @ np.array(a[k:], dtype=float) + np.array(shift)*1000)]
     return s
 
 

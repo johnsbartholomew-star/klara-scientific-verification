@@ -10,7 +10,7 @@ OUT = "model.pdb"
 
 
 def versions():
-    return dict(klara_chem="0.2.0")
+    return dict(klara_chem="0.2.1")
 
 
 class Case:

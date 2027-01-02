@@ -149,7 +149,8 @@ def check(packet):
         ours, rdkit, claimed = separate, Descriptors.ExactMolWt(mol)+electrons, float(m["mass"])
         # Both conventions for an ion are in use, so either is accepted.
         gap = min(max(abs(ours-e-claimed), abs(rdkit-e-claimed)) for e in (0, electrons))
-        if not gap <= tol:
+        # Mass tables differ slightly for heavy elements. That difference is not the file's fault.
+        if not gap <= tol + abs(ours-rdkit):
             codes.append("mass")
         rows.append(dict(name=m["name"], smiles=name, mass_gap_u=gap))
     if packet["sdf"]:

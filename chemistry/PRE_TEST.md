@@ -1,4 +1,4 @@
-# What version 0.2.0 must do · locked before blind round 02
+# What version 0.2.1 must do
 
 **Question:** does this lab accept correct chemistry and protein-structure files, and reject damaged ones for the right reason?
 
@@ -32,5 +32,9 @@
 - **Bond lengths, handedness, twisted links and severe overlaps in proteins:** set after measuring 76 random PDB entries, listed in `fixtures/residues.json`. Bond lengths and handedness lie outside what those files showed. Two of the files have a severe overlap. Twisted links are only noted, never failed.
 - **Small-molecule shapes:** PoseBusters' published limits, unchanged.
 - **The rest:** tolerances from recorded run 01, except that RMSD went from 0.001 to 0.01 angstrom so that coordinates rounded to two decimals are accepted.
+
+## Version 0.2.1
+
+[Blind round 02](blind/round-02/RESULT.md) tested version 0.2.0, whose plan is `plans/version-0.2.0.json`. It rejected two good files by mistake. This version fixes those two cases and changes nothing else. It has been replayed on every file from both rounds, but it has not had a blind test of its own.
 
 The [plan for recorded run 01](plans/recorded-01.md) is kept as it was. This version has had trial runs only. It has no recorded run yet, because that needs the owner's approval.

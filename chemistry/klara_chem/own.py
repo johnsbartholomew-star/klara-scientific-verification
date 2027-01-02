@@ -35,6 +35,7 @@ SAYS = dict(
     unverified_model_count="The file holds more than one model. Split it and check one at a time",
     unverified_no_protein="No protein was found", unverified_backbone_missing="Some residues lack backbone atoms",
     unverified_modified_link="A modified amino acid is not linked in the usual way, so its links were not checked",
+    unverified_alternative_link="Two neighbours are given in different arrangements, so their link was not checked",
     unverified_chain_gap="Residues are missing from the chain, so the gap itself was not checked",
     unverified_tm_score="The fold score could not be computed", unverified_usalign_missing="The fold scoring program is not installed",
     unverified_usalign_changed="The fold scoring program is not the reviewed build",

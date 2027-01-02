@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-PLAN = ROOT/"plans/version-0.2.0.json"
+PLAN = ROOT/"plans/version-0.2.1.json"
 sys.path.insert(0, str(ROOT))
 from klara_chem import __main__ as cli, receipts as R
 
